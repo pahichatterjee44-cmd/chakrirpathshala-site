@@ -100,7 +100,7 @@ def head(title, desc, path, extra_ld=None, og_type="website"):
 <link rel="alternate" type="application/rss+xml" title="চাকরির পাঠশালা — ফ্রি পড়া" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=2">
+<link rel="stylesheet" href="/assets/style.css?v=3">
 {lds}
 </head>
 <body>
@@ -110,7 +110,7 @@ def head(title, desc, path, extra_ld=None, og_type="website"):
 """
 
 def header(active):
-    items = [("/", "হোম"), ("/store/", "নোটের দোকান"), ("/notes/", "ফ্রি পড়া"), ("/free/", "ফ্রি PDF"), ("/about/", "আমাদের কথা")]
+    items = [("/", "হোম"), ("/store/", "নোটের দোকান"), ("/notes/", "ফ্রি পড়া"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/jobs/", "চাকরির খবর"), ("/free/", "ফ্রি PDF")]
     a = "".join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in items)
     return f"""<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="চাকরির পাঠশালা — হোম"><span class="mark">📚</span>চাকরির পাঠশালা</a>
@@ -125,7 +125,7 @@ FOOT = f"""</main>
 <div class="cols">
 <div><a class="logo" href="/"><span class="mark">📚</span>চাকরির পাঠশালা</a>
 <p>পশ্চিমবঙ্গ সরকার ও রেলের চাকরির পরীক্ষার জন্য সহজ বাংলায় নোট আর MCQ — কম দামে, ফ্রি স্যাম্পলসহ।</p></div>
-<div><h4>পাতা</h4><a href="/">হোম</a><a href="/store/">নোটের দোকান</a><a href="/notes/">ফ্রি পড়া ও MCQ</a><a href="/free/">ফ্রি PDF</a><a href="/about/">আমাদের কথা</a></div>
+<div><h4>পাতা</h4><a href="/">হোম</a><a href="/store/">নোটের দোকান</a><a href="/notes/">ফ্রি পড়া ও MCQ</a><a href="/current-affairs/">কারেন্ট অ্যাফেয়ার্স</a><a href="/jobs/">চাকরির খবর</a><a href="/free/">ফ্রি PDF</a><a href="/about/">আমাদের কথা</a></div>
 <div><h4>পরীক্ষা</h4><a href="/store/#clerk">WBPSC Clerkship</a><a href="/store/#ido">WBPSC IDO</a><a href="/store/#rail">রেল গ্রুপ-D ও NTPC</a><a href="/store/#police">WBP / KP কনস্টেবল</a></div>
 <div><h4>আমাদের সঙ্গে থাকুন</h4><a href="{TG}" target="_blank" rel="noopener">Telegram চ্যানেল</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a><a href="{BLOG}" target="_blank" rel="noopener">ব্লগ</a><a href="{STORE}" target="_blank" rel="noopener">Topmate দোকান</a></div>
 </div>
@@ -391,9 +391,10 @@ def page_note(a, allnotes):
 <div class="btns"><a class="btn pri" href="{link(prod['id'])}" target="_blank" rel="noopener">📘 পুরো সেট কিনুন ₹{bn(prod['price'])}</a>{free_btn}</div></div>"""
     rel = [n for n in allnotes if n["slug"] != a["slug"]][:3]
     relh = "".join(note_card(n, i) for i, n in enumerate(rel))
-    return h + header("/notes/") + f"""
+    sec = CATPAGE.get(a["cat"], ("/notes/", "ফ্রি পড়া"))
+    return h + header(sec[0]) + f"""
 <section class="phero"><div class="blob b1"></div><div class="wrap" style="position:relative">
-<div class="crumb"><a href="/">হোম</a> › <a href="/notes/">ফ্রি পড়া</a> › {a['exam']}</div>
+<div class="crumb"><a href="/">হোম</a> › <a href="{sec[0]}">{sec[1]}</a> › {a['exam']}</div>
 <h1>{a['title']}</h1><p>{bn_date(a['date'])} · {a['exam']}</p></div></section>
 <section><div class="wrap"><article class="prose rv">
 <p class="lead2">{a['intro']}</p>
@@ -406,6 +407,19 @@ def page_note(a, allnotes):
 <a href="https://www.facebook.com/sharer/sharer.php?u={BASE}{path}" target="_blank" rel="noopener">Facebook</a></div></div>
 </div></section>
 <section style="padding-top:0"><div class="wrap"><div class="sec-head rv"><h2>আরও পড়ুন</h2></div><div class="ngrid">{relh}</div></div></section>
+{tg_band()}
+""" + FOOT
+
+CATPAGE = {"ca": ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), "jobs": ("/jobs/", "চাকরির খবর")}
+def page_cat(notes, cat, path, h1, lead, title, desc):
+    items = [n for n in notes if n["cat"] == cat]
+    h = head(title, desc, path, [breadcrumb([("হোম", "/"), (h1, path)])])
+    cards = "".join(note_card(n, i) for i, n in enumerate(items)) or '<p style="text-align:center">শিগগিরই আসছে।</p>'
+    return h + header(path) + f"""
+<section class="phero"><div class="blob b2"></div><div class="wrap" style="position:relative">
+<div class="crumb"><a href="/">হোম</a> › {h1}</div><h1>{h1}</h1><p>{lead}</p>
+<div class="btns" style="margin-top:24px"><a class="btn tg" href="{TG}" target="_blank" rel="noopener">✈️ রোজের খবর Telegram-এ</a></div></div></section>
+<section><div class="wrap"><div class="ngrid">{cards}</div></div></section>
 {tg_band()}
 """ + FOOT
 
@@ -446,7 +460,15 @@ def main():
     write("notes/index.html", page_notes_index(notes))
     for n in notes: write(f"notes/{n['slug']}/index.html", page_note(n, notes))
     write("feed.xml", rss(notes))
-    urls = [("/", "1.0", "daily", TODAY), ("/store/", "0.9", "daily", TODAY), ("/notes/", "0.9", "daily", TODAY), ("/free/", "0.8", "weekly", TODAY), ("/about/", "0.4", "monthly", TODAY)]
+    write("current-affairs/index.html", page_cat(notes, "ca", "/current-affairs/", "কারেন্ট অ্যাফেয়ার্স",
+        "রোজের গুরুত্বপূর্ণ খবর বাংলায় — প্রতিটা দুটো সূত্রে যাচাই করা, সঙ্গে MCQ। পুরো ফ্রি।",
+        "কারেন্ট অ্যাফেয়ার্স বাংলায় — রোজের খবর ও MCQ (WBP, রেল, SSC, WBPSC) | চাকরির পাঠশালা",
+        "রোজের কারেন্ট অ্যাফেয়ার্স বাংলায়, যাচাই করা তথ্য আর উত্তরসহ MCQ — WBP, KP, রেল, SSC ও WBPSC পরীক্ষার জন্য, পুরো ফ্রি।"))
+    write("jobs/index.html", page_cat(notes, "jobs", "/jobs/", "চাকরির খবর",
+        "পশ্চিমবঙ্গ, রেল, SSC ও পুলিশের খোলা ফর্ম আর শেষ তারিখ — বাংলায়, অফিসিয়াল সাইটের ঠিকানাসহ। পুরো ফ্রি।",
+        "চাকরির খবর বাংলায় — WBPSC, রেল, SSC, পুলিশের নতুন বিজ্ঞপ্তি ও শেষ তারিখ | চাকরির পাঠশালা",
+        "পশ্চিমবঙ্গ ও কেন্দ্রের সরকারি চাকরির নতুন বিজ্ঞপ্তি, পদ সংখ্যা, আবেদনের তারিখ ও অফিসিয়াল সাইট — বাংলায়, রোজ আপডেট, ফ্রি।"))
+    urls = [("/", "1.0", "daily", TODAY), ("/store/", "0.9", "daily", TODAY), ("/notes/", "0.9", "daily", TODAY), ("/current-affairs/", "0.9", "daily", TODAY), ("/jobs/", "0.9", "daily", TODAY), ("/free/", "0.8", "weekly", TODAY), ("/about/", "0.4", "monthly", TODAY)]
     urls += [(f"/notes/{n['slug']}/", "0.8", "monthly", n.get("updated", n["date"])) for n in notes]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{BASE}{u}</loc><lastmod>{lm}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u, p, c, lm in urls) + "</urlset>\n"
