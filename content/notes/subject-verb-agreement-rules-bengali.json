@@ -1,0 +1,143 @@
+{
+ "slug": "subject-verb-agreement-rules-bengali",
+ "date": "2026-12-04",
+ "cat": "clerk",
+ "exam": "WBPSC Clerkship · ইংরেজি",
+ "product_id": 2438538,
+ "free_id": 2438546,
+ "title": "Subject-Verb Agreement-এর ১২টি নিয়ম বাংলায় — উদাহরণ ও ১০টি MCQ",
+ "desc": "Error Spotting আর শূন্যস্থান পূরণের জন্য Subject-Verb Agreement-এর ১২টি দরকারি নিয়ম বাংলায় বোঝানো — either/neither, along with, a number of, many a সহ উত্তরসহ ১০টি MCQ।",
+ "intro": "ইংরেজির ভুল খোঁজা (Error Spotting) আর শূন্যস্থানের অনেক প্রশ্নই কর্তা আর ক্রিয়ার মিল নিয়ে। নিচের ১২টা নিয়ম জানা থাকলে বেশিরভাগ প্রশ্নের উত্তর সহজে আসবে।",
+ "sections": [
+  {
+   "h": "১২টি নিয়ম",
+   "html": "<ol class='rules'><li><b>একবচন কর্তা → একবচন ক্রিয়া।</b> He <u>writes</u>. They <u>write</u>.</li><li><b>A and B → বহুবচন।</b> Ram and Shyam <u>are</u> friends. কিন্তু একই ব্যক্তি বা এক জিনিস বোঝালে একবচন: Bread and butter <u>is</u> my breakfast.</li><li><b>Either…or / Neither…nor → কাছের কর্তা অনুযায়ী ক্রিয়া।</b> Neither the teacher nor the students <u>were</u> present.</li><li><b>with, along with, as well as, together with → প্রথম কর্তা অনুযায়ী।</b> The captain, along with his players, <u>has</u> arrived.</li><li><b>each, every, everyone, nobody, either, neither → একবচন।</b> Each of the boys <u>gets</u> a prize.</li><li><b>One of + বহুবচন বিশেষ্য → একবচন ক্রিয়া।</b> One of my friends <u>is</u> a doctor.</li><li><b>The number of → একবচন; A number of → বহুবচন।</b> The number of accidents <u>is</u> rising. A number of students <u>are</u> absent.</li><li><b>Collective noun এক দল হিসেবে → একবচন।</b> The committee <u>has</u> decided.</li><li><b>অগণনীয় বিশেষ্য (information, furniture, advice, news) → একবচন।</b> The news <u>is</u> true.</li><li><b>টাকা, সময়, দূরত্ব একটা পরিমাণ হিসেবে → একবচন।</b> Ten kilometres <u>is</u> a long walk.</li><li><b>Many a + একবচন বিশেষ্য + একবচন ক্রিয়া।</b> Many a man <u>has</u> tried.</li><li><b>There is / There are — পরের বিশেষ্য দেখে।</b> There <u>are</u> many books. There <u>is</u> a pen.</li></ol>"
+  }
+ ],
+ "examples": [
+  {
+   "q": "Either you or he ___ responsible. (is / are)",
+   "a": "কাছের কর্তা <i>he</i> → <b>is</b>।"
+  },
+  {
+   "q": "The teacher as well as the students ___ coming. (is / are)",
+   "a": "as well as থাকলে প্রথম কর্তা <i>The teacher</i> → <b>is</b>।"
+  },
+  {
+   "q": "Five hundred rupees ___ not a big amount. (is / are)",
+   "a": "টাকার পরিমাণ একসঙ্গে → <b>is</b>।"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Neither the teacher nor the students ___ present.",
+   "o": [
+    "was",
+    "were",
+    "is",
+    "has"
+   ],
+   "a": 1,
+   "e": "কাছের কর্তা students (বহুবচন) → were।"
+  },
+  {
+   "q": "The captain, along with his players, ___ arrived.",
+   "o": [
+    "have",
+    "has",
+    "are",
+    "were"
+   ],
+   "a": 1,
+   "e": "along with থাকলে প্রথম কর্তা The captain → has।"
+  },
+  {
+   "q": "Each of the boys ___ a prize.",
+   "o": [
+    "get",
+    "gets",
+    "are getting",
+    "have got"
+   ],
+   "a": 1,
+   "e": "Each → একবচন → gets।"
+  },
+  {
+   "q": "A number of students ___ absent today.",
+   "o": [
+    "is",
+    "are",
+    "was",
+    "has"
+   ],
+   "a": 1,
+   "e": "A number of = অনেক → বহুবচন → are।"
+  },
+  {
+   "q": "The number of accidents ___ increasing.",
+   "o": [
+    "is",
+    "are",
+    "were",
+    "have"
+   ],
+   "a": 0,
+   "e": "The number (সংখ্যাটা) → একবচন → is।"
+  },
+  {
+   "q": "Many a man ___ lost his life.",
+   "o": [
+    "have",
+    "has",
+    "are",
+    "were"
+   ],
+   "a": 1,
+   "e": "Many a + একবচন → has।"
+  },
+  {
+   "q": "Bread and butter ___ my favourite breakfast.",
+   "o": [
+    "is",
+    "are",
+    "were",
+    "have"
+   ],
+   "a": 0,
+   "e": "একটা খাবার বোঝাচ্ছে → is।"
+  },
+  {
+   "q": "The furniture in this room ___ very old.",
+   "o": [
+    "is",
+    "are",
+    "were",
+    "have"
+   ],
+   "a": 0,
+   "e": "furniture অগণনীয় → is।"
+  },
+  {
+   "q": "One of my friends ___ a doctor.",
+   "o": [
+    "is",
+    "are",
+    "were",
+    "have been"
+   ],
+   "a": 0,
+   "e": "One of + বহুবচন → একবচন ক্রিয়া is।"
+  },
+  {
+   "q": "There ___ many books on the table.",
+   "o": [
+    "is",
+    "are",
+    "was",
+    "has"
+   ],
+   "a": 1,
+   "e": "পরের বিশেষ্য books বহুবচন → are।"
+  }
+ ]
+}

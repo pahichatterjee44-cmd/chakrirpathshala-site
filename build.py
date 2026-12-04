@@ -1,0 +1,461 @@
+#!/usr/bin/env python3
+"""Build the চাকরির পাঠশালা static site into ./dist"""
+import json, os, shutil, sys, datetime
+
+BASE = os.environ.get("BASE", "https://chakrirpathshala.pages.dev").rstrip("/")
+STORE = "https://topmate.io/chakrirpathshala"
+TG = "https://t.me/ChakrirPathshalaWB"
+YT = "https://www.youtube.com/@ChakrirPathshalaWB"
+BLOG = "https://chakrirpathshala.blogspot.com"
+TODAY = datetime.date.today().isoformat()
+HERE = os.path.dirname(os.path.abspath(__file__))
+DIST = os.path.join(HERE, "dist")
+
+# Products that are already visible on Topmate get their own link; the rest open the store.
+HIDDEN = {2440171, 2440176}  # still hidden on Topmate (04.12) — these open the store page
+
+def link(pid):
+    return STORE if pid in HIDDEN else f"{STORE}/{pid}"
+
+BN = "০১২৩৪৫৬৭৮৯"
+def bn(n): return "".join(BN[int(c)] if c.isdigit() else c for c in str(n))
+
+# cat: clerk / ido / rail
+PRODUCTS = [
+    dict(id=2440304, free=None, cat="clerk", exam="WBPSC Clerkship (Part-I)", title="মক টেস্ট — ৫ সেটের বান্ডেল (৩১৬ MCQ + উত্তর ও ব্যাখ্যা)",
+         pts=["৫টা পূর্ণ মক, এক PDF-এ ৮৯ পাতা", "প্রতিটা প্রশ্নের ব্যাখ্যা", "আসল পরীক্ষার ধাঁচে"], price=99, badge="সেরা দাম"),
+    dict(id=2434826, free=None, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="পাটিগণিত — ৫০০টি সাজেস্টিভ প্রশ্ন (সমাধানসহ)",
+         pts=["৫০০টি MCQ", "প্রতিটার উত্তর ও সমাধান", "সব অধ্যায় একসঙ্গে"], price=49),
+    dict(id=2428667, free=2428679, cat="clerk", exam="WBPSC Clerkship (Part-I)", title="শেষ ১ মাসের প্ল্যান + সম্পূর্ণ রিভিশন নোটস",
+         pts=["২৭ পাতার রিভিশন নোট", "দিন-ধরে পড়ার পরিকল্পনা", "সব বিষয়ের সারসংক্ষেপ"], price=29, badge="জনপ্রিয়"),
+    dict(id=2430282, free=2430283, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="অংশীদারি কারবার (Partnership)",
+         pts=["১৬ পাতার বাংলা নোট", "৬০টি MCQ, উত্তরসহ", "শর্টকাট ও সূত্র"], price=29),
+    dict(id=2434072, free=2434075, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="বাট্টা (Discount) — সত্য ও মহাজনী বাট্টাসহ",
+         pts=["১৭ পাতা, ৩৬টি সমাধান করা উদাহরণ", "৬০টি MCQ", "ধারাবাহিক ছাড় ও অফারের অঙ্ক"], price=29),
+    dict(id=2434076, free=2434077, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="সুদকষা — সরল ও চক্রবৃদ্ধি সুদ",
+         pts=["১৯ পাতা, ২৫টি সমাধান করা উদাহরণ", "৬৪টি MCQ", "কিস্তি, CI−SI, বৃদ্ধি ও অবচয়"], price=29),
+    dict(id=2434108, free=2434119, cat="clerk", exam="WBPSC Clerkship · রিজনিং", title="ঘড়ি ও ক্যালেন্ডার (Clock & Calendar)",
+         pts=["১৮ পাতা, ২৪টি সমাধান করা উদাহরণ", "৬৪টি MCQ", "কোণের সূত্র, বিজোড় দিন, আয়নার ঘড়ি"], price=29),
+    dict(id=2438538, free=2438546, cat="clerk", exam="WBPSC Clerkship · ইংরেজি", title="Subject-Verb Agreement ও Error Spotting",
+         pts=["১৬ পাতা, ১২টি নিয়ম বাংলায়", "৬৪টি MCQ", "ভুল খোঁজার প্রশ্নের কৌশল"], price=29),
+    dict(id=2438548, free=2438550, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="মিশ্রণ ও অ্যালিগেশন (Mixture & Alligation)",
+         pts=["১৭ পাতা, ৪৫+ সমাধান করা উদাহরণ", "৬৪টি MCQ", "আড়াআড়ি নিয়ম, বারবার প্রতিস্থাপন"], price=29),
+    dict(id=2440171, free=2440176, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="সময় ও কার্য, নল ও চৌবাচ্চা",
+         pts=["বাংলায় সম্পূর্ণ নোট", "৬৪টি MCQ", "LCM পদ্ধতির শর্টকাট"], price=29),
+    dict(id=2428612, free=None, cat="ido", exam="WBPSC IDO", title="Part 1: শিল্প নিরাপত্তা (Industrial Safety)",
+         pts=["বিস্তারিত বাংলা নোট", "১১৭টি MCQ", "আইন ও নিরাপত্তা ব্যবস্থা"], price=29),
+    dict(id=2440221, free=2440230, cat="ido", exam="WBPSC IDO", title="Part 4: পরিবেশ, বাস্তুতন্ত্র ও জলবায়ু পরিবর্তন",
+         pts=["১৬ পাতার নোট", "১৫৫টি MCQ", "জলবায়ু চুক্তি ও পরিবেশ আইন"], price=29, badge="নতুন"),
+    dict(id=2427095, free=None, cat="rail", exam="রেল গ্রুপ-D ও NTPC", title="বিজ্ঞান — সেট ১ (১০০ MCQ)",
+         pts=["১০০টি বাছাই করা প্রশ্ন", "উত্তর ও ব্যাখ্যা", "পদার্থ, রসায়ন, জীবন বিজ্ঞান"], price=19),
+    dict(id=2440296, free=2440289, cat="police", exam="WBP / KP কনস্টেবল", title="⭐ সম্পূর্ণ কিট — রোডম্যাপ + ইন্টারভিউ + ডকুমেন্ট চেকলিস্ট",
+         pts=["৩টে PDF একসঙ্গে (১৯ পাতা)", "আলাদা কিনলে ₹১২৭", "লিখিত, PET, ইন্টারভিউ — সব ধাপ"], price=79, badge="কম্বো"),
+    dict(id=2440294, free=None, cat="police", exam="WBP / KP কনস্টেবল", title="৯০ দিনের প্রস্তুতি রোডম্যাপ (লিখিত + PET + ইন্টারভিউ)",
+         pts=["সপ্তাহ ধরে কী পড়বেন", "দৌড়ের প্রস্তুতির পরিকল্পনা", "ইন্টারভিউয়ের আগের কাজ"], price=49),
+    dict(id=2440279, free=2440289, cat="police", exam="WBP / KP কনস্টেবল", title="ইন্টারভিউ প্রশ্নব্যাংক — ১২০ প্রশ্ন + উত্তরের ধরন",
+         pts=["১২০টা সম্ভাব্য প্রশ্ন", "নমুনা উত্তর", "পরিস্থিতির প্রশ্ন"], price=49),
+    dict(id=2440291, free=None, cat="police", exam="WBP/KP ও রেল (RRB)", title="ডকুমেন্ট ভেরিফিকেশন চেকলিস্ট",
+         pts=["টিক দিয়ে মিলিয়ে নেওয়ার তালিকা", "কোনো নথি বাদ যাবে না", "পুলিশ ও রেল দুটোর জন্য"], price=29),
+    dict(id=2440297, free=None, cat="other", exam="সব চাকরির জন্য", title="সরকারি চাকরির বায়োডাটা (বাংলা) + Resume (English) — Word টেমপ্লেট",
+         pts=["এডিট করার মতো Word ফাইল", "বাংলা ও ইংরেজি দুটোই", "ভর্তি করে সঙ্গে সঙ্গে প্রিন্ট"], price=29),
+]
+TOTAL_MCQ = 60+60+64+64+64+64+64+117+155+100+500+316
+N_PAID = len(PRODUCTS)
+N_FREE = len({p["free"] for p in PRODUCTS if p["free"]})
+
+def head(title, desc, path, extra_ld=None, og_type="website"):
+    url = BASE + path
+    ld = [{
+        "@context": "https://schema.org", "@type": "Organization", "name": "চাকরির পাঠশালা",
+        "alternateName": "Chakrir Pathshala", "url": BASE + "/", "logo": BASE + "/assets/logo-512.png",
+        "sameAs": [TG, YT, BLOG, STORE]}]
+    if extra_ld: ld += extra_ld
+    lds = "\n".join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>' for x in ld)
+    return f"""<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{desc}">
+<link rel="canonical" href="{url}">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#0b1533">
+<meta name="google-site-verification" content="1vyGnRssPlPSw2D2Egmm0GjKCkDaRSXvE35PUDnJYVc">
+<meta property="og:type" content="{og_type}">
+<meta property="og:locale" content="bn_IN">
+<meta property="og:site_name" content="চাকরির পাঠশালা">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}/assets/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{BASE}/assets/og.png">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/logo-512.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="চাকরির পাঠশালা — ফ্রি পড়া" href="/feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css?v=2">
+{lds}
+</head>
+<body>
+<a class="skip" href="#main">মূল লেখায় যান</a>
+<div class="progress" aria-hidden="true"></div>
+<div class="strip">🎁 প্রতিটা নোটের ফ্রি স্যাম্পল PDF — <a href="/free/">এখনই নামান</a> · পুরো সেট ₹১৯ থেকে</div>
+"""
+
+def header(active):
+    items = [("/", "হোম"), ("/store/", "নোটের দোকান"), ("/notes/", "ফ্রি পড়া"), ("/free/", "ফ্রি PDF"), ("/about/", "আমাদের কথা")]
+    a = "".join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in items)
+    return f"""<header class="hdr"><div class="wrap">
+<a class="logo" href="/" aria-label="চাকরির পাঠশালা — হোম"><span class="mark">📚</span>চাকরির পাঠশালা</a>
+<button class="burger" aria-label="মেনু" aria-expanded="false">☰</button>
+<nav class="nav" aria-label="প্রধান মেনু">{a}<a class="cta" href="{TG}" target="_blank" rel="noopener">Telegram-এ যোগ দিন</a></nav>
+</div></header>
+<main id="main">
+"""
+
+FOOT = f"""</main>
+<footer class="ftr"><div class="wrap">
+<div class="cols">
+<div><a class="logo" href="/"><span class="mark">📚</span>চাকরির পাঠশালা</a>
+<p>পশ্চিমবঙ্গ সরকার ও রেলের চাকরির পরীক্ষার জন্য সহজ বাংলায় নোট আর MCQ — কম দামে, ফ্রি স্যাম্পলসহ।</p></div>
+<div><h4>পাতা</h4><a href="/">হোম</a><a href="/store/">নোটের দোকান</a><a href="/notes/">ফ্রি পড়া ও MCQ</a><a href="/free/">ফ্রি PDF</a><a href="/about/">আমাদের কথা</a></div>
+<div><h4>পরীক্ষা</h4><a href="/store/#clerk">WBPSC Clerkship</a><a href="/store/#ido">WBPSC IDO</a><a href="/store/#rail">রেল গ্রুপ-D ও NTPC</a><a href="/store/#police">WBP / KP কনস্টেবল</a></div>
+<div><h4>আমাদের সঙ্গে থাকুন</h4><a href="{TG}" target="_blank" rel="noopener">Telegram চ্যানেল</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a><a href="{BLOG}" target="_blank" rel="noopener">ব্লগ</a><a href="{STORE}" target="_blank" rel="noopener">Topmate দোকান</a></div>
+</div>
+<div class="copy">© {bn(datetime.date.today().year)} চাকরির পাঠশালা · সব নোট নিজেদের লেখা · কেনাকাটা নিরাপদে Topmate-এর মাধ্যমে</div>
+</div></footer>
+<button class="totop" aria-label="ওপরে যান">↑</button>
+<script src="/assets/app.js?v=2" defer></script>
+</body></html>
+"""
+
+def card(p, i=0):
+    cls = {"clerk": "t-clerk", "ido": "t-ido", "rail": "t-rail", "police": "t-police", "other": "t-other"}[p["cat"]]
+    badge = f'<span class="badge">{p["badge"]}</span>' if p.get("badge") else ""
+    pts = "".join(f"<li>{x}</li>" for x in p["pts"])
+    free = f'<a class="free" href="{link(p["free"])}" target="_blank" rel="noopener">ফ্রি স্যাম্পল</a>' if p["free"] else ""
+    d = f" d{i%3+1}" if i else ""
+    return f"""<article class="prod {cls} rv{d}" data-cat="{p['cat']}">{badge}
+<div class="top"><div class="exam">{p['exam']}</div><h3>{p['title']}</h3></div>
+<div class="body"><ul>{pts}</ul>
+<div class="foot"><div class="amt">₹{bn(p['price'])} <small>PDF</small></div>
+<div class="acts">{free}<a class="buy" href="{link(p['id'])}" target="_blank" rel="noopener">কিনুন →</a></div></div></div>
+</article>"""
+
+def products_ld():
+    items = []
+    for i, p in enumerate(PRODUCTS, 1):
+        items.append({"@type": "ListItem", "position": i, "item": {
+            "@type": "Product", "name": f"{p['exam']} — {p['title']} (PDF নোট)",
+            "description": " · ".join(p["pts"]), "brand": {"@type": "Brand", "name": "চাকরির পাঠশালা"},
+            "image": BASE + "/assets/og.png",
+            "offers": {"@type": "Offer", "price": str(p["price"]), "priceCurrency": "INR",
+                       "availability": "https://schema.org/InStock", "url": link(p["id"])}}})
+    return {"@context": "https://schema.org", "@type": "ItemList", "name": "চাকরির পাঠশালা — PDF নোট", "itemListElement": items}
+
+FAQ = [
+    ("নোট কীভাবে কিনব?", "যে নোট চান তার পাশে ‘কিনুন’ টিপুন। Topmate-এর পাতা খুলবে, সেখানে নাম আর ইমেল দিয়ে UPI বা কার্ডে টাকা দিন। টাকা দেওয়ার সঙ্গে সঙ্গে PDF ডাউনলোডের লিংক পেয়ে যাবেন।"),
+    ("কেনার আগে নোট দেখে নেওয়া যায়?", "হ্যাঁ। প্রায় প্রতিটা সেটের ফ্রি স্যাম্পল PDF আছে। ‘ফ্রি PDF’ পাতা থেকে বিনা খরচে নামিয়ে দেখে নিন, পছন্দ হলে তবেই পুরো সেট কিনুন।"),
+    ("নোট কোন ভাষায়?", "সব নোট সহজ বাংলায় লেখা। ইংরেজির নিয়মগুলোও বাংলায় বোঝানো, উদাহরণ ইংরেজিতে।"),
+    ("মোবাইলে পড়া যাবে?", "হ্যাঁ, সব নোট PDF। মোবাইল, ট্যাবলেট বা কম্পিউটার — যেকোনো জায়গায় পড়তে আর প্রিন্ট করতে পারবেন।"),
+    ("নতুন নোটের খবর কোথায় পাব?", "আমাদের Telegram চ্যানেলে যোগ দিন। নতুন সেট আর ফ্রি স্যাম্পল সবার আগে ওখানেই দেওয়া হয়।"),
+]
+def faq_html():
+    return "".join(f'<details class="rv"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ)
+def faq_ld():
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
+
+TOPICS = ["অংশীদারি কারবার", "বাট্টা", "সুদকষা", "ঘড়ি ও ক্যালেন্ডার", "Subject-Verb Agreement", "মিশ্রণ ও অ্যালিগেশন",
+          "সময় ও কার্য", "নল ও চৌবাচ্চা", "শিল্প নিরাপত্তা", "পরিবেশ ও জলবায়ু", "রেলের বিজ্ঞান"]
+
+def filters():
+    return """<div class="filters rv" role="group" aria-label="পরীক্ষা বাছুন">
+<button class="on" data-f="all" aria-pressed="true">সব নোট</button>
+<button data-f="clerk" aria-pressed="false">WBPSC Clerkship</button>
+<button data-f="ido" aria-pressed="false">WBPSC IDO</button>
+<button data-f="rail" aria-pressed="false">রেল গ্রুপ-D ও NTPC</button>
+<button data-f="police" aria-pressed="false">WBP / KP কনস্টেবল</button>
+<button data-f="other" aria-pressed="false">অন্যান্য</button></div>"""
+
+def tg_band():
+    return f"""<section><div class="wrap"><div class="band rv">
+<div><span class="kicker">ফ্রি · প্রতিদিন</span><h2>Telegram চ্যানেলে যোগ দিন</h2>
+<p>নতুন নোটের ফ্রি স্যাম্পল, পরীক্ষার খবর আর রোজের প্রশ্ন — সবার আগে আপনার ফোনে।</p>
+<a class="btn tg" href="{TG}" target="_blank" rel="noopener">✈️ চ্যানেলে যোগ দিন</a></div>
+<div class="tgicon" aria-hidden="true">✈️</div></div></div></section>"""
+
+def page_home(notes=()):
+    h = head("চাকরির পাঠশালা — WBPSC Clerkship, IDO ও রেলের বাংলা নোট ও MCQ PDF",
+             "WBPSC Clerkship, WBPSC IDO, রেল গ্রুপ-D, NTPC ও WBP/KP কনস্টেবল পরীক্ষার জন্য সহজ বাংলায় নোট, ফ্রি পড়া আর উত্তরসহ MCQ। প্রতিটা সেটের ফ্রি স্যাম্পল, দাম ₹১৯ থেকে।",
+             "/", [faq_ld(), {"@context": "https://schema.org", "@type": "WebSite", "name": "চাকরির পাঠশালা", "url": BASE + "/", "inLanguage": "bn"}])
+    feat = PRODUCTS[:3]
+    marq = "".join(f"<span>{t}</span>" for t in TOPICS * 2)
+    cards = "".join(card(p, i) for i, p in enumerate(PRODUCTS))
+    return h + header("/") + f"""
+<section class="hero" style="padding-top:clamp(60px,9vw,120px)">
+<div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grid-bg"></div>
+<div class="wrap">
+<div>
+<span class="pill rv"><span class="dot"></span>নতুন নোট যোগ হচ্ছে নিয়মিত</span>
+<h1 class="rv d1">সরকারি চাকরির প্রস্তুতি,<br><span class="grad">এবার সহজ বাংলায়</span></h1>
+<p class="lead rv d2">WBPSC Clerkship, IDO আর রেলের পরীক্ষার জন্য গুছিয়ে লেখা নোট, শর্টকাট আর উত্তরসহ MCQ — PDF-এ, এক কাপ চায়ের দামে।</p>
+<div class="btns rv d3"><a class="btn pri" href="/store/">📘 সব নোট দেখুন</a><a class="btn ghost" href="/free/">🎁 ফ্রি PDF নিন</a></div>
+<div class="stats rv d3">
+<div class="stat"><b data-count="{N_PAID}" data-suf="টি">{bn(N_PAID)}টি</b><span>নোট সেট</span></div>
+<div class="stat"><b data-count="{TOTAL_MCQ//100*100}" data-suf="+">{bn(TOTAL_MCQ//100*100)}+</b><span>উত্তরসহ MCQ</span></div>
+<div class="stat"><b data-count="{N_FREE}" data-suf="টি">{bn(N_FREE)}টি</b><span>ফ্রি স্যাম্পল</span></div>
+</div></div>
+<div class="stack" aria-hidden="true">
+<div class="fcard c1"><span class="tag">{feat[0]['exam']}</span><h3>{feat[0]['title']}</h3><div class="meta">{feat[0]['pts'][0]}</div><div class="bar"><i style="--w:92%"></i></div><div class="price"><span>পুরো সেট</span><b>₹{bn(feat[0]['price'])}</b></div></div>
+<div class="fcard c2"><span class="tag">WBPSC IDO</span><h3>পরিবেশ, বাস্তুতন্ত্র ও জলবায়ু</h3><div class="meta">১৫৫টি MCQ</div><div class="bar"><i style="--w:76%"></i></div><div class="price"><span>পুরো সেট</span><b>₹২৯</b></div></div>
+<div class="fcard c3"><span class="tag">রেল গ্রুপ-D</span><h3>বিজ্ঞান — ১০০ MCQ</h3><div class="meta">উত্তর ও ব্যাখ্যাসহ</div><div class="bar"><i style="--w:64%"></i></div><div class="price"><span>পুরো সেট</span><b>₹১৯</b></div></div>
+</div></div></section>
+<div class="marq" aria-hidden="true"><div class="track">{marq}</div></div>
+
+<section><div class="wrap">
+<div class="sec-head rv"><span class="kicker">কেন আমরা</span><h2>পড়া হোক কম সময়ে, বেশি নম্বরে</h2><p>বাজারের মোটা বইয়ের ভিড়ে যা দরকার শুধু সেটুকু — পরীক্ষার ধাঁচ মেনে।</p></div>
+<div class="features">
+<div class="feat rv"><div class="ic">🎯</div><h3>সিলেবাস মেনে</h3><p>প্রতিটা সেট পরীক্ষার সিলেবাস আর আগের প্রশ্নের ধরন দেখে বানানো।</p></div>
+<div class="feat rv d1"><div class="ic">⚡</div><h3>শর্টকাট ও কৌশল</h3><p>সূত্র, ধাপে ধাপে সমাধান আর মনে রাখার সহজ কৌশল — সময় বাঁচবে পরীক্ষার হলে।</p></div>
+<div class="feat rv d2"><div class="ic">✅</div><h3>উত্তরসহ MCQ</h3><p>প্রতিটা টপিকে ৬০–১৫৫টি অনুশীলনের প্রশ্ন, শেষে উত্তর মিলিয়ে নেওয়ার তালিকা।</p></div>
+<div class="feat rv d3"><div class="ic">💸</div><h3>কম দাম, ফ্রি স্যাম্পল</h3><p>বেশিরভাগ সেট ₹১৯–₹২৯। কেনার আগে ফ্রি স্যাম্পল পড়ে দেখে নিন।</p></div>
+</div></div></section>
+
+<section id="notes" style="background:#fff"><div class="wrap">
+<div class="sec-head rv"><span class="kicker">নোটের দোকান</span><h2>আপনার পরীক্ষার নোট বেছে নিন</h2><p>‘কিনুন’ টিপলে Topmate-এ নিরাপদে UPI-তে টাকা দিয়ে সঙ্গে সঙ্গে PDF পাবেন।</p></div>
+{filters()}
+<div class="products">{cards}</div>
+</div></section>
+
+<section><div class="wrap">
+<div class="sec-head rv"><span class="kicker">ফ্রি পড়া · নিয়মিত নতুন</span><h2>আজকের পড়া — সূত্র, উদাহরণ আর MCQ</h2><p>টাকা ছাড়াই পড়ুন, উত্তরে টিপে নিজেকে যাচাই করুন।</p></div>
+<div class="ngrid">{"".join(note_card(n, i) for i, n in enumerate(list(notes)[:6]))}</div>
+<div class="btns rv" style="justify-content:center;margin-top:30px"><a class="btn dark" href="/notes/">সব ফ্রি পড়া দেখুন →</a></div>
+</div></section>
+
+<section style="padding-top:0"><div class="wrap">
+<div class="sec-head rv"><span class="kicker">কীভাবে পাবেন</span><h2>মাত্র তিন ধাপে নোট আপনার হাতে</h2></div>
+<div class="steps">
+<div class="step rv"><h3>নোট বাছুন</h3><p>আপনার পরীক্ষা আর টপিক অনুযায়ী সেট বেছে ‘কিনুন’ টিপুন। চাইলে আগে ফ্রি স্যাম্পল দেখে নিন।</p></div>
+<div class="step rv d1"><h3>টাকা দিন</h3><p>Topmate-এর পাতায় নাম ও ইমেল দিয়ে UPI, কার্ড বা নেট ব্যাঙ্কিং-এ টাকা দিন।</p></div>
+<div class="step rv d2"><h3>PDF নামান</h3><p>সঙ্গে সঙ্গে ডাউনলোডের লিংক পাবেন, ইমেলেও আসবে। মোবাইলেই পড়া শুরু করুন।</p></div>
+</div></div></section>
+
+{tg_band()}
+
+<section style="padding-top:0"><div class="wrap">
+<div class="sec-head rv"><span class="kicker">প্রশ্ন-উত্তর</span><h2>সাধারণ জিজ্ঞাসা</h2></div>
+<div class="faq">{faq_html()}</div></div></section>
+""" + FOOT
+
+def page_store():
+    h = head("নোটের দোকান — WBPSC Clerkship, IDO ও রেলের বাংলা PDF নোট | চাকরির পাঠশালা",
+             "WBPSC Clerkship-এর অঙ্ক, রিজনিং ও ইংরেজি, WBPSC IDO আর রেল গ্রুপ-D বিজ্ঞানের বাংলা নোট ও MCQ PDF — দাম ₹১৯–₹২৯, ফ্রি স্যাম্পলসহ।",
+             "/store/", [products_ld(), breadcrumb([("হোম", "/"), ("নোটের দোকান", "/store/")])])
+    groups = [("clerk", "WBPSC Clerkship (Part-I)", "অঙ্ক, রিজনিং আর ইংরেজির টপিক ধরে ধরে নোট ও MCQ।"),
+              ("ido", "WBPSC IDO", "শিল্প নিরাপত্তা, পরিবেশ ও জলবায়ু — পার্ট অনুযায়ী নোট।"),
+              ("rail", "রেল গ্রুপ-D ও NTPC", "বিজ্ঞানের বাছাই করা প্রশ্ন, উত্তর ও ব্যাখ্যাসহ।"),
+              ("police", "WBP / KP কনস্টেবল", "রোডম্যাপ, ইন্টারভিউ প্রশ্নব্যাংক আর ডকুমেন্ট চেকলিস্ট।"),
+              ("other", "অন্যান্য", "চাকরির আবেদনের কাজে লাগে এমন টেমপ্লেট।")]
+    body = ""
+    for g, name, sub in groups:
+        cs = "".join(card(p, i) for i, p in enumerate([p for p in PRODUCTS if p["cat"] == g]))
+        body += f"""<div id="{g}" style="scroll-margin-top:90px;margin-bottom:60px"><div class="sec-head rv" style="text-align:left;margin:0 0 26px;max-width:none"><h2>{name}</h2><p>{sub}</p></div><div class="products">{cs}</div></div>"""
+    return h + header("/store/") + f"""
+<section class="phero"><div class="blob b1"></div><div class="wrap" style="position:relative">
+<div class="crumb"><a href="/">হোম</a> › নোটের দোকান</div>
+<h1>নোটের দোকান</h1><p>{bn(N_PAID)}টি নোট সেট, সব মিলিয়ে {bn(TOTAL_MCQ//100*100)}+ উত্তরসহ MCQ। বেশিরভাগ সেট ₹১৯–₹২৯ — Topmate-এ নিরাপদে কিনুন, সঙ্গে সঙ্গে PDF পান।</p>
+<div class="btns" style="margin-top:24px"><a class="btn pri" href="{STORE}" target="_blank" rel="noopener">🛒 পুরো দোকান Topmate-এ</a><a class="btn ghost" href="/free/">🎁 আগে ফ্রি স্যাম্পল</a></div>
+</div></section>
+<section><div class="wrap">{body}</div></section>
+{tg_band()}
+""" + FOOT
+
+def page_free():
+    h = head("ফ্রি PDF — WBPSC ও রেলের বাংলা নোটের ফ্রি স্যাম্পল | চাকরির পাঠশালা",
+             "WBPSC Clerkship, WBPSC IDO ও WBP/KP কনস্টেবল ইন্টারভিউয়ের বাংলা নোটের ফ্রি স্যাম্পল PDF বিনা খরচে নামান। পছন্দ হলে পুরো সেট কিনুন।",
+             "/free/", [breadcrumb([("হোম", "/"), ("ফ্রি PDF", "/free/")])])
+    rows = ""
+    seen = set(); frees = []
+    for p in PRODUCTS:
+        if p["free"] and p["free"] not in seen: seen.add(p["free"]); frees.append(p)
+    for i, p in enumerate(frees):
+        rows += f"""<article class="prod t-{'clerk' if p['cat']=='clerk' else p['cat']} rv d{i%3+1}" data-cat="{p['cat']}">
+<span class="badge" style="color:#0b7d70">ফ্রি</span>
+<div class="top"><div class="exam">{p['exam']}</div><h3>{p['title']} — স্যাম্পল</h3></div>
+<div class="body"><ul><li>প্রতিটা অংশ থেকে বাছাই করা পাতা</li><li>কয়েকটা MCQ, উত্তরসহ</li><li>বিনা খরচে — ₹০</li></ul>
+<div class="foot"><div class="amt">₹০</div><div class="acts"><a class="free" href="{link(p['free'])}" target="_blank" rel="noopener">ফ্রি নামান</a><a class="buy" href="{link(p['id'])}" target="_blank" rel="noopener">পুরো সেট ₹{bn(p['price'])}</a></div></div></div></article>"""
+    return h + header("/free/") + f"""
+<section class="phero"><div class="blob b2"></div><div class="wrap" style="position:relative">
+<div class="crumb"><a href="/">হোম</a> › ফ্রি PDF</div>
+<h1>ফ্রি স্যাম্পল PDF</h1><p>কেনার আগে নিজে পড়ে দেখুন। প্রতিটা স্যাম্পল বিনা খরচে — Topmate-এ শুধু নাম আর ইমেল দিলেই ডাউনলোডের লিংক পাবেন। আরও ফ্রি জিনিস রোজ Telegram চ্যানেলে।</p>
+<div class="btns" style="margin-top:24px"><a class="btn tg" href="{TG}" target="_blank" rel="noopener">✈️ Telegram চ্যানেল</a></div>
+</div></section>
+<section><div class="wrap">{filters()}<div class="products">{rows}</div></div></section>
+""" + FOOT
+
+def page_about():
+    h = head("আমাদের কথা | চাকরির পাঠশালা",
+             "চাকরির পাঠশালা পশ্চিমবঙ্গ সরকার ও রেলের চাকরির পরীক্ষার্থীদের জন্য সহজ বাংলায় নোট আর MCQ বানায় — কম দামে, ফ্রি স্যাম্পলসহ।",
+             "/about/", [breadcrumb([("হোম", "/"), ("আমাদের কথা", "/about/")])])
+    return h + header("/about/") + f"""
+<section class="phero"><div class="blob b1"></div><div class="wrap" style="position:relative">
+<div class="crumb"><a href="/">হোম</a> › আমাদের কথা</div><h1>আমাদের কথা</h1>
+<p>বাংলার চাকরিপ্রার্থীদের জন্য, বাংলায়।</p></div></section>
+<section><div class="wrap"><div class="prose rv">
+<h2 style="margin-top:0">চাকরির পাঠশালা কী?</h2>
+<p>চাকরির পাঠশালা পশ্চিমবঙ্গের সরকারি চাকরি আর রেলের পরীক্ষার প্রস্তুতির জন্য সহজ বাংলায় নোট আর অনুশীলনের প্রশ্ন বানায়। প্রতিটা সেট একটা টপিক ধরে — নিয়ম, সূত্র, ধাপে ধাপে সমাধান করা উদাহরণ আর শেষে উত্তরসহ MCQ।</p>
+<h2>আমরা কী ভাবে কাজ করি</h2>
+<ul>
+<li>পরীক্ষার সিলেবাস আর আগের বছরের প্রশ্নের ধরন দেখে টপিক বাছি।</li>
+<li>যে টপিকের গোছানো বাংলা নোট বাজারে কম, সেগুলোকে আগে গুরুত্ব দিই।</li>
+<li>প্রতিটা অঙ্কের উত্তর আলাদা করে মিলিয়ে দেখি।</li>
+<li>প্রতিটা সেটের ফ্রি স্যাম্পল রাখি, যাতে কেনার আগে আপনি নিজে বিচার করতে পারেন।</li>
+</ul>
+<h2>কেনাকাটা</h2>
+<p>সব PDF বিক্রি হয় <a href="{STORE}" target="_blank" rel="noopener" style="color:#d85a00;font-weight:700">Topmate</a>-এর মাধ্যমে — UPI, কার্ড বা নেট ব্যাঙ্কিং-এ নিরাপদে টাকা দেওয়া যায়, আর সঙ্গে সঙ্গে ডাউনলোডের লিংক আসে।</p>
+<h2>যোগাযোগ</h2>
+<p>নোট নিয়ে কোনো প্রশ্ন বা কোন টপিকের নোট চান জানাতে আমাদের <a href="{TG}" target="_blank" rel="noopener" style="color:#d85a00;font-weight:700">Telegram চ্যানেলে</a> যোগাযোগ করুন। ইমেল: pathshalachakrir@gmail.com</p>
+</div></div></section>
+{tg_band()}
+""" + FOOT
+
+def page_404():
+    h = head("পাতাটা পাওয়া যায়নি | চাকরির পাঠশালা", "আপনি যে পাতাটা খুঁজছেন সেটা নেই।", "/404")
+    h = h.replace('<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex">')
+    return h + header("") + """<section class="phero" style="min-height:60vh;display:grid;place-items:center;text-align:center"><div class="blob b1"></div><div class="wrap" style="position:relative">
+<h1 style="font-size:90px;margin:0">৪০৪</h1><p style="margin:0 auto 24px">এই পাতাটা পাওয়া যায়নি। হয়তো ঠিকানা বদলেছে।</p>
+<div class="btns" style="justify-content:center"><a class="btn pri" href="/">হোমে ফিরুন</a><a class="btn ghost" href="/store/">নোটের দোকান</a></div></div></section>""" + FOOT
+
+def breadcrumb(items):
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": BASE + u} for i, (n, u) in enumerate(items, 1)]}
+
+# ───────────── free study articles (content/notes/*.json) ─────────────
+import glob, html as _html
+NOTES_DIR = os.path.join(HERE, "content", "notes")
+def load_notes():
+    out = []
+    for f in glob.glob(os.path.join(NOTES_DIR, "*.json")):
+        with open(f, encoding="utf-8") as fh: out.append(json.load(fh))
+    out.sort(key=lambda a: (a["date"], a.get("order", 0), a["slug"]), reverse=True)
+    return out
+PBY = {}
+def bn_date(iso):
+    y, m, d = iso.split("-")
+    months = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"]
+    return f"{bn(int(d))} {months[int(m)-1]} {bn(y)}"
+CATNAME = {"clerk": "WBPSC Clerkship", "ido": "WBPSC IDO", "rail": "রেল", "police": "WBP / KP", "other": "সাধারণ", "gk": "সাধারণ জ্ঞান"}
+def note_card(a, i=0):
+    return f"""<a class="ncard rv d{i%3+1}" href="/notes/{a['slug']}/">
+<span class="ntag">{a['exam']}</span><h3>{a['title']}</h3><p>{a['desc']}</p>
+<span class="nmeta">{bn_date(a['date'])} · {bn(len(a.get('quiz', [])))}টি MCQ →</span></a>"""
+
+def quiz_html(qs):
+    out = ['<div class="quiz" data-quiz>']
+    for i, q in enumerate(qs, 1):
+        opts = "".join(f'<button type="button" class="qo" data-ok="{1 if j == q["a"] else 0}">{"কখগঘ"[j]}) {o}</button>' for j, o in enumerate(q["o"]))
+        out.append(f'<div class="qq"><p class="qt"><b>{bn(i)}.</b> {q["q"]}</p><div class="qopts">{opts}</div><p class="qe" hidden>✔ সঠিক উত্তর: <b>{"কখগঘ"[q["a"]]}) {q["o"][q["a"]]}</b> — {q["e"]}</p></div>')
+    out.append(f'<div class="qscore" aria-live="polite">মোট {bn(len(qs))}টি প্রশ্ন — উত্তর বাছলেই সঠিক-ভুল দেখাবে।</div></div>')
+    return "".join(out)
+
+def page_note(a, allnotes):
+    path = f"/notes/{a['slug']}/"
+    prod = PBY.get(a.get("product_id"))
+    art = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"][:110], "description": a["desc"],
+           "inLanguage": "bn", "datePublished": a["date"], "dateModified": a.get("updated", a["date"]),
+           "author": {"@type": "Organization", "name": "চাকরির পাঠশালা", "url": BASE + "/"},
+           "publisher": {"@type": "Organization", "name": "চাকরির পাঠশালা", "logo": {"@type": "ImageObject", "url": BASE + "/assets/logo-512.png"}},
+           "image": BASE + "/assets/og.png", "mainEntityOfPage": BASE + path}
+    h = head(a["title"] + " | চাকরির পাঠশালা", a["desc"], path,
+             [art, breadcrumb([("হোম", "/"), ("ফ্রি পড়া", "/notes/"), (a["title"][:60], path)])], og_type="article")
+    secs = "".join(f"<h2>{x['h']}</h2>{x['html']}" for x in a.get("sections", []))
+    exs = ""
+    if a.get("examples"):
+        exs = "<h2>সমাধান করা উদাহরণ</h2>" + "".join(
+            f'<div class="ex"><p class="exq"><b>উদাহরণ {bn(i)}:</b> {e["q"]}</p><p class="exa"><b>সমাধান:</b> {e["a"]}</p></div>' for i, e in enumerate(a["examples"], 1))
+    quiz = f"<h2>নিজে যাচাই করুন — {bn(len(a['quiz']))}টি MCQ</h2>" + quiz_html(a["quiz"]) if a.get("quiz") else ""
+    cta = ""
+    if prod:
+        free_btn = f'<a class="btn ghost2" href="{link(prod["free"])}" target="_blank" rel="noopener">🎁 ফ্রি স্যাম্পল PDF</a>' if prod.get("free") else ""
+        cta = f"""<div class="ctabox rv"><div><span class="kicker">পুরো নোট চান?</span><h3>{prod['exam']} — {prod['title']}</h3>
+<p>{" · ".join(prod['pts'])} — মাত্র <b>₹{bn(prod['price'])}</b></p></div>
+<div class="btns"><a class="btn pri" href="{link(prod['id'])}" target="_blank" rel="noopener">📘 পুরো সেট কিনুন ₹{bn(prod['price'])}</a>{free_btn}</div></div>"""
+    rel = [n for n in allnotes if n["slug"] != a["slug"]][:3]
+    relh = "".join(note_card(n, i) for i, n in enumerate(rel))
+    return h + header("/notes/") + f"""
+<section class="phero"><div class="blob b1"></div><div class="wrap" style="position:relative">
+<div class="crumb"><a href="/">হোম</a> › <a href="/notes/">ফ্রি পড়া</a> › {a['exam']}</div>
+<h1>{a['title']}</h1><p>{bn_date(a['date'])} · {a['exam']}</p></div></section>
+<section><div class="wrap"><article class="prose rv">
+<p class="lead2">{a['intro']}</p>
+{secs}{exs}{quiz}
+</article>
+<div style="max-width:860px;margin:30px auto 0">{cta}
+<div class="share rv"><span>বন্ধুদের পাঠান:</span>
+<a href="https://wa.me/?text={_html.escape(a['title'] + ' ' + BASE + path)}" target="_blank" rel="noopener">WhatsApp</a>
+<a href="https://t.me/share/url?url={BASE}{path}&text={_html.escape(a['title'])}" target="_blank" rel="noopener">Telegram</a>
+<a href="https://www.facebook.com/sharer/sharer.php?u={BASE}{path}" target="_blank" rel="noopener">Facebook</a></div></div>
+</div></section>
+<section style="padding-top:0"><div class="wrap"><div class="sec-head rv"><h2>আরও পড়ুন</h2></div><div class="ngrid">{relh}</div></div></section>
+{tg_band()}
+""" + FOOT
+
+def page_notes_index(notes):
+    h = head("ফ্রি পড়া — WBPSC, রেল ও পুলিশের অঙ্ক, রিজনিং, ইংরেজির নোট ও MCQ | চাকরির পাঠশালা",
+             "বিনা খরচে বাংলায় সূত্র, সমাধান করা উদাহরণ আর উত্তরসহ অনুশীলনী MCQ — WBPSC Clerkship, IDO, রেল ও WBP/KP পরীক্ষার জন্য। নিয়মিত নতুন লেখা।",
+             "/notes/", [breadcrumb([("হোম", "/"), ("ফ্রি পড়া", "/notes/")]),
+                         {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+                             {"@type": "ListItem", "position": i, "url": f"{BASE}/notes/{n['slug']}/"} for i, n in enumerate(notes, 1)]}])
+    cards = "".join(note_card(n, i) for i, n in enumerate(notes))
+    return h + header("/notes/") + f"""
+<section class="phero"><div class="blob b2"></div><div class="wrap" style="position:relative">
+<div class="crumb"><a href="/">হোম</a> › ফ্রি পড়া</div><h1>ফ্রি পড়া ও অনুশীলনী MCQ</h1>
+<p>প্রতিটা টপিকের সূত্র, সমাধান করা উদাহরণ আর নিজে যাচাই করার MCQ — পুরোপুরি বিনা খরচে। উত্তরে টিপলেই সঠিক-ভুল দেখাবে।</p></div></section>
+<section><div class="wrap"><div class="ngrid">{cards}</div></div></section>
+{tg_band()}
+""" + FOOT
+
+def rss(notes):
+    items = "".join(f"""<item><title>{_html.escape(n['title'])}</title><link>{BASE}/notes/{n['slug']}/</link><guid>{BASE}/notes/{n['slug']}/</guid><pubDate>{datetime.datetime.strptime(n['date'],'%Y-%m-%d').strftime('%a, %d %b %Y 06:00:00 +0530')}</pubDate><description>{_html.escape(n['desc'])}</description></item>""" for n in notes[:30])
+    return f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>চাকরির পাঠশালা — ফ্রি পড়া</title><link>{BASE}/notes/</link><description>বাংলায় চাকরির পরীক্ষার নোট ও MCQ</description><language>bn</language>{items}</channel></rss>"""
+
+def write(path, s):
+    full = os.path.join(DIST, path.lstrip("/"))
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f: f.write(s)
+
+def main():
+    if os.path.exists(DIST): shutil.rmtree(DIST)
+    shutil.copytree(os.path.join(HERE, "src"), DIST)
+    for p in PRODUCTS: PBY[p["id"]] = p
+    notes = load_notes()
+    write("index.html", page_home(notes))
+    write("store/index.html", page_store())
+    write("free/index.html", page_free())
+    write("about/index.html", page_about())
+    write("404.html", page_404())
+    write("notes/index.html", page_notes_index(notes))
+    for n in notes: write(f"notes/{n['slug']}/index.html", page_note(n, notes))
+    write("feed.xml", rss(notes))
+    urls = [("/", "1.0", "daily", TODAY), ("/store/", "0.9", "daily", TODAY), ("/notes/", "0.9", "daily", TODAY), ("/free/", "0.8", "weekly", TODAY), ("/about/", "0.4", "monthly", TODAY)]
+    urls += [(f"/notes/{n['slug']}/", "0.8", "monthly", n.get("updated", n["date"])) for n in notes]
+    sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
+        f"  <url><loc>{BASE}{u}</loc><lastmod>{lm}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u, p, c, lm in urls) + "</urlset>\n"
+    write("sitemap.xml", sm)
+    write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
+    write("site.webmanifest", json.dumps({"name": "চাকরির পাঠশালা", "short_name": "পাঠশালা", "start_url": "/", "display": "standalone",
+        "background_color": "#fff8ef", "theme_color": "#0b1533", "icons": [{"src": "/assets/logo-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False))
+    write("_headers", "/assets/*\n  Cache-Control: public, max-age=604800\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n")
+    print("built", DIST, "base", BASE)
+
+if __name__ == "__main__":
+    main()
