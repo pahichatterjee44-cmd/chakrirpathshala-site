@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "dist")
 
 # Products that are already visible on Topmate get their own link; the rest open the store.
-HIDDEN = {2440171, 2440176}  # still hidden on Topmate (04.12) — these open the store page
+HIDDEN = set()  # ids still hidden on Topmate — these open the store page (04.12 রাত: সব দেখা যাচ্ছে)
 
 def link(pid):
     return STORE if pid in HIDDEN else f"{STORE}/{pid}"
@@ -22,6 +22,12 @@ def bn(n): return "".join(BN[int(c)] if c.isdigit() else c for c in str(n))
 
 # cat: clerk / ido / rail
 PRODUCTS = [
+    dict(id=2441630, free=None, cat="clerk", exam="WBPSC Clerkship (Part-I)", title="🔥 মেগা প্যাক — ৫টা PDF একসঙ্গে (১০০০+ প্রশ্ন, আসল PYQ, মক সেট)",
+         pts=["অঙ্কের PYQ + ৫০০ অঙ্ক + ৫০০ ইংরেজি + ৫ মক + সময় ও কার্য", "সব প্রশ্নের উত্তর ও ব্যাখ্যা", "আলাদা কিনলে ₹২৭৫"], price=149, badge="মেগা"),
+    dict(id=2441623, free=2441624, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="পাটিগণিত — আসল প্রশ্ন (PYQ): ৮৮টি অঙ্ক, সমাধানসহ",
+         pts=["৮৮টি আসল প্রশ্ন, ৯টা উপ-বিষয়ে সাজানো", "প্রতিটার সেশন, তারিখ ও প্রশ্ন নম্বর", "সূত্রের তালিকা + রিভিশন পাতা"], price=49, badge="নতুন"),
+    dict(id=2441626, free=None, cat="clerk", exam="WBPSC Clerkship · ইংরেজি", title="ইংরেজি — ৫০০টি সাজেস্টিভ প্রশ্ন (৫৭টি আসল PYQ সহ)",
+         pts=["১৭টা অধ্যায়ে ৫০০ প্রশ্ন, ৪৪ পাতা", "২০০৯, ২০১৯, ২০২৪-এর ৫৭টি আসল প্রশ্ন", "বাংলায় উত্তর ও ব্যাখ্যা"], price=49, badge="নতুন"),
     dict(id=2440304, free=None, cat="clerk", exam="WBPSC Clerkship (Part-I)", title="মক টেস্ট — ৫ সেটের বান্ডেল (৩১৬ MCQ + উত্তর ও ব্যাখ্যা)",
          pts=["৫টা পূর্ণ মক, এক PDF-এ ৮৯ পাতা", "প্রতিটা প্রশ্নের ব্যাখ্যা", "আসল পরীক্ষার ধাঁচে"], price=99, badge="সেরা দাম"),
     dict(id=2434826, free=None, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="পাটিগণিত — ৫০০টি সাজেস্টিভ প্রশ্ন (সমাধানসহ)",
@@ -45,7 +51,7 @@ PRODUCTS = [
     dict(id=2428612, free=None, cat="ido", exam="WBPSC IDO", title="Part 1: শিল্প নিরাপত্তা (Industrial Safety)",
          pts=["বিস্তারিত বাংলা নোট", "১১৭টি MCQ", "আইন ও নিরাপত্তা ব্যবস্থা"], price=29),
     dict(id=2440221, free=2440230, cat="ido", exam="WBPSC IDO", title="Part 4: পরিবেশ, বাস্তুতন্ত্র ও জলবায়ু পরিবর্তন",
-         pts=["১৬ পাতার নোট", "১৫৫টি MCQ", "জলবায়ু চুক্তি ও পরিবেশ আইন"], price=29, badge="নতুন"),
+         pts=["১৬ পাতার নোট", "১৫৫টি MCQ", "জলবায়ু চুক্তি ও পরিবেশ আইন"], price=29),
     dict(id=2427095, free=None, cat="rail", exam="রেল গ্রুপ-D ও NTPC", title="বিজ্ঞান — সেট ১ (১০০ MCQ)",
          pts=["১০০টি বাছাই করা প্রশ্ন", "উত্তর ও ব্যাখ্যা", "পদার্থ, রসায়ন, জীবন বিজ্ঞান"], price=19),
     dict(id=2440296, free=2440289, cat="police", exam="WBP / KP কনস্টেবল", title="⭐ সম্পূর্ণ কিট — রোডম্যাপ + ইন্টারভিউ + ডকুমেন্ট চেকলিস্ট",
@@ -59,7 +65,7 @@ PRODUCTS = [
     dict(id=2440297, free=None, cat="other", exam="সব চাকরির জন্য", title="সরকারি চাকরির বায়োডাটা (বাংলা) + Resume (English) — Word টেমপ্লেট",
          pts=["এডিট করার মতো Word ফাইল", "বাংলা ও ইংরেজি দুটোই", "ভর্তি করে সঙ্গে সঙ্গে প্রিন্ট"], price=29),
 ]
-TOTAL_MCQ = 60+60+64+64+64+64+64+117+155+100+500+316
+TOTAL_MCQ = 60+60+64+64+64+64+64+117+155+100+500+316+88+500
 N_PAID = len(PRODUCTS)
 N_FREE = len({p["free"] for p in PRODUCTS if p["free"]})
 
