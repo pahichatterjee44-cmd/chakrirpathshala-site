@@ -357,7 +357,7 @@ CATNAME = {"clerk": "WBPSC Clerkship", "ido": "WBPSC IDO", "rail": "রেল", 
 def note_card(a, i=0):
     return f"""<a class="ncard rv d{i%3+1}" href="/notes/{a['slug']}/">
 <span class="ntag">{a['exam']}</span><h3>{a['title']}</h3><p>{a['desc']}</p>
-<span class="nmeta">{bn_date(a['date'])} · {bn(len(a.get('quiz', [])))}টি MCQ →</span></a>"""
+<span class="nmeta">{bn_date(a['date'])} · {(bn(len(a['quiz'])) + 'টি MCQ →') if a.get('quiz') else 'পড়ুন →'}</span></a>"""
 
 def quiz_html(qs):
     out = ['<div class="quiz" data-quiz>']
