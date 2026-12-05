@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "dist")
 
 # Products that are already visible on Topmate get their own link; the rest open the store.
-HIDDEN = set()  # ids still hidden on Topmate — these open the store page (04.12 রাত: সব দেখা যাচ্ছে)
+HIDDEN = {2443695, 2443705, 2443711, 2443723, 2443712, 2443724, 2443714, 2443725, 2443715, 2443728, 2443717, 2443731, 2443721}  # ids still hidden on Topmate — these open the store page (05.12 রাত: IDO Part 1–8-এর নতুনগুলো মালিকানার টিক বাকি)
 
 def link(pid):
     return STORE if pid in HIDDEN else f"{STORE}/{pid}"
@@ -48,10 +48,22 @@ PRODUCTS = [
          pts=["১৭ পাতা, ৪৫+ সমাধান করা উদাহরণ", "৬৪টি MCQ", "আড়াআড়ি নিয়ম, বারবার প্রতিস্থাপন"], price=29),
     dict(id=2440171, free=2440176, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="সময় ও কার্য, নল ও চৌবাচ্চা",
          pts=["বাংলায় সম্পূর্ণ নোট", "৬৪টি MCQ", "LCM পদ্ধতির শর্টকাট"], price=29),
-    dict(id=2428612, free=None, cat="ido", exam="WBPSC IDO", title="Part 1: শিল্প নিরাপত্তা (Industrial Safety)",
+    dict(id=2428612, free=2443721, cat="ido", exam="WBPSC IDO", title="Part 1: শিল্প নিরাপত্তা (Industrial Safety)",
          pts=["বিস্তারিত বাংলা নোট", "১১৭টি MCQ", "আইন ও নিরাপত্তা ব্যবস্থা"], price=29),
+    dict(id=2443695, free=2443705, cat="ido", exam="WBPSC IDO", title="Part 2: অগ্নি নিরাপত্তা, PPE ও শিল্প সুরক্ষা",
+         pts=["২০ পাতার নোট", "১৪৭টি MCQ", "আগুনের শ্রেণি, PPE, বৈদ্যুতিক ও রাসায়নিক নিরাপত্তা"], price=29, badge="নতুন"),
+    dict(id=2443711, free=2443723, cat="ido", exam="WBPSC IDO", title="Part 3: দূষণ নিয়ন্ত্রণ ও বর্জ্য ব্যবস্থাপনা",
+         pts=["১৬ পাতার নোট", "১৩১টি MCQ", "NAAQS, CPCB শ্রেণি, বর্জ্য-বিধি ও পরিবেশ আইন"], price=29, badge="নতুন"),
     dict(id=2440221, free=2440230, cat="ido", exam="WBPSC IDO", title="Part 4: পরিবেশ, বাস্তুতন্ত্র ও জলবায়ু পরিবর্তন",
          pts=["১৬ পাতার নোট", "১৫৫টি MCQ", "জলবায়ু চুক্তি ও পরিবেশ আইন"], price=29),
+    dict(id=2443712, free=2443724, cat="ido", exam="WBPSC IDO", title="Part 5: টেকসই উন্নয়ন ও শক্তি সংরক্ষণ",
+         pts=["১৫ পাতার নোট", "১০১টি MCQ", "SDG, Energy Conservation Act, BEE, PAT"], price=29, badge="নতুন"),
+    dict(id=2443714, free=2443725, cat="ido", exam="WBPSC IDO", title="Part 6: পুনর্নবীকরণযোগ্য শক্তি",
+         pts=["১৫ পাতার নোট", "১১২টি MCQ", "সৌর, বায়ু, জলবিদ্যুৎ, জৈবভর — ভারত ও পশ্চিমবঙ্গ"], price=29, badge="নতুন"),
+    dict(id=2443715, free=2443728, cat="ido", exam="WBPSC IDO", title="Part 7: পশ্চিমবঙ্গের অর্থনৈতিক ভূগোল ও প্রধান শিল্প",
+         pts=["১৩ পাতার নোট", "১০০টি MCQ", "পাট, চা, ইস্পাত, শিল্পাঞ্চল, GSDP"], price=29, badge="নতুন"),
+    dict(id=2443717, free=2443731, cat="ido", exam="WBPSC IDO", title="Part 8: পশ্চিমবঙ্গের শিল্প পরিকাঠামো ও MSME",
+         pts=["১৪ পাতার নোট", "১১৩টি MCQ", "বন্দর, করিডর, শিল্প পার্ক, MSME প্রকল্প"], price=29, badge="নতুন"),
     dict(id=2427095, free=None, cat="rail", exam="রেল গ্রুপ-D ও NTPC", title="বিজ্ঞান — সেট ১ (১০০ MCQ)",
          pts=["১০০টি বাছাই করা প্রশ্ন", "উত্তর ও ব্যাখ্যা", "পদার্থ, রসায়ন, জীবন বিজ্ঞান"], price=19),
     dict(id=2440296, free=2440289, cat="police", exam="WBP / KP কনস্টেবল", title="⭐ সম্পূর্ণ কিট — রোডম্যাপ + ইন্টারভিউ + ডকুমেন্ট চেকলিস্ট",
@@ -180,7 +192,7 @@ def faq_ld():
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
 
 TOPICS = ["অংশীদারি কারবার", "বাট্টা", "সুদকষা", "ঘড়ি ও ক্যালেন্ডার", "Subject-Verb Agreement", "মিশ্রণ ও অ্যালিগেশন",
-          "সময় ও কার্য", "নল ও চৌবাচ্চা", "শিল্প নিরাপত্তা", "পরিবেশ ও জলবায়ু", "রেলের বিজ্ঞান"]
+          "সময় ও কার্য", "নল ও চৌবাচ্চা", "শিল্প নিরাপত্তা", "অগ্নি নিরাপত্তা ও PPE", "দূষণ ও বর্জ্য", "পরিবেশ ও জলবায়ু", "পুনর্নবীকরণযোগ্য শক্তি", "পশ্চিমবঙ্গের শিল্প ও MSME", "রেলের বিজ্ঞান"]
 
 def filters():
     return """<div class="filters rv" role="group" aria-label="পরীক্ষা বাছুন">
@@ -267,7 +279,7 @@ def page_store():
              "WBPSC Clerkship-এর অঙ্ক, রিজনিং ও ইংরেজি, WBPSC IDO আর রেল গ্রুপ-D বিজ্ঞানের বাংলা নোট ও MCQ PDF — দাম ₹১৯–₹২৯, ফ্রি স্যাম্পলসহ।",
              "/store/", [products_ld(), breadcrumb([("হোম", "/"), ("নোটের দোকান", "/store/")])])
     groups = [("clerk", "WBPSC Clerkship (Part-I)", "অঙ্ক, রিজনিং আর ইংরেজির টপিক ধরে ধরে নোট ও MCQ।"),
-              ("ido", "WBPSC IDO", "শিল্প নিরাপত্তা, পরিবেশ ও জলবায়ু — পার্ট অনুযায়ী নোট।"),
+              ("ido", "WBPSC IDO", "নতুন সিলেবাসের Part 1–8: শিল্প নিরাপত্তা, দূষণ, পরিবেশ, শক্তি ও পশ্চিমবঙ্গের শিল্প — পার্ট অনুযায়ী নোট + MCQ।"),
               ("rail", "রেল গ্রুপ-D ও NTPC", "বিজ্ঞানের বাছাই করা প্রশ্ন, উত্তর ও ব্যাখ্যাসহ।"),
               ("police", "WBP / KP কনস্টেবল", "রোডম্যাপ, ইন্টারভিউ প্রশ্নব্যাংক আর ডকুমেন্ট চেকলিস্ট।"),
               ("other", "অন্যান্য", "চাকরির আবেদনের কাজে লাগে এমন টেমপ্লেট।")]
