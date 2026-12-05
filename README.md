@@ -1,6 +1,6 @@
 # চাকরির পাঠশালা — ওয়েবসাইট
 
-লাইভ: https://chakrirpathshala.pages.dev (Cloudflare Pages, এই রিপোর `main` ব্রাঞ্চে push করলেই নিজে থেকে নতুন করে তৈরি হয়ে প্রকাশ পায়, ১–২ মিনিটে)।
+লাইভ: https://chakrirpathshala.pages.dev (Cloudflare Pages, Direct Upload প্রজেক্ট — Cloudflare-এর সঙ্গে Git সরাসরি যুক্ত নয়)। `main`-এ push করলে GitHub Actions (`.github/workflows/deploy.yml`) `build.py` চালিয়ে wrangler দিয়ে সাইট তোলে, ২–৩ মিনিটে। এর জন্য রিপোর Settings → Secrets → Actions-এ `CLOUDFLARE_API_TOKEN` থাকতে হবে; না থাকলে Actions-এ "secret নেই" লেখা আসে আর সাইট বদলায় না।
 
 - Cloudflare build command: `python3 build.py` · output: `dist` · কোনো প্যাকেজ লাগে না (শুধু Python stdlib)।
 - `build.py` — সব পাতা বানায়: হোম, `/store/` (দোকান), `/notes/` (ফ্রি পড়া), `/free/`, `/about/`, sitemap.xml, feed.xml, robots.txt। দোকানের প্রোডাক্টের তালিকা `PRODUCTS`-এ (Topmate id, দাম, ফ্রি স্যাম্পলের id)। Topmate-এ এখনো Hidden প্রোডাক্টের id `HIDDEN`-এ রাখো — সেগুলোর বোতাম দোকানের মূল পাতায় যায়।
