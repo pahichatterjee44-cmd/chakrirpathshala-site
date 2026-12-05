@@ -23,11 +23,13 @@ jobs:
         run: python3 build.py
       - name: Deploy
         if: env.CF_TOKEN != ''
-        uses: cloudflare/wrangler-action@v3
-        with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: e6e5cc6901ddac467c53414c78e4072c
-          command: pages deploy dist --project-name=chakrirpathshala --branch=main --commit-dirty=true
+        env:
+          CLOUDFLARE_ACCOUNT_ID: e6e5cc6901ddac467c53414c78e4072c
+        run: |
+          # পেস্টের সময় বাড়তি লাইন/ফাঁকা থাকলে শুধু প্রথম আসল লাইনটা নাও
+          TOKEN="$(printf '%s\n' "$CF_TOKEN" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -v '^$' | head -n1)"
+          echo "::add-mask::$TOKEN"
+          CLOUDFLARE_API_TOKEN="$TOKEN" npx --yes wrangler@3 pages deploy dist --project-name=chakrirpathshala --branch=main --commit-dirty=true
       - name: Token missing
         if: env.CF_TOKEN == ''
         run: echo "CLOUDFLARE_API_TOKEN secret নেই — সাইট তোলা হলো না (README দেখুন)"
