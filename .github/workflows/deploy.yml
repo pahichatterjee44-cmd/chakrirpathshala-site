@@ -26,8 +26,11 @@ jobs:
         env:
           CLOUDFLARE_ACCOUNT_ID: e6e5cc6901ddac467c53414c78e4072c
         run: |
-          # পেস্টের সময় বাড়তি লাইন/ফাঁকা থাকলে শুধু প্রথম আসল লাইনটা নাও
-          TOKEN="$(printf '%s\n' "$CF_TOKEN" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -v '^$' | head -n1)"
+          # পেস্টে পুরো curl লাইন এলে তার ভেতরের "Bearer <চাবি>" থেকে চাবি নাও; নইলে প্রথম আসল লাইন
+          TOKEN="$(printf '%s' "$CF_TOKEN" | tr -d '\r' | grep -oE 'Bearer [A-Za-z0-9_-]{20,}' | head -n1 | cut -d' ' -f2)"
+          if [ -z "$TOKEN" ]; then
+            TOKEN="$(printf '%s\n' "$CF_TOKEN" | tr -d '\r' | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -v '^$' | head -n1)"
+          fi
           echo "::add-mask::$TOKEN"
           CLOUDFLARE_API_TOKEN="$TOKEN" npx --yes wrangler@3 pages deploy dist --project-name=chakrirpathshala --branch=main --commit-dirty=true
       - name: Token missing
