@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "dist")
 
 # Products that are already visible on Topmate get their own link; the rest open the store.
-HIDDEN = {2443695, 2443705, 2443711, 2443723, 2443712, 2443724, 2443714, 2443725, 2443715, 2443728, 2443717, 2443731, 2443721}  # ids still hidden on Topmate — these open the store page (05.12 রাত: IDO Part 1–8-এর নতুনগুলো মালিকানার টিক বাকি)
+HIDDEN = set()  # ids still hidden on Topmate — these open the store page (06.12: IDO Part 1–8 সব টিক দেওয়া, সব দেখা যাচ্ছে)
 
 def link(pid):
     return STORE if pid in HIDDEN else f"{STORE}/{pid}"
