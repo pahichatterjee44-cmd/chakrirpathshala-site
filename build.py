@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the চাকরির পাঠশালা static site into ./dist"""
-import json, os, shutil, sys, datetime
+import json, os, re, shutil, sys, datetime
 
 BASE = os.environ.get("BASE", "https://chakrirpathshala.pages.dev").rstrip("/")
 STORE = "https://topmate.io/chakrirpathshala"
@@ -475,7 +475,25 @@ def rss(notes):
     items = "".join(f"""<item><title>{_html.escape(n['title'])}</title><link>{BASE}/notes/{n['slug']}/</link><guid>{BASE}/notes/{n['slug']}/</guid><pubDate>{datetime.datetime.strptime(n['date'],'%Y-%m-%d').strftime('%a, %d %b %Y 06:00:00 +0530')}</pubDate><description>{_html.escape(n['desc'])}</description></item>""" for n in notes[:30])
     return f"""<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>চাকরির পাঠশালা — ফ্রি পড়া</title><link>{BASE}/notes/</link><description>বাংলায় চাকরির পরীক্ষার নোট ও MCQ</description><language>bn</language>{items}</channel></rss>"""
 
+WM_TEXT = "চাকরির পাঠশালা"
+_WM_RE = re.compile(r'(<(?:div|figure) class="dgm"[^>]*>\s*<svg\b[^>]*viewBox="([\d.\- ]+)"[^>]*>)(.*?)(</svg>)', re.S)
+
+def _wm_svg(m):
+    try: x, y, w, h = [float(v) for v in m.group(2).split()]
+    except ValueError: return m.group(0)
+    cx, cy, fs = x + w/2, y + h/2, max(14, min(w, h) * 0.085)
+    mark = (f'<g class="wm" pointer-events="none" opacity="0.13" transform="rotate(-28 {cx:.0f} {cy:.0f})">'
+            f'<text x="{cx:.0f}" y="{cy:.0f}" text-anchor="middle" dominant-baseline="middle" font-size="{fs:.0f}" font-weight="700" fill="#b45309">{WM_TEXT}</text>'
+            f'<text x="{cx:.0f}" y="{cy + fs*1.05:.0f}" text-anchor="middle" font-size="{fs*0.45:.0f}" fill="#b45309">chakrirpathshala.pages.dev</text></g>'
+            f'<text x="{x + w - 6:.0f}" y="{y + h - 6:.0f}" text-anchor="end" font-size="{max(10, fs*0.42):.0f}" fill="#92400e" opacity="0.55">© চাকরির পাঠশালা</text>')
+    return m.group(1) + m.group(3) + mark + m.group(4)
+
+def watermark(s):
+    """প্রতিটা ছবি/ফ্লোচার্টের (.dgm) ভেতরে চাকরির পাঠশালার জলছাপ বসায় — স্ক্রিনশট বা কপি করলেও থাকে।"""
+    return _WM_RE.sub(_wm_svg, s)
+
 def write(path, s):
+    if path.endswith(".html"): s = watermark(s)
     full = os.path.join(DIST, path.lstrip("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f: f.write(s)
