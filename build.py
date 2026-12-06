@@ -124,6 +124,7 @@ def head(title, desc, path, extra_ld=None, og_type="website"):
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/style.css?v=3">
 {lds}
+<!-- Cloudflare Web Analytics (ভিজিটর গোনা — মুছবে না) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f59d1d53ddcd4371986d5fc4716a10a1"}'></script>
 </head>
 <body>
 <a class="skip" href="#main">মূল লেখায় যান</a>

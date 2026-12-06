@@ -45,3 +45,8 @@
 - `build.py`-র `watermark()` প্রতিটা `<div class="dgm"><svg viewBox=…>` ছবি/ফ্লোচার্টের ভেতরে নিজে থেকে "চাকরির পাঠশালা" জলছাপ আর কোণে "© চাকরির পাঠশালা" বসায় — তাই নতুন ছবিতে সবসময় `viewBox` দেবে আর `class="dgm"`-এর ভেতরে রাখবে।
 - `style.css`-এ পুরো পাতায় হালকা তির্যক "চাকরির পাঠশালা" (স্ক্রিনশট আর প্রিন্টেও থাকে) আর কুইজ-বাক্সের কোণে ©। এগুলো মুছবে না।
 - ছবি (PNG/JPG) যোগ করলে আগে তাতে জলছাপ বসিয়ে নেবে।
+
+## ভিজিটর গোনা আর Google (৬ ডিসে ২০২৬)
+- Cloudflare Web Analytics (অ্যাকাউন্ট Pathshalachakrir@gmail.com, site tag cca124df3f8f4e1683bfff7b4ece863a): `build.py`-র `<head>`-এ beacon স্ক্রিপ্ট আছে — মুছবে না। সংখ্যা দেখা যায় dash.cloudflare.com → Web analytics-এ।
+- Google Search Console: pahichatterjee44@gmail.com-এ যাচাই করা (ফাইল `src/google0715f95c1c913f65.html` — মুছবে না), sitemap.xml জমা দেওয়া।
+- নিজের ডোমেন কিনলে Web Analytics-এ নতুন hostname আর Search Console-এ নতুন property যোগ করতে হবে।
