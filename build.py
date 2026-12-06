@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "dist")
 
 # Products that are already visible on Topmate get their own link; the rest open the store.
-HIDDEN = set()  # ids still hidden on Topmate — these open the store page (06.12: IDO Part 1–8 সব টিক দেওয়া, সব দেখা যাচ্ছে)
+HIDDEN = {2444711, 2444714}  # ids still hidden on Topmate — these open the store page (06.12: IDO Part 1–8 সব টিক দেওয়া, সব দেখা যাচ্ছে)
 
 def link(pid):
     return STORE if pid in HIDDEN else f"{STORE}/{pid}"
@@ -64,6 +64,10 @@ PRODUCTS = [
          pts=["১৩ পাতার নোট", "১০০টি MCQ", "পাট, চা, ইস্পাত, শিল্পাঞ্চল, GSDP"], price=29, badge="নতুন"),
     dict(id=2443717, free=2443731, cat="ido", exam="WBPSC IDO", title="Part 8: পশ্চিমবঙ্গের শিল্প পরিকাঠামো ও MSME",
          pts=["১৪ পাতার নোট", "১১৩টি MCQ", "বন্দর, করিডর, শিল্প পার্ক, MSME প্রকল্প"], price=29, badge="নতুন"),
+    dict(id=2444711, free=2444714, cat="rail", exam="রেল Group D · NTPC · WBP/KP · বিজ্ঞান", title="ধাতু, আকরিক ও সংকর ধাতু (Metals, Ores & Alloys)",
+         pts=["২২ পাতার বাংলা নোট, ১০টা অধ্যায়", "৭৬টি MCQ, উত্তর ও ব্যাখ্যাসহ", "আকরিকের সারণি, থার্মিট, ২০টা সংকর ধাতু"], price=29, badge="নতুন"),
+    dict(id=2443694, free=2443703, cat="clerk", exam="WBPSC Clerkship · ইংরেজি", title="সঠিক প্রিপোজিশন (Appropriate Preposition) ও Error Spotting",
+         pts=["১৯ পাতার বাংলা নোট", "৬৪টি MCQ, উত্তরসহ", "৭০+ নির্দিষ্ট জোড়া"], price=29, badge="নতুন"),
     dict(id=2427095, free=None, cat="rail", exam="রেল গ্রুপ-D ও NTPC", title="বিজ্ঞান — সেট ১ (১০০ MCQ)",
          pts=["১০০টি বাছাই করা প্রশ্ন", "উত্তর ও ব্যাখ্যা", "পদার্থ, রসায়ন, জীবন বিজ্ঞান"], price=19),
     dict(id=2440296, free=2440289, cat="police", exam="WBP / KP কনস্টেবল", title="⭐ সম্পূর্ণ কিট — রোডম্যাপ + ইন্টারভিউ + ডকুমেন্ট চেকলিস্ট",
@@ -77,7 +81,7 @@ PRODUCTS = [
     dict(id=2440297, free=None, cat="other", exam="সব চাকরির জন্য", title="সরকারি চাকরির বায়োডাটা (বাংলা) + Resume (English) — Word টেমপ্লেট",
          pts=["এডিট করার মতো Word ফাইল", "বাংলা ও ইংরেজি দুটোই", "ভর্তি করে সঙ্গে সঙ্গে প্রিন্ট"], price=29),
 ]
-TOTAL_MCQ = 60+60+64+64+64+64+64+117+155+100+500+316+88+500
+TOTAL_MCQ = 76+64+60+60+64+64+64+64+64+117+155+100+500+316+88+500
 N_PAID = len(PRODUCTS)
 N_FREE = len({p["free"] for p in PRODUCTS if p["free"]})
 
