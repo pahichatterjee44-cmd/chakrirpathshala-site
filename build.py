@@ -128,7 +128,7 @@ def head(title, desc, path, extra_ld=None, og_type="website"):
 """
 
 def header(active):
-    items = [("/", "হোম"), ("/store/", "নোটের দোকান"), ("/notes/", "ফ্রি পড়া"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/jobs/", "চাকরির খবর"), ("/free/", "ফ্রি PDF")]
+    items = [("/", "হোম"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/quiz/", "আজকের কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/games/", "🎮 গেম"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
     a = "".join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in items)
     return f"""<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="চাকরির পাঠশালা — হোম"><span class="mark">📚</span>চাকরির পাঠশালা</a>
@@ -143,7 +143,7 @@ FOOT = f"""</main>
 <div class="cols">
 <div><a class="logo" href="/"><span class="mark">📚</span>চাকরির পাঠশালা</a>
 <p>পশ্চিমবঙ্গ সরকার ও রেলের চাকরির পরীক্ষার জন্য সহজ বাংলায় নোট আর MCQ — কম দামে, ফ্রি স্যাম্পলসহ।</p></div>
-<div><h4>পাতা</h4><a href="/">হোম</a><a href="/store/">নোটের দোকান</a><a href="/notes/">ফ্রি পড়া ও MCQ</a><a href="/current-affairs/">কারেন্ট অ্যাফেয়ার্স</a><a href="/jobs/">চাকরির খবর</a><a href="/free/">ফ্রি PDF</a><a href="/about/">আমাদের কথা</a></div>
+<div><h4>পাতা</h4><a href="/">হোম</a><a href="/store/">নোটের দোকান</a><a href="/notes/">ফ্রি পড়া ও MCQ</a><a href="/current-affairs/">কারেন্ট অ্যাফেয়ার্স</a><a href="/jobs/">চাকরির খবর</a><a href="/quiz/">আজকের কুইজ</a><a href="/gk/">ছবি দিয়ে জিকে</a><a href="/pyq/">পরীক্ষা বিশ্লেষণ</a><a href="/games/">ফ্রি গেম</a><a href="/current-affairs/monthly/">মাসিক কারেন্ট অ্যাফেয়ার্স</a><a href="/free/">ফ্রি PDF</a><a href="/about/">আমাদের কথা</a></div>
 <div><h4>পরীক্ষা</h4><a href="/store/#clerk">WBPSC Clerkship</a><a href="/store/#ido">WBPSC IDO</a><a href="/store/#rail">রেল গ্রুপ-D ও NTPC</a><a href="/store/#police">WBP / KP কনস্টেবল</a></div>
 <div><h4>আমাদের সঙ্গে থাকুন</h4><a href="{TG}" target="_blank" rel="noopener">Telegram চ্যানেল</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a><a href="{BLOG}" target="_blank" rel="noopener">ব্লগ</a><a href="{STORE}" target="_blank" rel="noopener">Topmate দোকান</a></div>
 </div>
@@ -237,6 +237,17 @@ def page_home(notes=()):
 <div class="fcard c3"><span class="tag">রেল গ্রুপ-D</span><h3>বিজ্ঞান — ১০০ MCQ</h3><div class="meta">উত্তর ও ব্যাখ্যাসহ</div><div class="bar"><i style="--w:64%"></i></div><div class="price"><span>পুরো সেট</span><b>₹১৯</b></div></div>
 </div></div></section>
 <div class="marq" aria-hidden="true"><div class="track">{marq}</div></div>
+
+<section style="background:#fff"><div class="wrap">
+<div class="sec-head rv"><span class="kicker">সব ফ্রি · রোজ নতুন</span><h2>আজ কী পড়বেন, কী খেলবেন</h2><p>রোজের খবর, কুইজ, ছবি দিয়ে জিকে, পরীক্ষার বিশ্লেষণ আর ম্যাপ গেম — কোনো লগইন ছাড়াই।</p></div>
+<div class="ngrid">
+<a class="ncard rv" href="/current-affairs/"><span class="ntag">রোজ</span><h3>📰 আজকের কারেন্ট অ্যাফেয়ার্স</h3><p>রোজের দরকারি খবর বাংলায়, দুটো সূত্রে মিলিয়ে, সঙ্গে MCQ।</p><span class="nmeta">পড়ুন →</span></a>
+<a class="ncard rv d1" href="/quiz/"><span class="ntag">রোজ</span><h3>✅ আজকের কুইজ</h3><p>দিনে একটা ছোট কুইজ, টিপলেই উত্তর আর ব্যাখ্যা।</p><span class="nmeta">খেলুন →</span></a>
+<a class="ncard rv d2" href="/current-affairs/monthly/"><span class="ntag">মাসিক · এক্সক্লুসিভ</span><h3>📅 মাসের কারেন্ট অ্যাফেয়ার্স</h3><p>পুরো মাসের সেরা খবর এক পাতায়, পরীক্ষার আগে রিভিশনের জন্য।</p><span class="nmeta">দেখুন →</span></a>
+<a class="ncard rv" href="/gk/"><span class="ntag">ছবি দিয়ে জিকে</span><h3>🧠 অধ্যায় ধরে জিকে</h3><p>ইতিহাস, ভূগোল, পরিবেশ — ছবি আর ফ্লোচার্টে বোঝানো, সঙ্গে সম্ভাব্য প্রশ্ন।</p><span class="nmeta">পড়ুন →</span></a>
+<a class="ncard rv d1" href="/pyq/"><span class="ntag">পরীক্ষা বিশ্লেষণ</span><h3>📊 কোন পরীক্ষায় কোথা থেকে কত নম্বর</h3><p>WBP, WBPSC, রেল, SSC আর কম-জানা পরীক্ষার নম্বরের ভাগ ছবিতে।</p><span class="nmeta">দেখুন →</span></a>
+<a class="ncard rv d2" href="/games/"><span class="ntag">ফ্রি গেম</span><h3>🎮 ম্যাপ ও ইতিহাসের গেম</h3><p>ম্যাপে রাজ্য খুঁজুন, সীমান্ত চিনুন, ইতিহাসের সাল সাজান।</p><span class="nmeta">খেলুন →</span></a>
+</div></div></section>
 
 <section><div class="wrap">
 <div class="sec-head rv"><span class="kicker">কেন আমরা</span><h2>পড়া হোক কম সময়ে, বেশি নম্বরে</h2><p>বাজারের মোটা বইয়ের ভিড়ে যা দরকার শুধু সেটুকু — পরীক্ষার ধাঁচ মেনে।</p></div>
@@ -428,7 +439,7 @@ def page_note(a, allnotes):
 {tg_band()}
 """ + FOOT
 
-CATPAGE = {"ca": ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), "jobs": ("/jobs/", "চাকরির খবর")}
+CATPAGE = {"ca": ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), "jobs": ("/jobs/", "চাকরির খবর"), "gk": ("/gk/", "জিকে")}
 def page_cat(notes, cat, path, h1, lead, title, desc):
     items = [n for n in notes if n["cat"] == cat]
     h = head(title, desc, path, [breadcrumb([("হোম", "/"), (h1, path)])])
@@ -478,6 +489,11 @@ def main():
     write("notes/index.html", page_notes_index(notes))
     for n in notes: write(f"notes/{n['slug']}/index.html", page_note(n, notes))
     write("feed.xml", rss(notes))
+    import games, pyq, extra
+    for p, html in games.pages(head, header, FOOT, breadcrumb, tg_band, BASE).items(): write(p, html)
+    for p, html in pyq.pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY).items(): write(p, html)
+    extra_pages = extra.pages(notes, head, header, FOOT, breadcrumb, tg_band, bn, bn_date, note_card, quiz_html, BASE, TODAY)
+    for p, html in extra_pages.items(): write(p, html)
     write("current-affairs/index.html", page_cat(notes, "ca", "/current-affairs/", "কারেন্ট অ্যাফেয়ার্স",
         "রোজের গুরুত্বপূর্ণ খবর বাংলায় — প্রতিটা দুটো সূত্রে যাচাই করা, সঙ্গে MCQ। পুরো ফ্রি।",
         "কারেন্ট অ্যাফেয়ার্স বাংলায় — রোজের খবর ও MCQ (WBP, রেল, SSC, WBPSC) | চাকরির পাঠশালা",
@@ -488,6 +504,8 @@ def main():
         "পশ্চিমবঙ্গ ও কেন্দ্রের সরকারি চাকরির নতুন বিজ্ঞপ্তি, পদ সংখ্যা, আবেদনের তারিখ ও অফিসিয়াল সাইট — বাংলায়, রোজ আপডেট, ফ্রি।"))
     urls = [("/", "1.0", "daily", TODAY), ("/store/", "0.9", "daily", TODAY), ("/notes/", "0.9", "daily", TODAY), ("/current-affairs/", "0.9", "daily", TODAY), ("/jobs/", "0.9", "daily", TODAY), ("/free/", "0.8", "weekly", TODAY), ("/about/", "0.4", "monthly", TODAY)]
     urls += [(f"/notes/{n['slug']}/", "0.8", "monthly", n.get("updated", n["date"])) for n in notes]
+    urls += [("/games/", "0.9", "weekly", TODAY), ("/pyq/", "0.9", "weekly", TODAY), ("/gk/", "0.9", "daily", TODAY), ("/quiz/", "0.9", "daily", TODAY), ("/current-affairs/monthly/", "0.9", "monthly", TODAY)]
+    urls += [("/" + p[:-len("index.html")], "0.8", "weekly", TODAY) for p in list(games.pages(head, header, FOOT, breadcrumb, tg_band, BASE)) + list(pyq.pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY)) + list(extra_pages) if p.count("/") > 1 and p.endswith("index.html") and p not in ("games/index.html", "pyq/index.html", "gk/index.html", "quiz/index.html", "current-affairs/monthly/index.html")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{BASE}{u}</loc><lastmod>{lm}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u, p, c, lm in urls) + "</urlset>\n"
     write("sitemap.xml", sm)

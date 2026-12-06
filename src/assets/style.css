@@ -250,3 +250,9 @@ h2{font-size:clamp(28px,3.6vw,44px);line-height:1.25;margin:8px 0 12px}
 .prose tr:nth-child(even) td{background:#fafbff}
 .prose td:first-child{font-weight:600;width:38%}
 @media(max-width:560px){.prose table{font-size:14.5px}.prose td,.prose th{padding:8px 10px}}
+
+/* diagrams in study pages */
+.dgm{margin:18px 0 22px;text-align:center}.dgm svg{width:100%;max-width:560px;height:auto}
+.dgm figcaption{font-size:14px;color:var(--muted);margin-top:6px}
+.subhead{margin:34px 0 14px;font-size:22px}
+.mca-ix{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
