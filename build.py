@@ -133,7 +133,7 @@ def head(title, desc, path, extra_ld=None, og_type="website"):
 """
 
 def header(active):
-    items = [("/", "হোম"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/quiz/", "আজকের কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/games/", "🎮 গেম"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
+    items = [("/", "হোম"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/quiz/", "কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/games/", "🎮 গেম"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
     a = "".join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in items)
     return f"""<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="চাকরির পাঠশালা — হোম"><span class="mark">📚</span>চাকরির পাঠশালা</a>

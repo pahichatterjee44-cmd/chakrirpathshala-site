@@ -3,6 +3,32 @@ import glob, json, os
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 MONTHS = ["জানুয়ারি", "ফেব্রুয়ারি", "মার্চ", "এপ্রিল", "মে", "জুন", "জুলাই", "আগস্ট", "সেপ্টেম্বর", "অক্টোবর", "নভেম্বর", "ডিসেম্বর"]
+MOCK_CSS = """<style>
+.mock{max-width:820px;margin:0 auto}
+.mbar{position:sticky;top:70px;z-index:5;display:flex;gap:12px;align-items:center;justify-content:space-between;background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:10px 14px;margin-bottom:14px;font-weight:700}
+#mtime{font-size:1.3rem;color:#ef4444}
+.mq{background:#fff;border-radius:16px;box-shadow:var(--shadow);padding:14px 16px;margin:12px 0}
+.mq p{margin:0 0 8px}.mq label{display:block;padding:8px 10px;border:1px solid #e6e8f0;border-radius:12px;margin:6px 0;cursor:pointer}
+.mq label.sel{border-color:#3b82f6;background:#eef6ff}.mq label.ok{border-color:#10b981;background:#ecfdf5}.mq label.bad{border-color:#ef4444;background:#fef2f2}
+.mq .ex{font-size:.92rem;color:#2b3350;margin-top:6px}.mtag{font-size:.75rem;color:var(--muted)}
+#mres{background:linear-gradient(135deg,#fff7ed,#eef6ff);border-radius:18px;padding:18px;margin:14px 0;box-shadow:var(--shadow)}
+#mres h2{margin:0 0 6px}
+</style>"""
+MOCK_JS = r"""(function(){var bn=function(n){return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})};
+var N=25,T=15*60,t,left,cur=[],done=false;var box=document.getElementById('mqs'),res=document.getElementById('mres');
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function start(){done=false;res.hidden=true;cur=shuffle(MOCK.slice()).slice(0,N);box.innerHTML=cur.map(function(q,i){return '<div class="mq" data-i="'+i+'"><p><b>'+bn(i+1)+'.</b> '+q.q+' <span class="mtag">('+q.s+')</span></p>'+q.o.map(function(o,j){return '<label><input type="radio" name="q'+i+'" value="'+j+'" hidden> '+'কখগঘ'[j]+') '+o+'</label>'}).join('')+'<div class="ex" hidden></div></div>'}).join('');
+box.querySelectorAll('input').forEach(function(r){r.addEventListener('change',function(){if(done)return;var m=r.closest('.mq');m.querySelectorAll('label').forEach(function(l){l.classList.remove('sel')});r.parentNode.classList.add('sel');prog()})});
+left=T;clearInterval(t);tick();t=setInterval(tick,1000);prog();window.scrollTo({top:box.offsetTop-120,behavior:'smooth'})}
+function prog(){var a=box.querySelectorAll('input:checked').length;document.getElementById('mprog').textContent=bn(a)+'/'+bn(N)+' উত্তর'}
+function tick(){var m=Math.floor(left/60),s=left%60;document.getElementById('mtime').textContent=bn((m<10?'0':'')+m)+':'+bn((s<10?'0':'')+s);if(left<=0){finish();return}left--}
+function finish(){if(done)return;done=true;clearInterval(t);var r=0,w=0,sub={};
+cur.forEach(function(q,i){var m=box.querySelector('.mq[data-i="'+i+'"]'),c=m.querySelector('input:checked'),L=m.querySelectorAll('label');sub[q.s]=sub[q.s]||[0,0];sub[q.s][1]++;
+L[q.a].classList.add('ok');if(c){var v=+c.value;if(v===q.a){r++;sub[q.s][0]++}else{w++;L[v].classList.add('bad')}}var e=m.querySelector('.ex');e.hidden=false;e.innerHTML='✔ সঠিক: <b>'+'কখগঘ'[q.a]+') '+q.o[q.a]+'</b> — '+q.e});
+var sc=r-w/4;var rows=Object.keys(sub).map(function(k){return '<li>'+k+': '+bn(sub[k][0])+'/'+bn(sub[k][1])+'</li>'}).join('');
+res.innerHTML='<h2>আপনার নম্বর: '+bn(sc.toFixed(2).replace(/\.00$/,''))+' / '+bn(N)+'</h2><p>সঠিক '+bn(r)+' · ভুল '+bn(w)+' · বাদ '+bn(N-r-w)+' (ভুলে ¼ কাটা হয়েছে)</p><ul>'+rows+'</ul><p>নিচে প্রতিটা প্রশ্নের সঠিক উত্তর আর ব্যাখ্যা দেখুন। দুর্বল বিষয়ের <a href="/quiz/">কুইজ</a> আর <a href="/gk/">জিকে অধ্যায়</a> পড়ে আবার দিন।</p>';
+res.hidden=false;window.scrollTo({top:res.offsetTop-100,behavior:'smooth'})}
+document.getElementById('msubmit').addEventListener('click',finish);document.getElementById('mnew').addEventListener('click',start);start()})();"""
 SUBJECTS = ["ইতিহাস", "ভূগোল", "পরিবেশ", "রাজনীতি ও সংবিধান", "অর্থনীতি", "বিজ্ঞান", "পশ্চিমবঙ্গ", "অন্যান্য"]
 
 
@@ -38,23 +64,55 @@ def pages(notes, head, header, FOOT, breadcrumb, tg_band, bn, bn_date, note_card
 <section><div class="wrap">{"".join(blocks) or "<p>শিগগিরই আসছে।</p>"}</div></section>
 {tg_band()}""" + FOOT
 
-    # ---------- /quiz/ ----------
+    # ---------- /quiz/ : কুইজ ব্যাংক + আজকের কুইজ + মক টেস্ট ----------
+    bank = []
+    for f in sorted(glob.glob(os.path.join(HERE, "content", "quizbank", "*.json"))):
+        bank.append(json.load(open(f, encoding="utf-8")))
+    total_q = sum(len(b["qs"]) for b in bank)
     qnotes = [n for n in notes if n.get("quiz")]
     today_q = next((n for n in qnotes if n["slug"].startswith("daily-gk-quiz")), None) or (qnotes[0] if qnotes else None)
     ca_q = next((n for n in qnotes if n["cat"] == "ca"), None)
     def qblock(n, label):
         if not n: return ""
         return f'<h2>{label} — {bn_date(n["date"])}</h2><p><a href="/notes/{n["slug"]}/">{n["title"]}</a></p>' + quiz_html(n["quiz"])
-    arch = "".join(note_card(n, i) for i, n in enumerate([x for x in qnotes if x is not today_q][:9]))
-    h = head("আজকের জিকে কুইজ — রোজের ফ্রি MCQ, উত্তর ও ব্যাখ্যাসহ (বাংলায়) | চাকরির পাঠশালা",
-             "রোজের ছোট জিকে ও কারেন্ট অ্যাফেয়ার্স কুইজ: টিপলেই সঠিক-ভুল আর ব্যাখ্যা। WBP, রেল, SSC, WBPSC পরীক্ষার অনুশীলন, পুরো ফ্রি।",
-             "/quiz/", [breadcrumb([("হোম", "/"), ("আজকের কুইজ", "/quiz/")])])
+    tiles = "".join(f'<a class="ncard rv d{i%3+1}" href="/quiz/{b["slug"]}/"><span class="ntag">{b["subject"]} · {bn(len(b["qs"]))}টি প্রশ্ন</span><h3>{b["title"].split(" — ")[0]}</h3><p>{b["desc"]}</p><span class="nmeta">শুরু করুন →</span></a>' for i, b in enumerate(bank))
+    daily_arch = "".join(note_card(n, i) for i, n in enumerate([x for x in qnotes if x is not today_q][:12]))
+    h = head(f"ফ্রি জিকে কুইজ বাংলায় — {bn(total_q)}+ প্রশ্ন, বিষয় ধরে, মক টেস্ট আর রোজের কুইজ | চাকরির পাঠশালা",
+             "ইতিহাস, ভূগোল, পশ্চিমবঙ্গ, সংবিধান, বিজ্ঞান, খেলা ও কম্পিউটার — বিষয় ধরে MCQ কুইজ, ১৫ মিনিটের মক টেস্ট (নেগেটিভ মার্কিংসহ), রোজের নতুন কুইজ। WBP, রেল, SSC, WBPSC-র জন্য ফ্রি।",
+             "/quiz/", [breadcrumb([("হোম", "/"), ("কুইজ", "/quiz/")])])
     out["quiz/index.html"] = h + header("/quiz/") + f"""
 <section class="phero"><div class="blob b2"></div><div class="wrap" style="position:relative">
-<div class="crumb"><a href="/">হোম</a> › আজকের কুইজ</div><h1>আজকের কুইজ ✅</h1>
-<p>রোজ নতুন প্রশ্ন। উত্তরে টিপলেই সঠিক-ভুল আর এক লাইনের ব্যাখ্যা দেখাবে। শেষে নিজের নম্বর দেখুন, আর বন্ধুদের পাঠিয়ে চ্যালেঞ্জ দিন।</p></div></section>
-<section><div class="wrap"><article class="prose rv">{qblock(today_q, "জিকে কুইজ")}{qblock(ca_q, "কারেন্ট অ্যাফেয়ার্স কুইজ") if ca_q is not today_q else ""}</article>
-<div class="sec-head rv" style="margin-top:40px"><h2>আগের কুইজ</h2></div><div class="ngrid">{arch}</div></div></section>
+<div class="crumb"><a href="/">হোম</a> › কুইজ</div><h1>ফ্রি কুইজ ✅ {bn(total_q)}+ প্রশ্ন</h1>
+<p>বিষয় বেছে অনুশীলন করুন, নয়তো আসল পরীক্ষার মতো ঘড়ি ধরে মক টেস্ট দিন। উত্তরে টিপলেই সঠিক-ভুল আর ব্যাখ্যা। রোজ নতুন কুইজ যোগ হয়।</p>
+<div class="btns" style="margin-top:14px"><a class="btn pri" href="/quiz/mock/">🎯 ১৫ মিনিটের মক টেস্ট দিন</a><a class="btn" href="#today">আজকের কুইজ</a></div></div></section>
+<section><div class="wrap"><div class="sec-head rv"><h2>বিষয় ধরে কুইজ</h2></div><div class="ngrid">{tiles}</div></div></section>
+<section id="today"><div class="wrap"><article class="prose rv">{qblock(today_q, "আজকের জিকে কুইজ")}{qblock(ca_q, "কারেন্ট অ্যাফেয়ার্স কুইজ") if ca_q is not today_q else ""}</article>
+<div class="sec-head rv" style="margin-top:40px"><h2>আগের দিনের কুইজ</h2></div><div class="ngrid">{daily_arch}</div></div></section>
+{tg_band()}""" + FOOT
+    for i, b in enumerate(bank):
+        others = "".join(f'<a href="/quiz/{x["slug"]}/">{x["title"].split(" — ")[0]}</a> · ' for x in bank if x is not b)
+        hh = head(f"{b['title']} — উত্তর ও ব্যাখ্যাসহ ফ্রি MCQ | চাকরির পাঠশালা", b["desc"] + " প্রতিটা প্রশ্নের উত্তর আর ব্যাখ্যা, বাংলায়, ফ্রি।",
+                  f"/quiz/{b['slug']}/", [breadcrumb([("হোম", "/"), ("কুইজ", "/quiz/"), (b["title"].split(" — ")[0], f"/quiz/{b['slug']}/")])])
+        out[f"quiz/{b['slug']}/index.html"] = hh + header("/quiz/") + f"""
+<section class="phero"><div class="blob b{i%2+1}"></div><div class="wrap" style="position:relative">
+<div class="crumb"><a href="/">হোম</a> › <a href="/quiz/">কুইজ</a> › {b['title'].split(" — ")[0]}</div><h1>{b['title']}</h1><p>{b['desc']}</p></div></section>
+<section><div class="wrap"><article class="prose rv">{quiz_html(b['qs'])}
+<h2>আরও কুইজ</h2><p>{others}<a href="/quiz/mock/">🎯 মক টেস্ট</a></p></article></div></section>
+{tg_band()}""" + FOOT
+    allq = [dict(q["q"] and q, s=b["subject"]) for b in bank for q in b["qs"]]
+    data = json.dumps(allq, ensure_ascii=False).replace("</", "<\\/")
+    hh = head("১৫ মিনিটের জিকে মক টেস্ট — ২৫টি প্রশ্ন, নেগেটিভ মার্কিং, সঙ্গে সঙ্গে নম্বর | চাকরির পাঠশালা",
+              "প্রতিবার নতুন ২৫টি প্রশ্ন (ইতিহাস, ভূগোল, সংবিধান, বিজ্ঞান, পশ্চিমবঙ্গ), ১৫ মিনিটের ঘড়ি, ভুলে ¼ কাটা — WBP ও রেলের পরীক্ষার মতো। শেষে উত্তর আর ব্যাখ্যা। ফ্রি।",
+              "/quiz/mock/", [breadcrumb([("হোম", "/"), ("কুইজ", "/quiz/"), ("মক টেস্ট", "/quiz/mock/")])])
+    out["quiz/mock/index.html"] = hh + header("/quiz/") + MOCK_CSS + f"""
+<section class="phero"><div class="blob b1"></div><div class="wrap" style="position:relative">
+<div class="crumb"><a href="/">হোম</a> › <a href="/quiz/">কুইজ</a> › মক টেস্ট</div><h1>🎯 ১৫ মিনিটের মক টেস্ট</h1>
+<p>{bn(total_q)}টি প্রশ্নের ভাণ্ডার থেকে প্রতিবার আলাদা ২৫টি। সঠিকে +১, ভুলে −¼, না দিলে ০ — ঠিক WBP-র মতো। শেষে নম্বর, বিষয়ভিত্তিক ফল আর প্রতিটা উত্তরের ব্যাখ্যা।</p></div></section>
+<section><div class="wrap"><div class="mock" id="mock">
+<div class="mbar"><span id="mtime">১৫:০০</span><span id="mprog">০/২৫ উত্তর</span><button class="btn pri" id="msubmit" type="button">জমা দিন</button></div>
+<div id="mqs"></div><div id="mres" hidden></div>
+<p style="text-align:center"><button class="btn" id="mnew" type="button">🔄 নতুন ২৫টি প্রশ্নে আবার</button></p></div></div></section>
+<script>var MOCK={data};</script><script>{MOCK_JS}</script>
 {tg_band()}""" + FOOT
 
     # ---------- মাসিক কারেন্ট অ্যাফেয়ার্স ----------
