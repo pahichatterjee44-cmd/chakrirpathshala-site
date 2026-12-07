@@ -158,7 +158,9 @@ def pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY):
 
     cards = []
     for i, e in enumerate(EXAMS):
-        cards.append(f'<a class="ncard rv d{i%3+1}" href="/pyq/{e["slug"]}/"><span class="ntag">পরীক্ষা বিশ্লেষণ</span><h3>{e["name"]} — কোন বিষয়ে কত নম্বর</h3><p>{bn(e["qs"])}টি প্রশ্ন · {bn(e["marks"])} নম্বর · {e["time"]} · {e["neg"].split(",")[0]}</p><span class="nmeta">বিশ্লেষণ দেখুন →</span></a>')
+        import pyq_analysis
+        has = e["slug"] in pyq_analysis.load()
+        cards.append(f'<a class="ncard rv d{i%3+1}" href="/pyq/{e["slug"]}/{"prosno-bishleshon/" if has else ""}"><span class="ntag">{"✅ আসল প্রশ্ন ধরে সাব-টপিক বিশ্লেষণ" if has else "পরীক্ষা বিশ্লেষণ"}</span><h3>{e["name"]} — কোন বিষয়ে কত নম্বর</h3><p>{bn(e["qs"])}টি প্রশ্ন · {bn(e["marks"])} নম্বর · {e["time"]} · {e["neg"].split(",")[0]}</p><span class="nmeta">বিশ্লেষণ দেখুন →</span></a>')
     h = head("পরীক্ষা বিশ্লেষণ — WBP, WBPSC, রেল, SSC-র প্রশ্নের ধরন ও নম্বরের ভাগ | চাকরির পাঠশালা",
              "WBP কনস্টেবল, WBPSC Clerkship ও Miscellaneous, আবগারি, WBSSC গ্রুপ ডি, RRB গ্রুপ ডি ও NTPC, SSC GD — কোন বিষয়ে কত নম্বর, কোন অধ্যায় পড়বেন, কৌশল, সূত্রসহ।",
              "/pyq/", [breadcrumb([("হোম", "/"), ("পরীক্ষা বিশ্লেষণ", "/pyq/")])])
@@ -191,8 +193,12 @@ def pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY):
         if prod:
             cta = f"""<div class="ctabox rv"><div><span class="kicker">এই পরীক্ষার জন্য তৈরি</span><h3>{prod['exam']} — {prod['title']}</h3><p>{" · ".join(prod['pts'])} — মাত্র <b>₹{bn(prod['price'])}</b></p></div>
 <div class="btns"><a class="btn pri" href="{link(prod['id'])}" target="_blank" rel="noopener">📘 সেটটা দেখুন ₹{bn(prod['price'])}</a></div></div>"""
+        import pyq_analysis
+        an = pyq_analysis.load().get(e["slug"])
+        anbox = (pyq_analysis.CSS + pyq_analysis.summary_box(an, bn)) if an else '<div class="an-hl" style="background:#f5f6fb;border-radius:18px;padding:14px 18px"><b>📊 আসল প্রশ্নপত্র ধরে সাব-টপিক বিশ্লেষণ</b> — এই পরীক্ষার জন্য তৈরি হচ্ছে, শিগগিরই যোগ হবে।</div>'
         body = f"""
 <p class="lead2">{e['full']} — এক নজরে পুরো ছবি। {e['last']}</p>
+{anbox}
 <div class="pgrid"><div><b>{bn(e['qs'])}</b>প্রশ্ন</div><div><b>{bn(e['marks'])}</b>মোট নম্বর</div><div><b>{e['time']}</b>সময়</div><div><b style="font-size:1rem">{e['neg']}</b>নেগেটিভ</div></div>
 <h2>কোন বিষয়ে কত নম্বর</h2>
 <div class="donut">{R(donut(e['sections'], e['marks']))}<ul style="list-style:none;padding:0">{legend}</ul></div>

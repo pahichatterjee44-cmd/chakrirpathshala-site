@@ -512,9 +512,11 @@ def main():
     write("notes/index.html", page_notes_index(notes))
     for n in notes: write(f"notes/{n['slug']}/index.html", page_note(n, notes))
     write("feed.xml", rss(notes))
-    import games, pyq, extra
+    import games, pyq, extra, pyq_analysis
     for p, html in games.pages(head, header, FOOT, breadcrumb, tg_band, BASE).items(): write(p, html)
     for p, html in pyq.pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY).items(): write(p, html)
+    an_pages = pyq_analysis.pages(head, header, FOOT, breadcrumb, tg_band, bn, quiz_html, link, PBY, {e['slug']: e for e in pyq.EXAMS}, TODAY)
+    for p, html in an_pages.items(): write(p, html)
     extra_pages = extra.pages(notes, head, header, FOOT, breadcrumb, tg_band, bn, bn_date, note_card, quiz_html, BASE, TODAY)
     for p, html in extra_pages.items(): write(p, html)
     write("current-affairs/index.html", page_cat(notes, "ca", "/current-affairs/", "কারেন্ট অ্যাফেয়ার্স",
@@ -528,6 +530,7 @@ def main():
     urls = [("/", "1.0", "daily", TODAY), ("/store/", "0.9", "daily", TODAY), ("/notes/", "0.9", "daily", TODAY), ("/current-affairs/", "0.9", "daily", TODAY), ("/jobs/", "0.9", "daily", TODAY), ("/free/", "0.8", "weekly", TODAY), ("/about/", "0.4", "monthly", TODAY)]
     urls += [(f"/notes/{n['slug']}/", "0.8", "monthly", n.get("updated", n["date"])) for n in notes]
     urls += [("/games/", "0.9", "weekly", TODAY), ("/pyq/", "0.9", "weekly", TODAY), ("/gk/", "0.9", "daily", TODAY), ("/quiz/", "0.9", "daily", TODAY), ("/current-affairs/monthly/", "0.9", "monthly", TODAY)]
+    urls += [("/" + p[:-len("index.html")], "0.9", "weekly", TODAY) for p in an_pages]
     urls += [("/" + p[:-len("index.html")], "0.8", "weekly", TODAY) for p in list(games.pages(head, header, FOOT, breadcrumb, tg_band, BASE)) + list(pyq.pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY)) + list(extra_pages) if p.count("/") > 1 and p.endswith("index.html") and p not in ("games/index.html", "pyq/index.html", "gk/index.html", "quiz/index.html", "current-affairs/monthly/index.html")]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{BASE}{u}</loc><lastmod>{lm}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u, p, c, lm in urls) + "</urlset>\n"
