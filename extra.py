@@ -137,6 +137,13 @@ def pages(notes, head, header, FOOT, breadcrumb, tg_band, bn, bn_date, note_card
             if ex.get("sources"):
                 secs += "<h2>সূত্র</h2><ul class='srcs'>" + "".join(f'<li><a href="{u}" target="_blank" rel="noopener nofollow">{t}</a></li>' for t, u in ex["sources"]) + "</ul>"
         dl = "".join(note_card(n, i) for i, n in enumerate(daily))
+        # রোজের সব খবর এক পাতায় (তারিখ ধরে) — মাসের পুরো সংকলন
+        inline = ""
+        for n in sorted(daily, key=lambda x: x["date"]):
+            parts = "".join(f"<h3>{x['h']}</h3>{x['html']}" for x in n.get("sections", []) if "এক নজরে" not in x["h"])
+            inline += f'<h2 id="d{n["date"][8:]}">📅 {bn_date(n["date"])}</h2>{parts}<p><a href="/notes/{n["slug"]}/">এই দিনের কুইজসহ পুরো পাতা →</a></p>'
+        if inline:
+            secs += f'<h2>{name}-এর রোজের সব খবর — তারিখ ধরে</h2><p>নিচে এই মাসের প্রতিদিনের কারেন্ট অ্যাফেয়ার্স একসঙ্গে, যাতে এক বসায় পুরো মাস রিভিশন হয়। নতুন দিনের খবর রোজ এখানে যোগ হয়।</p>' + inline
         title = f"{name}-এর কারেন্ট অ্যাফেয়ার্স (বাংলায়) — মাসের সেরা খবর ও কুইজ | চাকরির পাঠশালা"
         desc = (ex or {}).get("desc") or f"{name}-এর গুরুত্বপূর্ণ খবর এক পাতায়: জাতীয়, পশ্চিমবঙ্গ, আন্তর্জাতিক, খেলা, পুরস্কার, নিয়োগ — WBP, রেল, SSC, WBPSC পরীক্ষার রিভিশনের জন্য, ফ্রি।"
         hh = head(title, desc, path, [breadcrumb([("হোম", "/"), ("কারেন্ট অ্যাফেয়ার্স", "/current-affairs/"), ("মাসিক", "/current-affairs/monthly/"), (name, path)])])
