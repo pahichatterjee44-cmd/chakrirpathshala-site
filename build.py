@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "dist")
 
 # Products that are already visible on Topmate get their own link; the rest open the store.
-HIDDEN = set()  # ids still hidden on Topmate — these open the store page (07.12: ধাতু-আকরিক ও লোকসংস্কৃতি দুটোই এখন দোকানে দেখা যাচ্ছে)
+HIDDEN = {2447468, 2447454, 2447480}  # ids still hidden on Topmate — these open the store page (07.12 রাত: IDO Part 9 = 2447468, ফ্রি 2447454; ইংরেজি ৫০০-র ফ্রি স্যাম্পল 2447480 — মালিক টিক দিলে সরাও)
 
 def link(pid):
     return STORE if pid in HIDDEN else f"{STORE}/{pid}"
@@ -26,7 +26,7 @@ PRODUCTS = [
          pts=["অঙ্কের PYQ + ৫০০ অঙ্ক + ৫০০ ইংরেজি + ৫ মক + সময় ও কার্য", "সব প্রশ্নের উত্তর ও ব্যাখ্যা", "আলাদা কিনলে ₹২৭৫"], price=149, badge="মেগা"),
     dict(id=2441623, free=2441624, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="পাটিগণিত — আসল প্রশ্ন (PYQ): ৮৮টি অঙ্ক, সমাধানসহ",
          pts=["৮৮টি আসল প্রশ্ন, ৯টা উপ-বিষয়ে সাজানো", "প্রতিটার সেশন, তারিখ ও প্রশ্ন নম্বর", "সূত্রের তালিকা + রিভিশন পাতা"], price=49, badge="নতুন"),
-    dict(id=2441626, free=None, cat="clerk", exam="WBPSC Clerkship · ইংরেজি", title="ইংরেজি — ৫০০টি সাজেস্টিভ প্রশ্ন (৫৭টি আসল PYQ সহ)",
+    dict(id=2441626, free=2447480, cat="clerk", exam="WBPSC Clerkship · ইংরেজি", title="ইংরেজি — ৫০০টি সাজেস্টিভ প্রশ্ন (৫৭টি আসল PYQ সহ)",
          pts=["১৭টা অধ্যায়ে ৫০০ প্রশ্ন, ৪৪ পাতা", "২০০৯, ২০১৯, ২০২৪-এর ৫৭টি আসল প্রশ্ন", "বাংলায় উত্তর ও ব্যাখ্যা"], price=49, badge="নতুন"),
     dict(id=2440304, free=None, cat="clerk", exam="WBPSC Clerkship (Part-I)", title="মক টেস্ট — ৫ সেটের বান্ডেল (৩১৬ MCQ + উত্তর ও ব্যাখ্যা)",
          pts=["৫টা পূর্ণ মক, এক PDF-এ ৮৯ পাতা", "প্রতিটা প্রশ্নের ব্যাখ্যা", "আসল পরীক্ষার ধাঁচে"], price=99, badge="সেরা দাম"),
@@ -64,6 +64,8 @@ PRODUCTS = [
          pts=["১৩ পাতার নোট", "১০০টি MCQ", "পাট, চা, ইস্পাত, শিল্পাঞ্চল, GSDP"], price=29, badge="নতুন"),
     dict(id=2443717, free=2443731, cat="ido", exam="WBPSC IDO", title="Part 8: পশ্চিমবঙ্গের শিল্প পরিকাঠামো ও MSME",
          pts=["১৪ পাতার নোট", "১১৩টি MCQ", "বন্দর, করিডর, শিল্প পার্ক, MSME প্রকল্প"], price=29, badge="নতুন"),
+    dict(id=2447468, free=2447454, cat="ido", exam="WBPSC IDO", title="Part 9: শিল্পনীতি ও রাজ্য সরকারের উন্নয়ন উদ্যোগ (শেষ পার্ট)",
+         pts=["১৩ পাতার নোট", "১০০টি MCQ", "শিল্পনীতি ১৯৪৮–১৯৯১, PLI, পশ্চিমবঙ্গের বিনিয়োগ নীতি ২০২৬"], price=29, badge="নতুন"),
     dict(id=2446677, free=2446681, cat="police", exam="WBP/KP কনস্টেবল · WBPSC · পশ্চিমবঙ্গ GK", title="পশ্চিমবঙ্গের লোকসংস্কৃতি — লোকনৃত্য, হস্তশিল্প, মেলা ও GI ট্যাগ",
          pts=["১৯ পাতার বাংলা নোট, ১১টা অধ্যায়", "৭৯টি MCQ, উত্তর ও ব্যাখ্যাসহ", "জেলা ধরে এক নজরে + ২০২৫-এর নতুন GI"], price=29, badge="নতুন"),
     dict(id=2444711, free=2444714, cat="rail", exam="রেল Group D · NTPC · WBP/KP · বিজ্ঞান", title="ধাতু, আকরিক ও সংকর ধাতু (Metals, Ores & Alloys)",
@@ -297,7 +299,7 @@ def page_store():
              "WBPSC Clerkship-এর অঙ্ক, রিজনিং ও ইংরেজি, WBPSC IDO আর রেল গ্রুপ-D বিজ্ঞানের বাংলা নোট ও MCQ PDF — দাম ₹১৯–₹২৯, ফ্রি স্যাম্পলসহ।",
              "/store/", [products_ld(), breadcrumb([("হোম", "/"), ("নোটের দোকান", "/store/")])])
     groups = [("clerk", "WBPSC Clerkship (Part-I)", "অঙ্ক, রিজনিং আর ইংরেজির টপিক ধরে ধরে নোট ও MCQ।"),
-              ("ido", "WBPSC IDO", "নতুন সিলেবাসের Part 1–8: শিল্প নিরাপত্তা, দূষণ, পরিবেশ, শক্তি ও পশ্চিমবঙ্গের শিল্প — পার্ট অনুযায়ী নোট + MCQ।"),
+              ("ido", "WBPSC IDO", "নতুন সিলেবাসের Part 1–9: শিল্প নিরাপত্তা, দূষণ, পরিবেশ, শক্তি, পশ্চিমবঙ্গের শিল্প ও শিল্পনীতি — পার্ট অনুযায়ী নোট + MCQ।"),
               ("rail", "রেল গ্রুপ-D ও NTPC", "বিজ্ঞানের বাছাই করা প্রশ্ন, উত্তর ও ব্যাখ্যাসহ।"),
               ("police", "WBP / KP কনস্টেবল", "রোডম্যাপ, ইন্টারভিউ প্রশ্নব্যাংক আর ডকুমেন্ট চেকলিস্ট।"),
               ("other", "অন্যান্য", "চাকরির আবেদনের কাজে লাগে এমন টেমপ্লেট।")]
