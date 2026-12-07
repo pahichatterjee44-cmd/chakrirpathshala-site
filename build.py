@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "dist")
 
 # Products that are already visible on Topmate get their own link; the rest open the store.
-HIDDEN = {2444711, 2444714}  # ids still hidden on Topmate — these open the store page (06.12: IDO Part 1–8 সব টিক দেওয়া, সব দেখা যাচ্ছে)
+HIDDEN = {2444711, 2444714, 2446677, 2446681}  # ids still hidden on Topmate — these open the store page (06.12: IDO Part 1–8 সব টিক দেওয়া, সব দেখা যাচ্ছে)
 
 def link(pid):
     return STORE if pid in HIDDEN else f"{STORE}/{pid}"
@@ -64,6 +64,8 @@ PRODUCTS = [
          pts=["১৩ পাতার নোট", "১০০টি MCQ", "পাট, চা, ইস্পাত, শিল্পাঞ্চল, GSDP"], price=29, badge="নতুন"),
     dict(id=2443717, free=2443731, cat="ido", exam="WBPSC IDO", title="Part 8: পশ্চিমবঙ্গের শিল্প পরিকাঠামো ও MSME",
          pts=["১৪ পাতার নোট", "১১৩টি MCQ", "বন্দর, করিডর, শিল্প পার্ক, MSME প্রকল্প"], price=29, badge="নতুন"),
+    dict(id=2446677, free=2446681, cat="police", exam="WBP/KP কনস্টেবল · WBPSC · পশ্চিমবঙ্গ GK", title="পশ্চিমবঙ্গের লোকসংস্কৃতি — লোকনৃত্য, হস্তশিল্প, মেলা ও GI ট্যাগ",
+         pts=["১৯ পাতার বাংলা নোট, ১১টা অধ্যায়", "৭৯টি MCQ, উত্তর ও ব্যাখ্যাসহ", "জেলা ধরে এক নজরে + ২০২৫-এর নতুন GI"], price=29, badge="নতুন"),
     dict(id=2444711, free=2444714, cat="rail", exam="রেল Group D · NTPC · WBP/KP · বিজ্ঞান", title="ধাতু, আকরিক ও সংকর ধাতু (Metals, Ores & Alloys)",
          pts=["২২ পাতার বাংলা নোট, ১০টা অধ্যায়", "৭৬টি MCQ, উত্তর ও ব্যাখ্যাসহ", "আকরিকের সারণি, থার্মিট, ২০টা সংকর ধাতু"], price=29, badge="নতুন"),
     dict(id=2443694, free=2443703, cat="clerk", exam="WBPSC Clerkship · ইংরেজি", title="সঠিক প্রিপোজিশন (Appropriate Preposition) ও Error Spotting",
