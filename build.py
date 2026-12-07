@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "dist")
 
 # Products that are already visible on Topmate get their own link; the rest open the store.
-HIDDEN = {2444711, 2444714, 2446677, 2446681}  # ids still hidden on Topmate — these open the store page (06.12: IDO Part 1–8 সব টিক দেওয়া, সব দেখা যাচ্ছে)
+HIDDEN = set()  # ids still hidden on Topmate — these open the store page (07.12: ধাতু-আকরিক ও লোকসংস্কৃতি দুটোই এখন দোকানে দেখা যাচ্ছে)
 
 def link(pid):
     return STORE if pid in HIDDEN else f"{STORE}/{pid}"
@@ -30,7 +30,7 @@ PRODUCTS = [
          pts=["১৭টা অধ্যায়ে ৫০০ প্রশ্ন, ৪৪ পাতা", "২০০৯, ২০১৯, ২০২৪-এর ৫৭টি আসল প্রশ্ন", "বাংলায় উত্তর ও ব্যাখ্যা"], price=49, badge="নতুন"),
     dict(id=2440304, free=None, cat="clerk", exam="WBPSC Clerkship (Part-I)", title="মক টেস্ট — ৫ সেটের বান্ডেল (৩১৬ MCQ + উত্তর ও ব্যাখ্যা)",
          pts=["৫টা পূর্ণ মক, এক PDF-এ ৮৯ পাতা", "প্রতিটা প্রশ্নের ব্যাখ্যা", "আসল পরীক্ষার ধাঁচে"], price=99, badge="সেরা দাম"),
-    dict(id=2434826, free=None, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="পাটিগণিত — ৫০০টি সাজেস্টিভ প্রশ্ন (সমাধানসহ)",
+    dict(id=2434826, free=2434834, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="পাটিগণিত — ৫০০টি সাজেস্টিভ প্রশ্ন (সমাধানসহ)",
          pts=["৫০০টি MCQ", "প্রতিটার উত্তর ও সমাধান", "সব অধ্যায় একসঙ্গে"], price=49),
     dict(id=2428667, free=2428679, cat="clerk", exam="WBPSC Clerkship (Part-I)", title="শেষ ১ মাসের প্ল্যান + সম্পূর্ণ রিভিশন নোটস",
          pts=["২৭ পাতার রিভিশন নোট", "দিন-ধরে পড়ার পরিকল্পনা", "সব বিষয়ের সারসংক্ষেপ"], price=29, badge="জনপ্রিয়"),
