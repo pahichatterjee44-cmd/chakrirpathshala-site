@@ -261,3 +261,10 @@ body::after{content:"চাকরির পাঠশালা";position:fixed;le
 .dgm,.quiz,.qz,.mca{position:relative}
 .quiz::before,.qz::before{content:"© চাকরির পাঠশালা";position:absolute;right:10px;bottom:6px;font-size:12px;color:#92400e;opacity:.5;pointer-events:none}
 @media print{body::after{position:fixed;opacity:.08;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+
+/* বিক্রির জন্য নিচের অফার-বার (৮ ডিসে ২০২৬) */
+.offerbar{position:fixed;left:12px;right:84px;bottom:16px;z-index:39;display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:#0b1533;color:#fff;border-radius:16px;padding:10px 14px;box-shadow:0 10px 30px rgba(0,0,0,.25);font-size:14px;max-width:640px}
+.offerbar[hidden]{display:none}
+.offerbar a{background:var(--saffron);color:#fff;border-radius:999px;padding:6px 14px;font-weight:700;text-decoration:none;white-space:nowrap}
+.offerbar button{background:transparent;border:0;color:#cfd7f5;font-size:16px;cursor:pointer;margin-left:auto}
+.mockcta{margin-top:16px}

@@ -126,7 +126,7 @@ def head(title, desc, path, extra_ld=None, og_type="website"):
 <link rel="alternate" type="application/rss+xml" title="চাকরির পাঠশালা — ফ্রি পড়া" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=3">
+<link rel="stylesheet" href="/assets/style.css?v=4">
 {lds}
 <!-- Cloudflare Web Analytics (ভিজিটর গোনা — মুছবে না) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "f59d1d53ddcd4371986d5fc4716a10a1"}}'></script>
 </head>
@@ -158,8 +158,9 @@ FOOT = f"""</main>
 </div>
 <div class="copy">© {bn(datetime.date.today().year)} চাকরির পাঠশালা · সব নোট নিজেদের লেখা · কেনাকাটা নিরাপদে Topmate-এর মাধ্যমে</div>
 </div></footer>
+<div class="offerbar" id="offerbar" hidden><span>🎁 <b>ফ্রি স্যাম্পল PDF</b> নিন · পুরো সেট মাত্র <b>₹১৯</b> থেকে</span><a href="/store/">দোকান দেখুন →</a><button type="button" aria-label="বন্ধ করুন" id="offerx">✕</button></div>
 <button class="totop" aria-label="ওপরে যান">↑</button>
-<script src="/assets/app.js?v=2" defer></script>
+<script src="/assets/app.js?v=3" defer></script>
 </body></html>
 """
 
@@ -212,8 +213,14 @@ def filters():
 <button data-f="police" aria-pressed="false">WBP / KP কনস্টেবল</button>
 <button data-f="other" aria-pressed="false">অন্যান্য</button></div>"""
 
-def tg_band():
-    return f"""<section><div class="wrap"><div class="band rv">
+def shop_band():
+    # প্রতিটা পাতার নিচে দোকানের বাক্স — ৭ ডিসে ২০২৬: মালিক "সেল চাই"
+    return f"""<section><div class="wrap"><div class="ctabox rv"><div><span class="kicker">শুধু পড়লে হবে না — আসল প্রশ্নে অভ্যাস</span><h3>বিষয়ভিত্তিক নোট + আসল PYQ সেট — মাত্র ₹১৯ থেকে</h3>
+<p>Clerkship, IDO, WBP/KP কনস্টেবল, রেল — {bn(len(PRODUCTS))}টা সেট, প্রতিটার আগে ফ্রি স্যাম্পল নামিয়ে দেখে নিন। UPI-তে পেমেন্ট, সঙ্গে সঙ্গে PDF।</p></div>
+<div class="btns"><a class="btn pri" href="/store/">📘 সব সেট দেখুন</a><a class="btn" href="/free/">🎁 আগে ফ্রি PDF নিন</a></div></div></div></section>"""
+
+def tg_band(shop=True):
+    return (shop_band() if shop else "") + f"""<section><div class="wrap"><div class="band rv">
 <div><span class="kicker">ফ্রি · প্রতিদিন</span><h2>Telegram চ্যানেলে যোগ দিন</h2>
 <p>নতুন নোটের ফ্রি স্যাম্পল, পরীক্ষার খবর আর রোজের প্রশ্ন — সবার আগে আপনার ফোনে।</p>
 <a class="btn tg" href="{TG}" target="_blank" rel="noopener">✈️ চ্যানেলে যোগ দিন</a></div>
@@ -314,7 +321,7 @@ def page_store():
 <div class="btns" style="margin-top:24px"><a class="btn pri" href="{STORE}" target="_blank" rel="noopener">🛒 পুরো দোকান Topmate-এ</a><a class="btn ghost" href="/free/">🎁 আগে ফ্রি স্যাম্পল</a></div>
 </div></section>
 <section><div class="wrap">{body}</div></section>
-{tg_band()}
+{tg_band(False)}
 """ + FOOT
 
 def page_free():

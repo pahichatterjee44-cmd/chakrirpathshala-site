@@ -106,3 +106,7 @@
     });
   });
 })();
+
+(function(){var b=document.getElementById('offerbar');if(!b)return;var k='cp_offer_x';var off=false;try{off=sessionStorage.getItem(k)==='1'}catch(e){}
+if(off||location.pathname.indexOf('/store/')===0)return;var shown=false;window.addEventListener('scroll',function(){if(!shown&&window.scrollY>500){b.hidden=false;shown=true}},{passive:true});
+document.getElementById('offerx').addEventListener('click',function(){b.hidden=true;try{sessionStorage.setItem(k,'1')}catch(e){}})})();
