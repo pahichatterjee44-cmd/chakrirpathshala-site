@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "dist")
 
 # Products that are already visible on Topmate get their own link; the rest open the store.
-HIDDEN = set()  # ids still hidden on Topmate — these open the store page (08.12: IDO Part 9, সম্পূর্ণ প্যাক, ইংরেজি ৫০০-র ফ্রি স্যাম্পল — সব এখন দেখা যাচ্ছে)
+HIDDEN = {2448503, 2448512}  # ids still hidden on Topmate — these open the store page (08.12: Clerkship সাধারণ জ্ঞান PYQ ও তার ফ্রি স্যাম্পল — মালিকের টিক বাকি)
 
 def link(pid):
     return STORE if pid in HIDDEN else f"{STORE}/{pid}"
@@ -24,6 +24,8 @@ def bn(n): return "".join(BN[int(c)] if c.isdigit() else c for c in str(n))
 PRODUCTS = [
     dict(id=2441630, free=None, cat="clerk", exam="WBPSC Clerkship (Part-I)", title="🔥 মেগা প্যাক — ৫টা PDF একসঙ্গে (১০০০+ প্রশ্ন, আসল PYQ, মক সেট)",
          pts=["অঙ্কের PYQ + ৫০০ অঙ্ক + ৫০০ ইংরেজি + ৫ মক + সময় ও কার্য", "সব প্রশ্নের উত্তর ও ব্যাখ্যা", "আলাদা কিনলে ₹২৭৫"], price=149, badge="মেগা"),
+    dict(id=2448503, free=2448512, cat="clerk", exam="WBPSC Clerkship · সাধারণ জ্ঞান", title="সাধারণ জ্ঞান — আসল প্রশ্ন (PYQ): ৭৩টি, উত্তর ও ব্যাখ্যাসহ",
+         pts=["সেশন I ও II-এর ৭৩টি আসল প্রশ্ন, ৯টা উপ-বিষয়ে", "প্রতিটার সেশন, তারিখ ও প্রশ্ন নম্বর", "চূড়ান্ত উত্তরমালায় মেলানো + রিভিশন পাতা"], price=49, badge="নতুন"),
     dict(id=2441623, free=2441624, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="পাটিগণিত — আসল প্রশ্ন (PYQ): ৮৮টি অঙ্ক, সমাধানসহ",
          pts=["৮৮টি আসল প্রশ্ন, ৯টা উপ-বিষয়ে সাজানো", "প্রতিটার সেশন, তারিখ ও প্রশ্ন নম্বর", "সূত্রের তালিকা + রিভিশন পাতা"], price=49, badge="নতুন"),
     dict(id=2441626, free=2447480, cat="clerk", exam="WBPSC Clerkship · ইংরেজি", title="ইংরেজি — ৫০০টি সাজেস্টিভ প্রশ্ন (৫৭টি আসল PYQ সহ)",
