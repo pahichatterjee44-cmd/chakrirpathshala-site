@@ -293,3 +293,6 @@ body::after{content:"চাকরির পাঠশালা";position:fixed;le
 @keyframes glow{0%,100%{box-shadow:0 6px 18px rgba(234,88,12,.25)}50%{box-shadow:0 10px 34px rgba(234,88,12,.55)}}
 @media (max-width:640px){.brbanner{flex-wrap:wrap}.brbanner i{margin-left:0}}
 @media (prefers-reduced-motion:reduce){.motiv,.motiv .mi,.live,.brbanner,.brbanner .fire{animation:none}}
+.prod .pimg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px 14px 0 0;transition:transform .4s}
+.prod:hover .pimg{transform:scale(1.03)}
+.prod{overflow:hidden}

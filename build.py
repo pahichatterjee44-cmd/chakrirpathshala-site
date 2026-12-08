@@ -22,25 +22,25 @@ def bn(n): return "".join(BN[int(c)] if c.isdigit() else c for c in str(n))
 
 # cat: clerk / ido / rail
 PRODUCTS = [
-    dict(id=2448725, free=2448722, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 কম্পিউটার — সম্পূর্ণ সেট (পার্ট ১–৫)",
+    dict(id=2448725, free=2448722, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 কম্পিউটার — সম্পূর্ণ সেট (পার্ট ১–৫)", img="/assets/brahma/Computer.webp",
          pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
-    dict(id=2448744, free=2448742, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 পরিবেশ — সম্পূর্ণ সেট (পার্ট ১–৫)",
+    dict(id=2448744, free=2448742, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 পরিবেশ — সম্পূর্ণ সেট (পার্ট ১–৫)", img="/assets/brahma/Environment.webp",
          pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
-    dict(id=2448768, free=2448765, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 শিল্প ও সংস্কৃতি — সম্পূর্ণ সেট (পার্ট ১–৫)",
+    dict(id=2448768, free=2448765, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 শিল্প ও সংস্কৃতি — সম্পূর্ণ সেট (পার্ট ১–৫)", img="/assets/brahma/ArtCulture.webp",
          pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
-    dict(id=2448782, free=2448780, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 স্ট্যাটিক জিকে — সম্পূর্ণ সেট (পার্ট ১–৫)",
+    dict(id=2448782, free=2448780, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 স্ট্যাটিক জিকে — সম্পূর্ণ সেট (পার্ট ১–৫)", img="/assets/brahma/StaticGK.webp",
          pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
-    dict(id=2448805, free=2448804, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 ইতিহাস — সম্পূর্ণ সেট (পার্ট ১–৫)",
+    dict(id=2448805, free=2448804, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 ইতিহাস — সম্পূর্ণ সেট (পার্ট ১–৫)", img="/assets/brahma/History.webp",
          pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
-    dict(id=2448833, free=2448832, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 ভূগোল — সম্পূর্ণ সেট (পার্ট ১–৫)",
+    dict(id=2448833, free=2448832, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 ভূগোল — সম্পূর্ণ সেট (পার্ট ১–৫)", img="/assets/brahma/Geography.webp",
          pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
-    dict(id=2448846, free=2448843, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 সংবিধান — সম্পূর্ণ সেট (পার্ট ১–৫)",
+    dict(id=2448846, free=2448843, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 সংবিধান — সম্পূর্ণ সেট (পার্ট ১–৫)", img="/assets/brahma/Polity.webp",
          pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
-    dict(id=2448858, free=2448856, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 অর্থনীতি — সম্পূর্ণ সেট (পার্ট ১–৫)",
+    dict(id=2448858, free=2448856, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 অর্থনীতি — সম্পূর্ণ সেট (পার্ট ১–৫)", img="/assets/brahma/Economy.webp",
          pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
-    dict(id=2448867, free=2448866, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 বিজ্ঞান — সম্পূর্ণ সেট (পার্ট ১–৫)",
+    dict(id=2448867, free=2448866, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 বিজ্ঞান — সম্পূর্ণ সেট (পার্ট ১–৫)", img="/assets/brahma/Science.webp",
          pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
-    dict(id=2448878, free=2448876, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 পশ্চিমবঙ্গ — সম্পূর্ণ সেট (পার্ট ১–৫)",
+    dict(id=2448878, free=2448876, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 পশ্চিমবঙ্গ — সম্পূর্ণ সেট (পার্ট ১–৫)", img="/assets/brahma/WestBengal.webp",
          pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
     dict(id=2441630, free=None, cat="clerk", exam="WBPSC Clerkship (Part-I)", title="🔥 মেগা প্যাক — ৫টা PDF একসঙ্গে (১০০০+ প্রশ্ন, আসল PYQ, মক সেট)",
          pts=["অঙ্কের PYQ + ৫০০ অঙ্ক + ৫০০ ইংরেজি + ৫ মক + সময় ও কার্য", "সব প্রশ্নের উত্তর ও ব্যাখ্যা", "আলাদা কিনলে ₹২৭৫"], price=149, badge="মেগা"),
@@ -244,7 +244,8 @@ def card(p, i=0):
     pts = "".join(f"<li>{x}</li>" for x in p["pts"])
     free = f'<a class="free" href="{link(p["free"])}" target="_blank" rel="noopener">ফ্রি স্যাম্পল</a>' if p["free"] else ""
     d = f" d{i%3+1}" if i else ""
-    return f"""<article class="prod {cls} rv{d}" data-cat="{p['cat']}">{badge}
+    im = f'<img class="pimg" src="{p["img"]}" alt="{p["title"]}" loading="lazy" width="640" height="360">' if p.get("img") else ""
+    return f"""<article class="prod {cls} rv{d}" data-cat="{p['cat']}">{badge}{im}
 <div class="top"><div class="exam">{p['exam']}</div><h3>{p['title']}</h3></div>
 <div class="body"><ul>{pts}</ul>
 <div class="foot"><div class="amt">₹{bn(p['price'])} <small>PDF</small></div>
