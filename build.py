@@ -422,8 +422,10 @@ def page_free():
     for p in PRODUCTS:
         if p["free"] and p["free"] not in seen: seen.add(p["free"]); frees.append(p)
     for i, p in enumerate(frees):
-        rows += f"""<article class="prod t-{'clerk' if p['cat']=='clerk' else p['cat']} rv d{i%3+1}" data-cat="{p['cat']}">
-<span class="badge" style="color:#0b7d70">ফ্রি</span>
+        im = f'<img class="pimg" src="{p["img"].replace(".webp","_free.webp")}" alt="{p["title"]} — ফ্রি স্যাম্পল" loading="lazy" width="640" height="360">' if p.get("img") else ""
+        tcls = {"brahma": "t-ido"}.get(p['cat'], 't-' + p['cat'])
+        rows += f"""<article class="prod {tcls} rv d{i%3+1}" data-cat="{p['cat']}">
+<span class="badge" style="color:#0b7d70">ফ্রি</span>{im}
 <div class="top"><div class="exam">{p['exam']}</div><h3>{p['title']} — স্যাম্পল</h3></div>
 <div class="body"><ul><li>প্রতিটা অংশ থেকে বাছাই করা পাতা</li><li>কয়েকটা MCQ, উত্তরসহ</li><li>বিনা খরচে — ₹০</li></ul>
 <div class="foot"><div class="amt">₹০</div><div class="acts"><a class="free" href="{link(p['free'])}" target="_blank" rel="noopener">ফ্রি নামান</a><a class="buy" href="{link(p['id'])}" target="_blank" rel="noopener">পুরো সেট ₹{bn(p['price'])}</a></div></div></div></article>"""
