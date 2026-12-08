@@ -2,7 +2,7 @@
 """Build the চাকরির পাঠশালা static site into ./dist"""
 import json, os, re, shutil, sys, datetime
 
-BASE = os.environ.get("BASE", "https://chakrirpathshala.pages.dev").rstrip("/")
+BASE = os.environ.get("BASE", "https://chakrirpathshala.in").rstrip("/")
 STORE = "https://topmate.io/chakrirpathshala"
 TG = "https://t.me/ChakrirPathshalaWB"
 YT = "https://www.youtube.com/@ChakrirPathshalaWB"
@@ -522,7 +522,7 @@ def _wm_svg(m):
     cx, cy, fs = x + w/2, y + h/2, max(14, min(w, h) * 0.085)
     mark = (f'<g class="wm" pointer-events="none" opacity="0.13" transform="rotate(-28 {cx:.0f} {cy:.0f})">'
             f'<text x="{cx:.0f}" y="{cy:.0f}" text-anchor="middle" dominant-baseline="middle" font-size="{fs:.0f}" font-weight="700" fill="#b45309">{WM_TEXT}</text>'
-            f'<text x="{cx:.0f}" y="{cy + fs*1.05:.0f}" text-anchor="middle" font-size="{fs*0.45:.0f}" fill="#b45309">chakrirpathshala.pages.dev</text></g>'
+            f'<text x="{cx:.0f}" y="{cy + fs*1.05:.0f}" text-anchor="middle" font-size="{fs*0.45:.0f}" fill="#b45309">chakrirpathshala.in</text></g>'
             f'<text x="{x + w - 6:.0f}" y="{y + h - 6:.0f}" text-anchor="end" font-size="{max(10, fs*0.42):.0f}" fill="#92400e" opacity="0.55">© চাকরির পাঠশালা</text>')
     return m.group(1) + m.group(3) + mark + m.group(4)
 
