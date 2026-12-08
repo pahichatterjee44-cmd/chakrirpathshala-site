@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "dist")
 
 # Products that are already visible on Topmate get their own link; the rest open the store.
-HIDDEN = {2448503, 2448512}  # ids still hidden on Topmate — these open the store page (08.12: Clerkship সাধারণ জ্ঞান PYQ ও তার ফ্রি স্যাম্পল — মালিকের টিক বাকি)
+HIDDEN = {2448503, 2448512, 2448703, 2448710, 2448711, 2448716, 2448719, 2448722, 2448725, 2448728, 2448730, 2448732, 2448737, 2448741, 2448742, 2448744, 2448753, 2448755, 2448756, 2448757, 2448763, 2448765, 2448768, 2448772, 2448774, 2448776, 2448778, 2448779, 2448780, 2448782, 2448789, 2448790, 2448800, 2448802, 2448803, 2448804, 2448805, 2448809, 2448814, 2448816, 2448821, 2448823, 2448832, 2448833, 2448837, 2448838, 2448839, 2448840, 2448841, 2448843, 2448846, 2448848, 2448849, 2448852, 2448853, 2448854, 2448856, 2448858, 2448860, 2448861, 2448862, 2448864, 2448865, 2448866, 2448867, 2448869, 2448871, 2448873, 2448874, 2448875, 2448876, 2448878}  # ব্রহ্মাস্ত্র ৭০টা: মালিকের টিক বাকি;  # ids still hidden on Topmate — these open the store page (08.12: Clerkship সাধারণ জ্ঞান PYQ ও তার ফ্রি স্যাম্পল — মালিকের টিক বাকি)
 
 def link(pid):
     return STORE if pid in HIDDEN else f"{STORE}/{pid}"
@@ -22,6 +22,26 @@ def bn(n): return "".join(BN[int(c)] if c.isdigit() else c for c in str(n))
 
 # cat: clerk / ido / rail
 PRODUCTS = [
+    dict(id=2448725, free=2448722, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 কম্পিউটার — সম্পূর্ণ সেট (পার্ট ১–৫)",
+         pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
+    dict(id=2448744, free=2448742, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 পরিবেশ — সম্পূর্ণ সেট (পার্ট ১–৫)",
+         pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
+    dict(id=2448768, free=2448765, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 শিল্প ও সংস্কৃতি — সম্পূর্ণ সেট (পার্ট ১–৫)",
+         pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
+    dict(id=2448782, free=2448780, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 স্ট্যাটিক জিকে — সম্পূর্ণ সেট (পার্ট ১–৫)",
+         pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
+    dict(id=2448805, free=2448804, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 ইতিহাস — সম্পূর্ণ সেট (পার্ট ১–৫)",
+         pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
+    dict(id=2448833, free=2448832, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 ভূগোল — সম্পূর্ণ সেট (পার্ট ১–৫)",
+         pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
+    dict(id=2448846, free=2448843, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 সংবিধান — সম্পূর্ণ সেট (পার্ট ১–৫)",
+         pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
+    dict(id=2448858, free=2448856, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 অর্থনীতি — সম্পূর্ণ সেট (পার্ট ১–৫)",
+         pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
+    dict(id=2448867, free=2448866, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 বিজ্ঞান — সম্পূর্ণ সেট (পার্ট ১–৫)",
+         pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
+    dict(id=2448878, free=2448876, cat="brahma", exam="ব্রহ্মাস্ত্র · WBCS · WBP · Clerkship · SSC · রেল", title="🔥 পশ্চিমবঙ্গ — সম্পূর্ণ সেট (পার্ট ১–৫)",
+         pts=["৫০০০টি সাজেস্টিভ প্রশ্ন, উত্তরমালাসহ", "বিশ্লেষণ + নোট + আগের বছরের আসল প্রশ্ন", "চাইলে প্রতিটি পার্ট আলাদা ₹৪৯"], price=199, badge="নতুন"),
     dict(id=2441630, free=None, cat="clerk", exam="WBPSC Clerkship (Part-I)", title="🔥 মেগা প্যাক — ৫টা PDF একসঙ্গে (১০০০+ প্রশ্ন, আসল PYQ, মক সেট)",
          pts=["অঙ্কের PYQ + ৫০০ অঙ্ক + ৫০০ ইংরেজি + ৫ মক + সময় ও কার্য", "সব প্রশ্নের উত্তর ও ব্যাখ্যা", "আলাদা কিনলে ₹২৭৫"], price=149, badge="মেগা"),
     dict(id=2448503, free=2448512, cat="clerk", exam="WBPSC Clerkship · সাধারণ জ্ঞান", title="সাধারণ জ্ঞান — আসল প্রশ্ন (PYQ): ৭৩টি, উত্তর ও ব্যাখ্যাসহ",
@@ -157,7 +177,7 @@ FOOT = f"""</main>
 <div><a class="logo" href="/"><span class="mark">📚</span>চাকরির পাঠশালা</a>
 <p>পশ্চিমবঙ্গ সরকার ও রেলের চাকরির পরীক্ষার জন্য সহজ বাংলায় নোট আর MCQ — কম দামে, ফ্রি স্যাম্পলসহ।</p></div>
 <div><h4>পাতা</h4><a href="/">হোম</a><a href="/store/">নোটের দোকান</a><a href="/notes/">ফ্রি পড়া ও MCQ</a><a href="/current-affairs/">কারেন্ট অ্যাফেয়ার্স</a><a href="/jobs/">চাকরির খবর</a><a href="/quiz/">আজকের কুইজ</a><a href="/gk/">ছবি দিয়ে জিকে</a><a href="/pyq/">পরীক্ষা বিশ্লেষণ</a><a href="/games/">ফ্রি গেম</a><a href="/current-affairs/monthly/">মাসিক কারেন্ট অ্যাফেয়ার্স</a><a href="/free/">ফ্রি PDF</a><a href="/about/">আমাদের কথা</a></div>
-<div><h4>পরীক্ষা</h4><a href="/store/#clerk">WBPSC Clerkship</a><a href="/store/#ido">WBPSC IDO</a><a href="/store/#rail">রেল গ্রুপ-D ও NTPC</a><a href="/store/#police">WBP / KP কনস্টেবল</a></div>
+<div><h4>পরীক্ষা</h4><a href="/store/#brahma">🔥 ব্রহ্মাস্ত্র</a><a href="/store/#clerk">WBPSC Clerkship</a><a href="/store/#ido">WBPSC IDO</a><a href="/store/#rail">রেল গ্রুপ-D ও NTPC</a><a href="/store/#police">WBP / KP কনস্টেবল</a></div>
 <div><h4>আমাদের সঙ্গে থাকুন</h4><a href="{TG}" target="_blank" rel="noopener">Telegram চ্যানেল</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a><a href="{BLOG}" target="_blank" rel="noopener">ব্লগ</a><a href="{STORE}" target="_blank" rel="noopener">Topmate দোকান</a></div>
 </div>
 <div class="copy">© {bn(datetime.date.today().year)} চাকরির পাঠশালা · সব নোট নিজেদের লেখা · কেনাকাটা নিরাপদে Topmate-এর মাধ্যমে</div>
@@ -169,7 +189,7 @@ FOOT = f"""</main>
 """
 
 def card(p, i=0):
-    cls = {"clerk": "t-clerk", "ido": "t-ido", "rail": "t-rail", "police": "t-police", "other": "t-other"}[p["cat"]]
+    cls = {"brahma": "t-ido", "clerk": "t-clerk", "ido": "t-ido", "rail": "t-rail", "police": "t-police", "other": "t-other"}[p["cat"]]
     badge = f'<span class="badge">{p["badge"]}</span>' if p.get("badge") else ""
     pts = "".join(f"<li>{x}</li>" for x in p["pts"])
     free = f'<a class="free" href="{link(p["free"])}" target="_blank" rel="noopener">ফ্রি স্যাম্পল</a>' if p["free"] else ""
@@ -211,6 +231,7 @@ TOPICS = ["অংশীদারি কারবার", "বাট্টা", "
 def filters():
     return """<div class="filters rv" role="group" aria-label="পরীক্ষা বাছুন">
 <button class="on" data-f="all" aria-pressed="true">সব নোট</button>
+<button data-f="brahma" aria-pressed="false">🔥 ব্রহ্মাস্ত্র</button>
 <button data-f="clerk" aria-pressed="false">WBPSC Clerkship</button>
 <button data-f="ido" aria-pressed="false">WBPSC IDO</button>
 <button data-f="rail" aria-pressed="false">রেল গ্রুপ-D ও NTPC</button>
@@ -309,7 +330,8 @@ def page_store():
     h = head("নোটের দোকান — WBPSC Clerkship, IDO ও রেলের বাংলা PDF নোট | চাকরির পাঠশালা",
              "WBPSC Clerkship-এর অঙ্ক, রিজনিং ও ইংরেজি, WBPSC IDO আর রেল গ্রুপ-D বিজ্ঞানের বাংলা নোট ও MCQ PDF — দাম ₹১৯–₹২৯, ফ্রি স্যাম্পলসহ।",
              "/store/", [products_ld(), breadcrumb([("হোম", "/"), ("নোটের দোকান", "/store/")])])
-    groups = [("clerk", "WBPSC Clerkship (Part-I)", "অঙ্ক, রিজনিং আর ইংরেজির টপিক ধরে ধরে নোট ও MCQ।"),
+    groups = [("brahma", "🔥 ব্রহ্মাস্ত্র — বিষয়ভিত্তিক মহা-সংকলন", "১০টা বিষয়, প্রতিটায় ৫০০০ প্রশ্ন + নোট + আগের বছরের আসল প্রশ্ন। পুরো বিষয় ₹১৯৯, প্রতিটি পার্ট আলাদা ₹৪৯। আগে ফ্রি স্যাম্পল দেখে নিন।"),
+              ("clerk", "WBPSC Clerkship (Part-I)", "অঙ্ক, রিজনিং আর ইংরেজির টপিক ধরে ধরে নোট ও MCQ।"),
               ("ido", "WBPSC IDO", "নতুন সিলেবাসের Part 1–9: শিল্প নিরাপত্তা, দূষণ, পরিবেশ, শক্তি, পশ্চিমবঙ্গের শিল্প ও শিল্পনীতি — পার্ট অনুযায়ী নোট + MCQ।"),
               ("rail", "রেল গ্রুপ-D ও NTPC", "বিজ্ঞানের বাছাই করা প্রশ্ন, উত্তর ও ব্যাখ্যাসহ।"),
               ("police", "WBP / KP কনস্টেবল", "রোডম্যাপ, ইন্টারভিউ প্রশ্নব্যাংক আর ডকুমেন্ট চেকলিস্ট।"),
@@ -402,7 +424,7 @@ def bn_date(iso):
     y, m, d = iso.split("-")
     months = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"]
     return f"{bn(int(d))} {months[int(m)-1]} {bn(y)}"
-CATNAME = {"clerk": "WBPSC Clerkship", "ido": "WBPSC IDO", "rail": "রেল", "police": "WBP / KP", "other": "সাধারণ", "gk": "সাধারণ জ্ঞান"}
+CATNAME = {"brahma": "ব্রহ্মাস্ত্র", "clerk": "WBPSC Clerkship", "ido": "WBPSC IDO", "rail": "রেল", "police": "WBP / KP", "other": "সাধারণ", "gk": "সাধারণ জ্ঞান"}
 def note_card(a, i=0):
     return f"""<a class="ncard rv d{i%3+1}" href="/notes/{a['slug']}/">
 <span class="ntag">{a['exam']}</span><h3>{a['title']}</h3><p>{a['desc']}</p>
