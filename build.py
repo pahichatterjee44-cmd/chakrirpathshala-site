@@ -172,6 +172,43 @@ def head(title, desc, path, extra_ld=None, og_type="website"):
 <div class="strip">🎁 প্রতিটা নোটের ফ্রি স্যাম্পল PDF — <a href="/free/">এখনই নামান</a> · পুরো সেট ₹১৯ থেকে</div>
 """
 
+# রোজের অনুপ্রেরণা — নিজেদের লেখা লাইন (৮ ডিসে ২০২৬, মালিক: "সব জায়গায় মোটিভেশন থাকুক")। তারিখ ধরে রোজ বদলায়।
+MOTIV = [
+ "রোজ ৩০টা প্রশ্ন — এক মাসে ৯০০। ছোট অভ্যাসই বড় ফল আনে।",
+ "আজ যে টপিকটা কঠিন লাগছে, সেটাই কাল পরীক্ষায় আপনাকে এগিয়ে রাখবে।",
+ "ভুল উত্তর লজ্জার নয় — ভুল থেকে না শেখাটাই আসল ক্ষতি।",
+ "সিলেবাস শেষ করার চেয়ে রিভিশন বেশি নম্বর আনে। আজ একবার পুরনো পড়া ঝালিয়ে নিন।",
+ "অন্যের সঙ্গে নয়, গতকালের নিজের সঙ্গে তুলনা করুন।",
+ "দিনে এক ঘণ্টা মন দিয়ে পড়া, পাঁচ ঘণ্টা অন্যমনস্ক পড়ার চেয়ে ভালো।",
+ "আগের বছরের প্রশ্নই পরীক্ষকের মন বোঝার সবচেয়ে সোজা রাস্তা।",
+ "চাকরি পাওয়া মানুষেরাও একদিন আপনার জায়গায় বসে ভয় পেয়েছিলেন। থামেননি — এটাই পার্থক্য।",
+ "মক টেস্টে কম নম্বর মানে এখনো সময় আছে শোধরানোর।",
+ "আজকের কুইজটা দিয়ে দিন — পাঁচ মিনিট, কিন্তু মনে থাকবে অনেক দিন।",
+ "ফোন সরিয়ে রেখে ২৫ মিনিট পড়ুন, তারপর ৫ মিনিট বিরতি। আজ চারবার।",
+ "কঠিন অঙ্ক আগে সূত্রে ভাঙুন, তারপর ধাপে ধাপে — ভয়টা অর্ধেক হয়ে যাবে।",
+ "প্রতিদিনের কারেন্ট অ্যাফেয়ার্স জমিয়ে রাখলে পরীক্ষার আগের রাত শান্ত থাকে।",
+ "পরিবারের মুখে হাসি ফোটানোর স্বপ্নটা মনে রাখুন — ক্লান্তি কমে যাবে।",
+ "যা পড়লেন, কাউকে বুঝিয়ে বলুন — তবেই বুঝবেন সত্যি শিখেছেন কিনা।",
+ "একটা খাতায় শুধু নিজের ভুলগুলো লিখুন। পরীক্ষার আগে ওই খাতাই সবচেয়ে দামি।",
+ "ঘুম কম করে পড়া নয় — ভালো ঘুমও প্রস্তুতির অংশ।",
+ "প্রথমবারে না হলে দ্বিতীয়বারে হবে। প্রস্তুতি কখনো বৃথা যায় না।",
+ "আজ শুধু একটা নতুন জিনিস শিখুন। বছরে ৩৬৫টা হয়ে যাবে।",
+ "সময় মেপে প্রশ্ন করার অভ্যাস করুন — পরীক্ষার হলে ঘড়িই সবচেয়ে বড় প্রতিপক্ষ।",
+ "নিজের দুর্বল বিষয়টা এড়িয়ে যাবেন না, ওখানেই সবচেয়ে বেশি নম্বর লুকিয়ে আছে।",
+ "সাফল্য রাতারাতি আসে না, কিন্তু রোজের চেষ্টায় একদিন ঠিকই আসে।",
+ "আজ যতটুকু পড়লেন, তার জন্য নিজেকে একটু বাহবা দিন। কাল আরেকটু বেশি।",
+ "প্রশ্ন পড়ে আগে বাদ দেওয়ার মতো অপশনগুলো কাটুন — আধা কাজ ওখানেই।",
+ "মন খারাপের দিনে অন্তত ১০টা MCQ করুন। ধারাবাহিকতা ভাঙবেন না।",
+ "চাকরির পরীক্ষা ম্যারাথন — দ্রুত নয়, থেমে না থাকাই জয়।",
+ "পড়ার টেবিলে বসার আগে ঠিক করুন আজ কী শেষ করবেন। লক্ষ্য ছোট, কিন্তু স্পষ্ট।",
+ "যে প্রশ্ন বারবার ভুল হয়, সেটা আজ আরেকবার করুন।",
+ "আপনার স্বপ্নের চাকরির নামটা কাগজে লিখে টেবিলের সামনে রাখুন।",
+ "আজকের পরিশ্রম কালকের আত্মবিশ্বাস।",
+]
+def motiv_line():
+    d = datetime.date.today()
+    return MOTIV[d.toordinal() % len(MOTIV)]
+
 def header(active):
     items = [("/", "হোম"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/quiz/", "কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/games/", "🎮 গেম"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
     a = "".join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in items)
@@ -180,6 +217,7 @@ def header(active):
 <button class="burger" aria-label="মেনু" aria-expanded="false">☰</button>
 <nav class="nav" aria-label="প্রধান মেনু">{a}<a class="cta" href="{TG}" target="_blank" rel="noopener">Telegram-এ যোগ দিন</a></nav>
 </div></header>
+<div class="motiv" role="note"><div class="wrap"><span class="mi">💪</span><b>আজকের অনুপ্রেরণা:</b> {motiv_line()}</div></div>
 <main id="main">
 """
 
@@ -263,6 +301,17 @@ def tg_band(shop=True):
 <a class="btn tg" href="{TG}" target="_blank" rel="noopener">✈️ চ্যানেলে যোগ দিন</a></div>
 <div class="tgicon" aria-hidden="true">✈️</div></div></div></section>"""
 
+def today_strip(notes):
+    latest = {}
+    for n in notes:
+        k = "ca" if n["slug"].startswith("current-affairs-") else "quiz" if n["slug"].startswith("daily-gk-quiz") else "jobs" if n["slug"].startswith("job-news-") else ("gk" if n.get("cat") == "gk" else None)
+        if k and (k not in latest or (n["date"], n.get("order", 0)) > (latest[k]["date"], latest[k].get("order", 0))): latest[k] = n
+    lab = [("ca", "📰 আজকের কারেন্ট অ্যাফেয়ার্স"), ("quiz", "✅ আজকের কুইজ"), ("jobs", "💼 আজকের চাকরির খবর"), ("gk", "🧠 নতুন জিকে অধ্যায়")]
+    items = "".join(f'<a class="tday rv d{i%3+1}" href="/notes/{latest[k]["slug"]}/"><span class="tk">{t}</span><b>{latest[k]["title"]}</b><span class="tdate">{bn_date(latest[k]["date"])} →</span></a>' for i, (k, t) in enumerate(lab) if k in latest)
+    return f"""<section class="today"><div class="wrap"><div class="sec-head rv"><span class="kicker"><span class="live"></span> রোজ নতুন · সব ফ্রি</span><h2>আজকের সব এক জায়গায়</h2></div><div class="tgrid">{items}</div>
+<a class="brbanner rv" href="/store/#brahma"><span class="fire">🔥</span><div><b>ব্রহ্মাস্ত্র — বিষয়ভিত্তিক মহা-সংকলন</b><span>১০টা বিষয় · প্রতিটায় ৫০০০ প্রশ্ন + নোট + আগের বছরের আসল প্রশ্ন · পুরো বিষয় ₹১৯৯, প্রতি পার্ট ₹৪৯ · আগে ফ্রি স্যাম্পল</span></div><i>দেখুন →</i></a>
+</div></section>"""
+
 def page_home(notes=()):
     h = head("চাকরির পাঠশালা — WBPSC Clerkship, IDO ও রেলের বাংলা নোট ও MCQ PDF",
              "WBPSC Clerkship, WBPSC IDO, রেল গ্রুপ-D, NTPC ও WBP/KP কনস্টেবল পরীক্ষার জন্য সহজ বাংলায় নোট, ফ্রি পড়া আর উত্তরসহ MCQ। প্রতিটা সেটের ফ্রি স্যাম্পল, দাম ₹১৯ থেকে।",
@@ -290,6 +339,7 @@ def page_home(notes=()):
 <div class="fcard c3"><span class="tag">রেল গ্রুপ-D</span><h3>বিজ্ঞান — ১০০ MCQ</h3><div class="meta">উত্তর ও ব্যাখ্যাসহ</div><div class="bar"><i style="--w:64%"></i></div><div class="price"><span>পুরো সেট</span><b>₹১৯</b></div></div>
 </div></div></section>
 <div class="marq" aria-hidden="true"><div class="track">{marq}</div></div>
+{today_strip(notes)}
 
 <section style="background:#fff"><div class="wrap">
 <div class="sec-head rv"><span class="kicker">সব ফ্রি · রোজ নতুন</span><h2>আজ কী পড়বেন, কী খেলবেন</h2><p>রোজের খবর, কুইজ, ছবি দিয়ে জিকে, পরীক্ষার বিশ্লেষণ আর ম্যাপ গেম — কোনো লগইন ছাড়াই।</p></div>
