@@ -78,7 +78,7 @@ def pages(notes, head, header, FOOT, breadcrumb, tg_band, bn, bn_date, note_card
     tiles = "".join(f'<a class="ncard rv d{i%3+1}" href="/quiz/{b["slug"]}/"><span class="ntag">{b["subject"]} · {bn(len(b["qs"]))}টি প্রশ্ন</span><h3>{b["title"].split(" — ")[0]}</h3><p>{b["desc"]}</p><span class="nmeta">শুরু করুন →</span></a>' for i, b in enumerate(bank))
     daily_arch = "".join(note_card(n, i) for i, n in enumerate([x for x in qnotes if x is not today_q][:12]))
     h = head(f"ফ্রি জিকে কুইজ বাংলায় — {bn(total_q)}+ প্রশ্ন, বিষয় ধরে, মক টেস্ট আর রোজের কুইজ | চাকরির পাঠশালা",
-             "ইতিহাস, ভূগোল, পশ্চিমবঙ্গ, সংবিধান, বিজ্ঞান, খেলা ও কম্পিউটার — বিষয় ধরে MCQ কুইজ, ১৫ মিনিটের মক টেস্ট (নেগেটিভ মার্কিংসহ), রোজের নতুন কুইজ। WBP, রেল, SSC, WBPSC-র জন্য ফ্রি।",
+             "ইতিহাস, ভূগোল, পশ্চিমবঙ্গ, সংবিধান, বিজ্ঞান, খেলা, কম্পিউটার — বিষয় ধরে MCQ, ১৫ মিনিটের মক টেস্ট (নেগেটিভ মার্কিং), রোজের কুইজ। WBP, রেল, SSC, WBPSC-র জন্য ফ্রি।",
              "/quiz/", [breadcrumb([("হোম", "/"), ("কুইজ", "/quiz/")])])
     out["quiz/index.html"] = h + header("/quiz/") + f"""
 <section class="phero"><div class="blob b2"></div><div class="wrap" style="position:relative">
@@ -112,6 +112,11 @@ def pages(notes, head, header, FOOT, breadcrumb, tg_band, bn, bn_date, note_card
 <div class="mbar"><span id="mtime">১৫:০০</span><span id="mprog">০/২৫ উত্তর</span><button class="btn pri" id="msubmit" type="button">জমা দিন</button></div>
 <div id="mqs"></div><div id="mres" hidden></div>
 <p style="text-align:center"><button class="btn" id="mnew" type="button">🔄 নতুন ২৫টি প্রশ্নে আবার</button></p></div></div></section>
+<section style="padding-top:0"><div class="wrap"><article class="prose rv"><h2>মক টেস্টের নিয়ম</h2>
+<ol class="rules"><li>প্রতিবার {bn(total_q)}টি প্রশ্নের ভাণ্ডার থেকে এলোমেলো ২৫টি প্রশ্ন আসে — তাই বারবার দিলেও একই সেট পাবেন না।</li>
+<li>সময় ১৫ মিনিট; ঘড়ি শেষ হলে নিজে থেকে জমা হয়ে যায়।</li><li>সঠিক উত্তরে +১, ভুলে −¼, ছেড়ে দিলে ০।</li>
+<li>জমা দেওয়ার পর মোট নম্বর, বিষয় ধরে কোথায় কত পেলেন, আর প্রতিটা প্রশ্নের সঠিক উত্তর ও ব্যাখ্যা দেখায়।</li></ol>
+<h2>কীভাবে কাজে লাগাবেন</h2><p>নেগেটিভ মার্কিং থাকলে আন্দাজে উত্তর দেওয়ার আগে ভাবুন — দুটো অপশন বাদ দিতে পারলে তবেই ঝুঁকি নিন। ফল দেখে যে বিষয়ে কম পেলেন, সেই বিষয়ের কুইজ আগে করুন: <a href="/quiz/ancient-india/">প্রাচীন ভারত</a> · <a href="/quiz/medieval-modern-india/">মধ্যযুগ ও আধুনিক ভারত</a> · <a href="/quiz/india-geography/">ভারতের ভূগোল</a> · <a href="/quiz/polity/">সংবিধান</a> · <a href="/quiz/general-science/">বিজ্ঞান</a> · <a href="/quiz/west-bengal-gk/">পশ্চিমবঙ্গ</a>। কোন পরীক্ষায় জিকে থেকে কত নম্বর আসে, দেখুন <a href="/pyq/">পরীক্ষা বিশ্লেষণে</a>।</p></article></div></section>
 <script>var MOCK={data};</script><script>{MOCK_JS}</script>
 {tg_band()}""" + FOOT
 
@@ -161,6 +166,9 @@ def pages(notes, head, header, FOOT, breadcrumb, tg_band, bn, bn_date, note_card
 <section class="phero"><div class="blob b2"></div><div class="wrap" style="position:relative">
 <div class="crumb"><a href="/">হোম</a> › <a href="/current-affairs/">কারেন্ট অ্যাফেয়ার্স</a> › মাসিক</div>
 <h1>মাসিক কারেন্ট অ্যাফেয়ার্স 📅</h1><p>চাকরির পাঠশালার নিজের বাছাই: প্রতি মাসের যে খবরগুলো পরীক্ষায় আসার মতো, বিষয় ধরে সাজানো, সঙ্গে রিভিশন কুইজ। প্রতিটা খবর দুটো সূত্রে মিলিয়ে নেওয়া।</p></div></section>
-<section><div class="wrap"><div class="ngrid">{"".join(ix) or "<p>শিগগিরই আসছে।</p>"}</div></div></section>
+<section><div class="wrap"><div class="ngrid">{"".join(ix) or "<p>শিগগিরই আসছে।</p>"}</div>
+<article class="prose rv" style="margin-top:36px"><h2>মাসিক সংকলন কীভাবে বানানো হয়</h2>
+<p>প্রতিদিন <a href="/current-affairs/">রোজের কারেন্ট অ্যাফেয়ার্সে</a> ১০টা খবর যায়। মাস শেষ হলে তার থেকে পরীক্ষায় আসার মতো খবরগুলো বেছে বিষয় ধরে সাজানো হয় — জাতীয়, পশ্চিমবঙ্গ, আন্তর্জাতিক, অর্থনীতি, প্রতিরক্ষা, বিজ্ঞান, খেলা, পুরস্কার আর গুরুত্বপূর্ণ দিবস — সঙ্গে রিভিশনের জন্য কুইজ। প্রতিটা খবর অন্তত দুটো সূত্রে (সরকারি সূত্র আগে) মিলিয়ে নেওয়া।</p>
+<h2>কোন পরীক্ষায় কাজে লাগে</h2><p>WBP ও KP কনস্টেবল, রেল NTPC ও গ্রুপ-D, SSC GD আর WBPSC ক্লার্কশিপ — এসব পরীক্ষার জিকে অংশে সাম্প্রতিক খবর থেকে প্রশ্ন আসে। তাই পরীক্ষার আগে মাস ধরে পরপর পড়ে নিন, তারপর <a href="/quiz/mock/">মক টেস্ট</a> দিয়ে যাচাই করুন। কোন পরীক্ষায় কোন বিষয় থেকে কত প্রশ্ন আসে, দেখুন <a href="/pyq/">পরীক্ষা বিশ্লেষণে</a>।</p></article></div></section>
 {tg_band()}""" + FOOT
     return out

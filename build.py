@@ -113,8 +113,20 @@ TOTAL_MCQ = 76+64+60+60+64+64+64+64+64+117+155+100+500+316+88+500
 N_PAID = len(PRODUCTS)
 N_FREE = len({p["free"] for p in PRODUCTS if p["free"]})
 
+import unicodedata as _ud
+SUFFIX = " | চাকরির পাঠশালা"
+def vis(t):
+    """দেখা-যাওয়া অক্ষর (বাংলার হসন্ত/উ-কার ইত্যাদি Mn বাদ) — Google শিরোনাম কাটে পিক্সেলে।"""
+    return sum(1 for c in t if _ud.category(c) != "Mn")
+def seo_title(t):
+    """SEO (৮ ডিসে ২০২৬): শিরোনাম লম্বা হলে শেষের ব্র্যান্ড নাম বাদ — Google নিজেই সাইটের নাম আলাদা দেখায়,
+    আর লম্বা শিরোনামে দরকারি কথাটা কেটে যায়। ছোট শিরোনামে ব্র্যান্ড থাকে।"""
+    if t.endswith(SUFFIX) and vis(t) > 62: return t[:-len(SUFFIX)]
+    return t
+
 def head(title, desc, path, extra_ld=None, og_type="website"):
     url = BASE + path
+    title = seo_title(title)
     ld = [{
         "@context": "https://schema.org", "@type": "Organization", "name": "চাকরির পাঠশালা",
         "alternateName": "Chakrir Pathshala", "url": BASE + "/", "logo": BASE + "/assets/logo-512.png",
@@ -374,7 +386,7 @@ def page_free():
 """ + FOOT
 
 def page_about():
-    h = head("আমাদের কথা | চাকরির পাঠশালা",
+    h = head("আমাদের কথা — কারা বানায়, কীভাবে তথ্য যাচাই হয় | চাকরির পাঠশালা",
              "চাকরির পাঠশালা পশ্চিমবঙ্গ সরকার ও রেলের চাকরির পরীক্ষার্থীদের জন্য সহজ বাংলায় নোট আর MCQ বানায় — কম দামে, ফ্রি স্যাম্পলসহ।",
              "/about/", [breadcrumb([("হোম", "/"), ("আমাদের কথা", "/about/")])])
     return h + header("/about/") + f"""
@@ -440,14 +452,14 @@ def quiz_html(qs):
 
 def page_note(a, allnotes):
     path = f"/notes/{a['slug']}/"
-    prod = PBY.get(a.get("product_id"))
+    prod = PBY.get(a.get("product_id")) or PBY.get(BRAHMA_BY_SUBJECT.get(a.get("subject")))
     art = {"@context": "https://schema.org", "@type": "Article", "headline": a["title"][:110], "description": a["desc"],
            "inLanguage": "bn", "datePublished": a["date"], "dateModified": a.get("updated", a["date"]),
            "author": {"@type": "Organization", "name": "চাকরির পাঠশালা", "url": BASE + "/"},
            "publisher": {"@type": "Organization", "name": "চাকরির পাঠশালা", "logo": {"@type": "ImageObject", "url": BASE + "/assets/logo-512.png"}},
            "image": BASE + "/assets/og.png", "mainEntityOfPage": BASE + path}
-    h = head(a["title"] + " | চাকরির পাঠশালা", a["desc"], path,
-             [art, breadcrumb([("হোম", "/"), ("ফ্রি পড়া", "/notes/"), (a["title"][:60], path)])], og_type="article")
+    h = head(a.get("seo_title", a["title"]) + " | চাকরির পাঠশালা", a["desc"], path,
+             [art, breadcrumb([("হোম", "/"), CATPAGE.get(a["cat"], ("/notes/", "ফ্রি পড়া"))[::-1], (a["title"][:60], path)])], og_type="article")
     secs = "".join(f"<h2>{x['h']}</h2>{x['html']}" for x in a.get("sections", []))
     exs = ""
     if a.get("examples"):
@@ -460,9 +472,11 @@ def page_note(a, allnotes):
         cta = f"""<div class="ctabox rv"><div><span class="kicker">পুরো নোট চান?</span><h3>{prod['exam']} — {prod['title']}</h3>
 <p>{" · ".join(prod['pts'])} — মাত্র <b>₹{bn(prod['price'])}</b></p></div>
 <div class="btns"><a class="btn pri" href="{link(prod['id'])}" target="_blank" rel="noopener">📘 পুরো সেট কিনুন ₹{bn(prod['price'])}</a>{free_btn}</div></div>"""
-    rel = [n for n in allnotes if n["slug"] != a["slug"]][:3]
+    rel = related_notes(a, allnotes, 4)
     relh = "".join(note_card(n, i) for i, n in enumerate(rel))
     sec = CATPAGE.get(a["cat"], ("/notes/", "ফ্রি পড়া"))
+    nav = series_nav(a, allnotes)
+    more = more_links(a)
     return h + header(sec[0]) + f"""
 <section class="phero"><div class="blob b1"></div><div class="wrap" style="position:relative">
 <div class="crumb"><a href="/">হোম</a> › <a href="{sec[0]}">{sec[1]}</a> › {a['exam']}</div>
@@ -470,6 +484,7 @@ def page_note(a, allnotes):
 <section><div class="wrap"><article class="prose rv">
 <p class="lead2">{a['intro']}</p>
 {secs}{exs}{quiz}
+{more}{nav}
 </article>
 <div style="max-width:860px;margin:30px auto 0">{cta}
 <div class="share rv"><span>বন্ধুদের পাঠান:</span>
@@ -480,6 +495,57 @@ def page_note(a, allnotes):
 <section style="padding-top:0"><div class="wrap"><div class="sec-head rv"><h2>আরও পড়ুন</h2></div><div class="ngrid">{relh}</div></div></section>
 {tg_band()}
 """ + FOOT
+
+# ───── SEO: ভেতরের লিংক (৮ ডিসে ২০২৬) ─────
+SERIES = ("current-affairs-", "job-news-", "daily-gk-quiz-")
+BRAHMA_BY_SUBJECT = {"ইতিহাস": 2448805, "ভূগোল": 2448833, "সংবিধান": 2448846, "অর্থনীতি": 2448858,
+                     "বিজ্ঞান": 2448867, "পশ্চিমবঙ্গ": 2448878, "পরিবেশ": 2448744}
+QUIZ_BY_SUBJECT = {"ইতিহাস": [("/quiz/ancient-india/", "প্রাচীন ভারতের কুইজ"), ("/quiz/medieval-modern-india/", "মধ্যযুগ ও আধুনিক ভারতের কুইজ")],
+                   "ভূগোল": [("/quiz/india-geography/", "ভারতের ভূগোল কুইজ"), ("/games/india-map/", "ভারতের ম্যাপ গেম")],
+                   "পরিবেশ": [("/quiz/india-geography/", "ভারতের ভূগোল কুইজ")],
+                   "সংবিধান": [("/quiz/polity/", "সংবিধান ও রাজনীতি কুইজ")],
+                   "বিজ্ঞান": [("/quiz/general-science/", "সাধারণ বিজ্ঞান কুইজ")],
+                   "পশ্চিমবঙ্গ": [("/quiz/west-bengal-gk/", "পশ্চিমবঙ্গের জিকে কুইজ")],
+                   "অর্থনীতি": [("/quiz/mock/", "১৫ মিনিটের মক টেস্ট")]}
+def _series(a):
+    return next((p for p in SERIES if a["slug"].startswith(p)), None)
+def related_notes(a, allnotes, k=4):
+    """সম্পর্কিত লেখা: একই বিষয়/বিভাগ/পরীক্ষা আগে; রোজের সিরিজের পাতায় অন্য সিরিজের সাম্প্রতিক লেখা।"""
+    ser = _series(a)
+    def score(n):
+        sc = 0
+        if ser and _series(n) == ser: return -1  # আগের/পরের দিন series_nav-এ আছে
+        if a.get("subject") and n.get("subject") == a.get("subject"): sc += 5
+        if n["cat"] == a["cat"]: sc += 3
+        if a.get("product_id") and n.get("product_id") == a.get("product_id"): sc += 3
+        if not _series(n): sc += 1  # স্থায়ী অধ্যায় আগে
+        return sc
+    cand = [(score(n), n["date"], n) for n in allnotes if n["slug"] != a["slug"]]
+    cand = [c for c in cand if c[0] >= 0]
+    cand.sort(key=lambda c: (c[0], c[1]), reverse=True)
+    return [c[2] for c in cand[:k]]
+def series_nav(a, allnotes):
+    ser = _series(a)
+    if not ser: return ""
+    same = sorted([n for n in allnotes if n["slug"].startswith(ser)], key=lambda n: n["date"])
+    i = next(j for j, n in enumerate(same) if n["slug"] == a["slug"])
+    prev = same[i-1] if i > 0 else None
+    nxt = same[i+1] if i + 1 < len(same) else None
+    bits = []
+    if prev: bits.append(f'<a href="/notes/{prev["slug"]}/">← আগের দিন ({bn_date(prev["date"])})</a>')
+    if nxt: bits.append(f'<a href="/notes/{nxt["slug"]}/">পরের দিন ({bn_date(nxt["date"])}) →</a>')
+    return f'<p class="snav">{" · ".join(bits)}</p>' if bits else ""
+def more_links(a):
+    L = list(QUIZ_BY_SUBJECT.get(a.get("subject"), []))
+    if a["cat"] == "ca": L += [("/current-affairs/monthly/", "মাসিক কারেন্ট অ্যাফেয়ার্স"), ("/quiz/mock/", "১৫ মিনিটের মক টেস্ট")]
+    elif a["cat"] == "jobs": L += [("/pyq/", "পরীক্ষা বিশ্লেষণ — কোন বিষয়ে কত নম্বর"), ("/store/", "পরীক্ষার নোট")]
+    elif a["cat"] == "gk": L += [("/gk/", "সব জিকে অধ্যায়"), ("/quiz/", "বিষয় ধরে কুইজ")]
+    elif a["cat"] in ("clerk", "ido"): L += [("/pyq/wbpsc-clerkship/", "WBPSC Clerkship পরীক্ষার বিশ্লেষণ"), ("/notes/", "আরও অঙ্ক ও ইংরেজির নোট")]
+    elif a["cat"] == "rail": L += [("/pyq/rrb-group-d/", "RRB Group D পরীক্ষার বিশ্লেষণ"), ("/quiz/general-science/", "সাধারণ বিজ্ঞান কুইজ")]
+    seen, out = set(), []
+    for u, t in L:
+        if u not in seen: seen.add(u); out.append(f'<a href="{u}">{t}</a>')
+    return f'<h2>এরপর অনুশীলন করুন</h2><p>{" · ".join(out)}</p>' if out else ""
 
 CATPAGE = {"ca": ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), "jobs": ("/jobs/", "চাকরির খবর"), "gk": ("/gk/", "জিকে")}
 def page_cat(notes, cat, path, h1, lead, title, desc):
@@ -559,7 +625,7 @@ def main():
     write("current-affairs/index.html", page_cat(notes, "ca", "/current-affairs/", "কারেন্ট অ্যাফেয়ার্স",
         "রোজের গুরুত্বপূর্ণ খবর বাংলায় — প্রতিটা দুটো সূত্রে যাচাই করা, সঙ্গে MCQ। পুরো ফ্রি।",
         "কারেন্ট অ্যাফেয়ার্স বাংলায় — রোজের খবর ও MCQ (WBP, রেল, SSC, WBPSC) | চাকরির পাঠশালা",
-        "রোজের কারেন্ট অ্যাফেয়ার্স বাংলায়, যাচাই করা তথ্য আর উত্তরসহ MCQ — WBP, KP, রেল, SSC ও WBPSC পরীক্ষার জন্য, পুরো ফ্রি।"))
+        "রোজের কারেন্ট অ্যাফেয়ার্স বাংলায় — জাতীয়, পশ্চিমবঙ্গ, খেলা, পুরস্কার, প্রতিরক্ষার ১০টা খবর, দুটো সূত্রে যাচাই, উত্তরসহ MCQ। WBP, KP, রেল, SSC, WBPSC-র জন্য ফ্রি।"))
     write("jobs/index.html", page_cat(notes, "jobs", "/jobs/", "চাকরির খবর",
         "পশ্চিমবঙ্গ, রেল, SSC ও পুলিশের খোলা ফর্ম আর শেষ তারিখ — বাংলায়, অফিসিয়াল সাইটের ঠিকানাসহ। পুরো ফ্রি।",
         "চাকরির খবর বাংলায় — WBPSC, রেল, SSC, পুলিশের নতুন বিজ্ঞপ্তি ও শেষ তারিখ | চাকরির পাঠশালা",

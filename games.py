@@ -219,8 +219,26 @@ def pages(head, header, FOOT, breadcrumb, tg_band, BASE):
 <section class="phero"><div class="blob b1"></div><div class="wrap" style="position:relative">
 <div class="crumb"><a href="/">হোম</a> › ফ্রি গেম</div><h1>খেলতে খেলতে জিকে 🎮</h1>
 <p>মুখস্থ নয়, খেলে মনে রাখুন। ম্যাপে টিপে রাজ্য চিনুন, ইতিহাসের সাল সাজান, দেশের রাজধানী মেলান। কোনো লগইন লাগে না, পুরো ফ্রি।</p></div></section>
-<section><div class="wrap"><div class="ngrid">{cards}</div></div></section>
+<section><div class="wrap"><div class="ngrid">{cards}</div>
+<article class="prose rv" style="margin-top:36px"><h2>খেলে পড়া কেন কাজে দেয়</h2>
+<p>জিকের তথ্য শুধু পড়ে গেলে মনে থাকে কম; নিজে উত্তর খুঁজে বের করলে — ম্যাপে রাজ্য চিনলে, ঘটনা আগে-পরে সাজালে — সেটা অনেক বেশি দিন মনে থাকে। তাই প্রতিটা গেম পরীক্ষায় বারবার আসা অংশ নিয়ে বানানো: ভারতের রাজ্য-রাজধানী-সীমান্ত, ইতিহাসের সাল, আর বিশ্বের দেশের রাজধানী ও মুদ্রা। রোজ ১০ মিনিট খেললেই যথেষ্ট।</p>
+<p>গেমের পর বিষয় ধরে অনুশীলন করুন: <a href="/quiz/">বিষয় ধরে কুইজ</a> · <a href="/quiz/mock/">১৫ মিনিটের মক টেস্ট</a> · <a href="/gk/">ছবি দিয়ে জিকে অধ্যায়</a> · <a href="/pyq/">কোন পরীক্ষায় কোন বিষয়ে কত নম্বর</a></p></article></div></section>
 {tg_band()}""" + FOOT
+
+    GUIDE = {
+        "india-map": """<h2>পরীক্ষায় ম্যাপ থেকে কী ধরনের প্রশ্ন আসে</h2>
+<p>WBP কনস্টেবল, রেল গ্রুপ-D, SSC GD আর WBPSC-র জিকে অংশে ভারতের ভূগোল থেকে নিয়মিত প্রশ্ন আসে। বেশি আসে: কোন রাজ্যের রাজধানী কী, কোন রাজ্যগুলো বাংলাদেশ বা নেপালের সঙ্গে সীমান্ত ভাগ করে, আর কর্কটক্রান্তি রেখা কোন কোন রাজ্যের ওপর দিয়ে গেছে। ম্যাপে নিজে খুঁজে বের করলে এগুলো মুখস্থের চেয়ে অনেক বেশি দিন মনে থাকে।</p>
+<h2>কীভাবে খেলবেন</h2><ol class="rules"><li><b>রাজ্য খুঁজুন</b> — নাম দেখে ম্যাপে সেই রাজ্যে টিপুন।</li><li><b>রাজধানী</b> — রাজ্যের নাম দেখে ৪টে অপশন থেকে রাজধানী বাছুন।</li><li><b>সীমান্ত ও কর্কটক্রান্তি</b> — প্রশ্নে বলা রাজ্যগুলো ম্যাপে বেছে নিন।</li></ol>
+<p>আরও পড়ুন: <a href="/notes/india-latitude-longitude-tropic-of-cancer-ist/">ভারতের অক্ষাংশ, দ্রাঘিমাংশ ও কর্কটক্রান্তি — ছবিসহ নোট</a> · <a href="/quiz/india-geography/">ভারতের ভূগোল কুইজ</a> · <a href="/quiz/west-bengal-gk/">পশ্চিমবঙ্গের জিকে কুইজ</a> · <a href="/games/world-quiz/">বিশ্বের রাজধানী ও মুদ্রা গেম</a></p>""",
+        "history-timeline": """<h2>সাল মনে রাখার সহজ উপায়</h2>
+<p>ইতিহাসের প্রশ্নে প্রায়ই সরাসরি সাল জিজ্ঞাসা করে ("পলাশির যুদ্ধ কত সালে?"), আবার কখনো ঘটনাগুলো আগে-পরে সাজাতে বলে। আলাদা আলাদা সাল মুখস্থ না করে ঘটনাগুলোকে একটা সময়রেখায় বসালে বোঝা যায় কোনটার পরে কোনটা এসেছে আর কেন — তাতে ভুলের সম্ভাবনা কমে।</p>
+<h2>কীভাবে খেলবেন</h2><ol class="rules"><li>প্রতিবার ৪টে ঘটনা আসে।</li><li>▲▼ বোতাম দিয়ে সবচেয়ে আগের ঘটনা ওপরে, সবচেয়ে পরেরটা নিচে সাজান।</li><li>"মিলিয়ে দেখুন" টিপলে প্রতিটার সাল আর সঠিক ক্রম দেখাবে।</li></ol>
+<p>আরও পড়ুন: <a href="/notes/plassey-to-buxar-british-rule-bengal-flowchart/">পলাশি থেকে বক্সার — এক ফ্লোচার্টে</a> · <a href="/quiz/medieval-modern-india/">মধ্যযুগ ও আধুনিক ভারতের কুইজ</a> · <a href="/quiz/ancient-india/">প্রাচীন ভারতের কুইজ</a> · <a href="/gk/">ছবি দিয়ে জিকে</a></p>""",
+        "world-quiz": """<h2>কেন দেশ-রাজধানী-মুদ্রা দরকারি</h2>
+<p>স্ট্যাটিক জিকের এই অংশটা ছোট কিন্তু নিশ্চিত নম্বরের জায়গা — রেল NTPC, গ্রুপ-D, SSC আর WBPSC-র পরীক্ষায় প্রতিবেশী দেশ (নেপাল, ভুটান, বাংলাদেশ, মায়ানমার, শ্রীলঙ্কা) আর বড় দেশগুলোর রাজধানী ও মুদ্রা বারবার আসে। খবরে যে দেশের নাম বেশি আসছে, তার রাজধানী আর মুদ্রা বিশেষ করে মনে রাখুন।</p>
+<h2>কীভাবে খেলবেন</h2><ol class="rules"><li>ওপরে "রাজধানী" বা "মুদ্রা" বাছুন।</li><li>প্রতিবার একটা দেশ আর ৪টে অপশন আসে — সঠিকটা টিপুন।</li><li>ভুল হলে সঠিক উত্তর সবুজ হয়ে যায়, আর দেশটার রাজধানী ও মুদ্রা দুটোই দেখায়।</li></ol>
+<p>আরও পড়ুন: <a href="/quiz/sports-books-awards/">খেলা, বই ও পুরস্কার কুইজ</a> · <a href="/quiz/computer-basics/">কম্পিউটার ও বিবিধ কুইজ</a> · <a href="/current-affairs/">রোজের কারেন্ট অ্যাফেয়ার্স</a> · <a href="/games/india-map/">ভারতের ম্যাপ গেম</a></p>""",
+    }
 
     def game_page(slug, title, desc, h1, lead, body, js):
         hh = head(title, desc, f"/games/{slug}/", [breadcrumb([("হোম", "/"), ("ফ্রি গেম", "/games/"), (h1, f"/games/{slug}/")])])
@@ -228,6 +246,7 @@ def pages(head, header, FOOT, breadcrumb, tg_band, BASE):
 <section class="phero"><div class="blob b2"></div><div class="wrap" style="position:relative">
 <div class="crumb"><a href="/">হোম</a> › <a href="/games/">ফ্রি গেম</a> › {h1}</div><h1>{h1}</h1><p>{lead}</p></div></section>
 <section style="padding-top:10px"><div class="wrap gwrap">{body}</div></section>
+<section style="padding-top:0"><div class="wrap"><article class="prose rv">{GUIDE.get(slug, "")}</article></div></section>
 {tg_band()}{js}""" + FOOT
 
     out["games/india-map/index.html"] = game_page("india-map",
