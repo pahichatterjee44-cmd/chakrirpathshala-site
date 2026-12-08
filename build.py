@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "dist")
 
 # Products that are already visible on Topmate get their own link; the rest open the store.
-HIDDEN = {2447468, 2447454, 2447480}  # ids still hidden on Topmate — these open the store page (07.12 রাত: IDO Part 9 = 2447468, ফ্রি 2447454; ইংরেজি ৫০০-র ফ্রি স্যাম্পল 2447480 — মালিক টিক দিলে সরাও)
+HIDDEN = {2447468, 2447454, 2447480, 2448020}  # ids still hidden on Topmate — these open the store page (07.12 রাত: IDO Part 9 = 2447468, ফ্রি 2447454; ইংরেজি ৫০০-র ফ্রি স্যাম্পল 2447480 — মালিক টিক দিলে সরাও)
 
 def link(pid):
     return STORE if pid in HIDDEN else f"{STORE}/{pid}"
@@ -48,6 +48,8 @@ PRODUCTS = [
          pts=["১৭ পাতা, ৪৫+ সমাধান করা উদাহরণ", "৬৪টি MCQ", "আড়াআড়ি নিয়ম, বারবার প্রতিস্থাপন"], price=29),
     dict(id=2440171, free=2440176, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="সময় ও কার্য, নল ও চৌবাচ্চা",
          pts=["বাংলায় সম্পূর্ণ নোট", "৬৪টি MCQ", "LCM পদ্ধতির শর্টকাট"], price=29),
+    dict(id=2448020, free=2447454, cat="ido", exam="WBPSC IDO", title="🔥 সম্পূর্ণ প্যাক — Part 1 থেকে 9 একসঙ্গে",
+         pts=["৯টা PDF, নোট + ১০৭৬টি MCQ", "আলাদা কিনলে ₹২৬১", "উত্তর ও ব্যাখ্যাসহ"], price=99, badge="সাশ্রয়"),
     dict(id=2428612, free=2443721, cat="ido", exam="WBPSC IDO", title="Part 1: শিল্প নিরাপত্তা (Industrial Safety)",
          pts=["বিস্তারিত বাংলা নোট", "১১৭টি MCQ", "আইন ও নিরাপত্তা ব্যবস্থা"], price=29),
     dict(id=2443695, free=2443705, cat="ido", exam="WBPSC IDO", title="Part 2: অগ্নি নিরাপত্তা, PPE ও শিল্প সুরক্ষা",
