@@ -16,5 +16,6 @@ window.__step=async(k,t,nk,nt)=>{const x=__P[k][t];let r=await __addContent();r+
 const rr=await fetch('https://chakrirpathshala.pages.dev/tp/b.json?'+Date.now());window.__P=await rr.json();
 const B={Computer:'কম্পিউটার',Environment:'পরিবেশ',ArtCulture:'শিল্প ও সংস্কৃতি',StaticGK:'স্ট্যাটিক জিকে',History:'ইতিহাস',Geography:'ভূগোল',Polity:'সংবিধান',Economy:'অর্থনীতি',Science:'বিজ্ঞান',WestBengal:'পশ্চিমবঙ্গ'};for(const k in __P){__P[k].all.title=`🔥 ব্রহ্মাস্ত্র · ${B[k]} — সম্পূর্ণ সেট (পার্ট ১–৫, ৫০০০ প্রশ্ন + নোট + PYQ)`};
 window.__fixdesc=async(k,t)=>{await sl(2500);const nn=btn('Not now');if(nn)nn.click();const ed=document.querySelector('.ql-editor');ed.focus();ed.innerHTML=__P[k][t].html;await sl(2000);setv(document.querySelector('input[placeholder="This will be visible below your service title"]'),__P[k][t].short);await sl(1500);btn('Save').click();await sl(3500);return k+' '+t+' saved'};
+window.__fixshort=async(k,t)=>{await sl(3000);const nn=btn('Not now');if(nn)nn.click();const i=document.querySelector('input[placeholder="This will be visible below your service title"]');setv(i,__P[k][t].short);await sl(1200);const s=[...document.querySelectorAll('button')].filter(b=>b.innerText.trim()==='Save');s.forEach(b=>b.click());await sl(3000);return k+' '+t+' short saves='+s.length};
 window.__ready=1;
 })();
