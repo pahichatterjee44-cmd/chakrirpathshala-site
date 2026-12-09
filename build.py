@@ -168,7 +168,7 @@ def head(title, desc, path, extra_ld=None, og_type="website"):
 <link rel="alternate" type="application/rss+xml" title="চাকরির পাঠশালা — ফ্রি পড়া" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=5">
+<link rel="stylesheet" href="/assets/style.css?v=6">
 {lds}
 <!-- Cloudflare Web Analytics (ভিজিটর গোনা — মুছবে না) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "f59d1d53ddcd4371986d5fc4716a10a1"}}'></script>
 </head>
@@ -518,6 +518,49 @@ def quiz_html(qs):
     out.append(f'<div class="qscore" aria-live="polite">মোট {bn(len(qs))}টি প্রশ্ন — উত্তর বাছলেই সঠিক-ভুল দেখাবে।</div></div>')
     return "".join(out)
 
+
+# ───── কারেন্ট অ্যাফেয়ার্সের প্রতিটা খবরে ছবি (৯ ডিসে ২০২৬) ─────
+NEWS_RULES = [
+    ("ca_space", ["ISRO", "ইসরো", "মহাকাশ", "উপগ্রহ", "রকেট", "চন্দ্র", "মঙ্গল", "NASA", "স্যাটেলাইট", "তিয়ানওয়েন", "গগনযান", "🚀", "🛰"]),
+    ("ca_defence", ["সেনা", "নৌ", "বায়ুসেনা", "মিসাইল", "ক্ষেপণাস্ত্র", "প্রতিরক্ষা", "যুদ্ধজাহাজ", "সাবমেরিন", "DRDO", "মহড়া", "SRIJAN", "⚓", "✈️"]),
+    ("ca_sports", ["ক্রিকেট", "হকি", "ফুটবল", "অলিম্পিক", "টেনিস", "দাবা", "চ্যাম্পিয়ন", "পদক", "খেলা", "বিশ্বকাপ", "ব্যাডমিন্টন", "🏏", "🏑", "⚽", "🏆", "🥇"]),
+    ("ca_award", ["পুরস্কার", "সম্মান", "পদ্ম", "নোবেল", "ভারতরত্ন", "অ্যাওয়ার্ড", "🏅"]),
+    ("ca_appoint", ["চেয়ারম্যান", "নিযুক্ত", "নিয়োগ", "দায়িত্ব নিলেন", "প্রধান বিচারপতি", "রাজ্যপাল", "সিইও", "CEO", "গভর্নর", "শপথ"]),
+    ("ca_bank", ["RBI", "রিজার্ভ ব্যাংক", "ব্যাংক", "রেপো", "GDP", "জিডিপি", "মুদ্রাস্ফীতি", "শেয়ার", "UPI", "ONGC", "বাজেট", "অর্থনীতি", "রপ্তানি", "💰", "🛢"]),
+    ("ca_summit", ["সম্মেলন", "শীর্ষ", "চুক্তি", "দ্বিপাক্ষিক", "জাতিসংঘ", "G20", "BRICS", "সার্ক", "SAARC", "রাষ্ট্রপতি সফর", "সফর", "আন্তর্জাতিক", "🤝", "🌍"]),
+    ("ca_infra", ["ট্রেন", "রেল", "সেতু", "সড়ক", "বিমানবন্দর", "বন্দর", "মেট্রো", "Ro-Ro", "হাইওয়ে", "এক্সপ্রেসওয়ে", "🚆", "🌉"]),
+    ("ca_health", ["স্বাস্থ্য", "টিকা", "রোগ", "হাসপাতাল", "চিকিৎসা", "ওষুধ", "WHO", "🩺", "💉"]),
+    ("ca_tech", ["AI", "কৃত্রিম বুদ্ধিমত্তা", "প্রযুক্তি", "ডিজিটাল", "সেমিকন্ডাক্টর", "চিপ", "সাইবার", "স্টার্টআপ", "💻", "🤖"]),
+    ("ca_env", ["পরিবেশ", "জলবায়ু", "বন", "বাঘ", "অভয়ারণ্য", "দূষণ", "সৌর", "COP", "রামসার", "🌳", "🐅", "🌿"]),
+    ("ca_govt", ["যোজনা", "প্রকল্প", "সরকার", "মন্ত্রক", "সংসদ", "বিল", "আইন", "কৃষক", "নীতি", "🏛"]),
+    ("westbengal", ["পশ্চিমবঙ্গ", "কলকাতা", "বাংলার"]),
+    ("history", ["দিবস", "জন্মবার্ষিকী", "প্রয়াণ", "বার্ষিকী", "📅"]),
+]
+NEWS_ALIAS = {"ca_space": "science", "ca_summit": "current", "ca_award": "gkquiz", "ca_appoint": "jobs", "ca_infra": "railway",
+              "ca_bank": "economy", "ca_health": "science", "ca_tech": "analysis", "ca_env": "environment", "ca_govt": "polity"}
+def _nk(k): return k if _have(k) else (NEWS_ALIAS.get(k) if _have(NEWS_ALIAS.get(k, "")) else None)
+NEWS_POOL = ["ca_govt", "ca_summit", "ca_bank", "ca_infra", "ca_tech", "ca_award", "ca_env", "ca_sports"]
+def news_pic(text, avoid=(), seed=0):
+    for k, kws in NEWS_RULES:
+        r = _nk(k)
+        if r and r not in avoid and any(w in text for w in kws): return r
+    for k, kws in NEWS_RULES:
+        r = _nk(k)
+        if r and any(w in text for w in kws): return r
+    pool = [_nk(k) for k in NEWS_POOL if _nk(k)] or ["current"]
+    for i in range(len(pool)):
+        k = pool[(seed + i) % len(pool)]
+        if k not in avoid: return k
+    return pool[0]
+def ca_sections(secs):
+    out, prev = [], ()
+    for i, x in enumerate(secs):
+        t = x["h"] + " " + re.sub(r"<[^>]+>", " ", x["html"])[:400]
+        k = news_pic(x["h"], prev, i) if any(_nk(r) and _nk(r) not in prev and any(w in x["h"] for w in kws) for r, kws in NEWS_RULES) else news_pic(t, prev, i)
+        prev = prev + (k,) if len(prev) < 6 else (k,)
+        out.append(f'<h2>{x["h"]}</h2><figure class="nfig"><img src="/assets/pics/{k}_s.webp" data-k="{k}" alt="" loading="lazy" width="640" height="360"></figure>{x["html"]}')
+    return "".join(out)
+
 def page_note(a, allnotes):
     path = f"/notes/{a['slug']}/"
     prod = PBY.get(a.get("product_id")) or PBY.get(BRAHMA_BY_SUBJECT.get(a.get("subject")))
@@ -528,7 +571,7 @@ def page_note(a, allnotes):
            "image": BASE + "/assets/og.png", "mainEntityOfPage": BASE + path}
     h = head(a.get("seo_title", a["title"]) + " | চাকরির পাঠশালা", a["desc"], path,
              [art, breadcrumb([("হোম", "/"), CATPAGE.get(a["cat"], ("/notes/", "ফ্রি পড়া"))[::-1], (a["title"][:60], path)])], og_type="article")
-    secs = "".join(f"<h2>{x['h']}</h2>{x['html']}" for x in a.get("sections", []))
+    secs = ca_sections(a.get("sections", [])) if a.get("cat") == "ca" else "".join(f"<h2>{x['h']}</h2>{x['html']}" for x in a.get("sections", []))
     exs = ""
     if a.get("examples"):
         exs = "<h2>সমাধান করা উদাহরণ</h2>" + "".join(
@@ -696,7 +739,8 @@ def pic_for(text, default="othergk"):
 _NC_RE = re.compile(r'(<(a|div|article) class="ncard[^"]*"[^>]*>)(.*?)(</\2>)', re.S)
 def _nc(m):
     if 'class="nimg"' in m.group(3): return m.group(0)
-    k = pic_for(re.sub(r"<[^>]+>", " ", m.group(3)))
+    t = re.sub(r"<[^>]+>", " ", m.group(3))
+    k = news_pic(t, seed=len(t)) if "current-affairs-20" in m.group(1) else pic_for(t)
     return m.group(1) + f'<img class="nimg" src="/assets/pics/{k}_s.webp" alt="" loading="lazy" width="640" height="360">' + m.group(3) + m.group(4)
 PAGE_PIC = [("/store/", "store"), ("/free/", "store"), ("/about/", "students"), ("/current-affairs/", "current"), ("/jobs/", "jobs"), ("/quiz/", "gkquiz"), ("/gk/", "othergk"), ("/pyq/", "analysis"), ("/games/", "games")]
 def decorate(s, path):
@@ -709,6 +753,9 @@ def decorate(s, path):
     else:
         for pre, k in PAGE_PIC:
             if p.startswith(pre): key = k if p == pre else pic_for(h1, k); break
+    if p.startswith("/notes/current-affairs-"):
+        fm = re.search(r'class="nfig"><img src="/assets/pics/(\w+?)_s\.webp"', s)
+        if fm: key = fm.group(1)
     if p == "/notes/": key = "students"
     if p == "/": key = "students"
     if key: key = _ok(key)
