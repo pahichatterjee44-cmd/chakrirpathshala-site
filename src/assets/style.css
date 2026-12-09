@@ -95,6 +95,7 @@ a{color:inherit;text-decoration:none}
 section{padding:clamp(56px,8vw,100px) 0}
 .sec-head{text-align:center;max-width:780px;margin:0 auto 46px}
 .kicker{color:var(--saffron);font-weight:700;letter-spacing:.5px;font-size:15px}
+.sec-head .kicker{display:block;margin-bottom:4px}
 h2{font-size:clamp(28px,3.6vw,44px);line-height:1.25;margin:8px 0 12px}
 .sec-head p{color:var(--muted);margin:0;font-size:18px}
 

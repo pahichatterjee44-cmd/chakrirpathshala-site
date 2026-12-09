@@ -118,6 +118,7 @@ def pages(head, header, FOOT, breadcrumb, tg_band, bn, quiz_html, link, PBY, exa
         path = f"/pyq/{slug}/prosno-bishleshon/"
         title = f"{name} আগের বছরের প্রশ্ন বিশ্লেষণ — সাব-টপিক ধরে ({' ও '.join(years)})"
         desc = f"{name}-এর আসল প্রশ্নপত্র ({', '.join(years)}) একটা একটা প্রশ্ন ধরে ভাগ: ইতিহাস, ভূগোল, বিজ্ঞান, গণিত, রিজনিং — কোন সাব-টপিক থেকে কত প্রশ্ন, কী জিজ্ঞাসা করেছিল।"
+        title, desc = d.get("seo_title", title), d.get("desc", desc)
         hh = head(title, desc, path, [breadcrumb([("হোম", "/"), ("পরীক্ষা বিশ্লেষণ", "/pyq/"), (name, f"/pyq/{slug}/"), ("প্রশ্ন বিশ্লেষণ", path)])])
         nav = " · ".join(f'<a href="#s{i}">{s}</a>' for i, s in enumerate(subjects))
         body = f"""
