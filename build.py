@@ -130,6 +130,14 @@ def seo_title(t):
     if t.endswith(SUFFIX) and vis(t) > 62: return t[:-len(SUFFIX)]
     return t
 
+def trim_title(t, n=62):
+    """লম্বা তারিখওয়ালা শিরোনামের শেষের অংশ (কমা/ও ধরে) বাদ দিয়ে Google-এর জন্য ছোট করা; পাতার h1 পুরোটাই থাকে।"""
+    while vis(t) > n:
+        i = max(t.rfind(", "), t.rfind(" ও "))
+        if i < 0 or i < t.find(" — "): break
+        t = t[:i]
+    return t
+
 def head(title, desc, path, extra_ld=None, og_type="website"):
     url = BASE + path
     title = seo_title(title)
@@ -574,7 +582,7 @@ def page_note(a, allnotes):
            "author": {"@type": "Organization", "name": "চাকরির পাঠশালা", "url": BASE + "/"},
            "publisher": {"@type": "Organization", "name": "চাকরির পাঠশালা", "logo": {"@type": "ImageObject", "url": BASE + "/assets/logo-512.png"}},
            "image": BASE + "/assets/og.png", "mainEntityOfPage": BASE + path}
-    h = head(a.get("seo_title", a["title"]) + " | চাকরির পাঠশালা", a["desc"], path,
+    h = head((a.get("seo_title") or trim_title(a["title"])) + " | চাকরির পাঠশালা", a["desc"], path,
              [art, breadcrumb([("হোম", "/"), CATPAGE.get(a["cat"], ("/notes/", "ফ্রি পড়া"))[::-1], (a["title"][:60], path)])], og_type="article")
     secs = ca_sections(a.get("sections", [])) if a.get("cat") == "ca" else "".join(f"<h2>{x['h']}</h2>{x['html']}" for x in a.get("sections", []))
     exs = ""
@@ -663,10 +671,31 @@ def more_links(a):
         if u not in seen: seen.add(u); out.append(f'<a href="{u}">{t}</a>')
     return f'<h2>এরপর অনুশীলন করুন</h2><p>{" · ".join(out)}</p>' if out else ""
 
+def item_list(ns):
+    return {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n["title"], "url": f"{BASE}/notes/{n['slug']}/"} for i, n in enumerate(ns, 1)]}
+
+# /notes/ হাব — বিষয় ধরে ভাগ (৯ ডিসে ২০২৬)
+def note_groups(notes):
+    G = [("math", "অঙ্ক, রিজনিং ও ইংরেজি — সূত্র আর শর্টকাট", "WBPSC Clerkship, WBP, রেল ও SSC-র কমন অধ্যায়।", lambda n: n["cat"] == "clerk"),
+         ("gk", "সাধারণ জ্ঞান — ছবি ও ফ্লোচার্টে", "ইতিহাস, ভূগোল, সংবিধান, বিজ্ঞান, পশ্চিমবঙ্গ।", lambda n: n["cat"] == "gk" and not _series(n)),
+         ("rail", "রেল ও WBPSC IDO", "গ্রুপ-D-র বিজ্ঞান আর IDO-র শিল্প নিরাপত্তা, পরিবেশ।", lambda n: n["cat"] in ("rail", "ido")),
+         ("quiz", "রোজের জিকে কুইজ", "প্রতিদিন ১০টা মিশ্র প্রশ্ন, ব্যাখ্যাসহ।", lambda n: n["slug"].startswith("daily-gk-quiz")),
+         ("ca", "কারেন্ট অ্যাফেয়ার্স", "দিন ধরে যাচাই করা খবর আর MCQ।", lambda n: n["cat"] == "ca"),
+         ("jobs", "চাকরির খবর", "খোলা ফর্ম, শেষ তারিখ, পরীক্ষার দিন।", lambda n: n["cat"] == "jobs")]
+    used, out = set(), []
+    for k, h, sub, fn in G:
+        ns = [n for n in notes if n["slug"] not in used and fn(n)]
+        used |= {n["slug"] for n in ns}
+        if ns: out.append((k, h, sub, ns))
+    rest = [n for n in notes if n["slug"] not in used]
+    if rest: out.append(("other", "আরও পড়া", "", rest))
+    return out
+
 CATPAGE = {"ca": ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), "jobs": ("/jobs/", "চাকরির খবর"), "gk": ("/gk/", "জিকে")}
 def page_cat(notes, cat, path, h1, lead, title, desc):
     items = [n for n in notes if n["cat"] == cat]
-    h = head(title, desc, path, [breadcrumb([("হোম", "/"), (h1, path)])])
+    h = head(title, desc, path, [breadcrumb([("হোম", "/"), (h1, path)]), item_list(items)])
     cards = "".join(note_card(n, i) for i, n in enumerate(items)) or '<p style="text-align:center">শিগগিরই আসছে।</p>'
     return h + header(path) + f"""
 <section class="phero"><div class="blob b2"></div><div class="wrap" style="position:relative">
@@ -682,12 +711,14 @@ def page_notes_index(notes):
              "/notes/", [breadcrumb([("হোম", "/"), ("ফ্রি পড়া", "/notes/")]),
                          {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
                              {"@type": "ListItem", "position": i, "url": f"{BASE}/notes/{n['slug']}/"} for i, n in enumerate(notes, 1)]}])
-    cards = "".join(note_card(n, i) for i, n in enumerate(notes))
+    groups = note_groups(notes)
+    jump = "".join(f'<a class="btn ghost" href="#{k}">{hh.split(" — ")[0]} ({bn(len(ns))})</a>' for k, hh, _, ns in groups)
+    cards = "".join(f'<section id="{k}" style="scroll-margin-top:90px;padding:26px 0"><div class="wrap"><div class="sec-head rv"><h2>{hh}</h2><p>{sub}</p></div><div class="ngrid">{"".join(note_card(n, i) for i, n in enumerate(ns))}</div></div></section>' for k, hh, sub, ns in groups)
     return h + header("/notes/") + f"""
 <section class="phero"><div class="blob b2"></div><div class="wrap" style="position:relative">
 <div class="crumb"><a href="/">হোম</a> › ফ্রি পড়া</div><h1>ফ্রি পড়া ও অনুশীলনী MCQ</h1>
-<p>প্রতিটা টপিকের সূত্র, সমাধান করা উদাহরণ আর নিজে যাচাই করার MCQ — পুরোপুরি বিনা খরচে। উত্তরে টিপলেই সঠিক-ভুল দেখাবে।</p></div></section>
-<section><div class="wrap"><div class="ngrid">{cards}</div></div></section>
+<p>প্রতিটা টপিকের সূত্র, সমাধান করা উদাহরণ আর নিজে যাচাই করার MCQ — পুরোপুরি বিনা খরচে। উত্তরে টিপলেই সঠিক-ভুল দেখাবে।</p><div class="btns" style="margin-top:20px;flex-wrap:wrap">{jump}</div></div></section>
+{cards}
 {tg_band()}
 """ + FOOT
 
@@ -761,6 +792,8 @@ def decorate(s, path):
     if p.startswith("/notes/current-affairs-"):
         fm = re.search(r'class="nfig"><img src="/assets/pics/(\w+?)_s\.webp"', s)
         if fm: key = fm.group(1)
+    if key and p.startswith("/notes/") and p != "/notes/":  # Article schema-য় পাতার নিজের ছবি (og:image png-ই থাকে, শেয়ারের জন্য)
+        s = s.replace(f'"image": "{BASE}/assets/og.png"', f'"image": "{BASE}/assets/pics/{_ok(key)}.webp"', 1)
     if p == "/notes/": key = "students"
     if p == "/": key = "students"
     if key: key = _ok(key)
@@ -789,7 +822,8 @@ def main():
     for n in notes: write(f"notes/{n['slug']}/index.html", page_note(n, notes))
     write("feed.xml", rss(notes))
     import games, pyq, extra, pyq_analysis, mocktest
-    for p, html in mocktest.pages(head, header, FOOT, breadcrumb).items(): write(p, html)
+    mock_pages = mocktest.pages(head, header, FOOT, breadcrumb, BASE)
+    for p, html in mock_pages.items(): write(p, html)
     md = os.path.join(HERE, "mockdata")
     if os.path.isdir(md):
         for pk in os.listdir(md):
@@ -811,13 +845,17 @@ def main():
         "পশ্চিমবঙ্গ, রেল, SSC ও পুলিশের খোলা ফর্ম আর শেষ তারিখ — বাংলায়, অফিসিয়াল সাইটের ঠিকানাসহ। পুরো ফ্রি।",
         "চাকরির খবর বাংলায় — WBPSC, রেল, SSC, পুলিশের নতুন বিজ্ঞপ্তি ও শেষ তারিখ | চাকরির পাঠশালা",
         "পশ্চিমবঙ্গ ও কেন্দ্রের সরকারি চাকরির নতুন বিজ্ঞপ্তি, পদ সংখ্যা, আবেদনের তারিখ ও অফিসিয়াল সাইট — বাংলায়, রোজ আপডেট, ফ্রি।"))
-    urls = [("/", "1.0", "daily", TODAY), ("/store/", "0.9", "daily", TODAY), ("/notes/", "0.9", "daily", TODAY), ("/current-affairs/", "0.9", "daily", TODAY), ("/jobs/", "0.9", "daily", TODAY), ("/free/", "0.8", "weekly", TODAY), ("/about/", "0.4", "monthly", TODAY)]
+    # lastmod শুধু যেখানে আসল তারিখ জানা (লেখার তারিখ) — রোজ সব পাতায় আজকের তারিখ দিলে Google lastmod-কে বিশ্বাস করে না (৯ ডিসে ২০২৬)
+    def newest(f=lambda n: True): return max((n.get("updated", n["date"]) for n in notes if f(n)), default="")
+    D_ALL, D_CA, D_JOB, D_GK = newest(), newest(lambda n: n["cat"] == "ca"), newest(lambda n: n["cat"] == "jobs"), newest(lambda n: n["cat"] == "gk")
+    urls = [("/", "1.0", "daily", D_ALL), ("/store/", "0.9", "daily", ""), ("/notes/", "0.9", "daily", D_ALL), ("/current-affairs/", "0.9", "daily", D_CA), ("/jobs/", "0.9", "daily", D_JOB), ("/free/", "0.8", "weekly", ""), ("/about/", "0.4", "monthly", "")]
     urls += [(f"/notes/{n['slug']}/", "0.8", "monthly", n.get("updated", n["date"])) for n in notes]
-    urls += [("/games/", "0.9", "weekly", TODAY), ("/pyq/", "0.9", "weekly", TODAY), ("/gk/", "0.9", "daily", TODAY), ("/quiz/", "0.9", "daily", TODAY), ("/current-affairs/monthly/", "0.9", "monthly", TODAY)]
-    urls += [("/" + p[:-len("index.html")], "0.9", "weekly", TODAY) for p in an_pages]
-    urls += [("/" + p[:-len("index.html")], "0.8", "weekly", TODAY) for p in list(games.pages(head, header, FOOT, breadcrumb, tg_band, BASE)) + list(pyq.pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY)) + list(extra_pages) if p.count("/") > 1 and p.endswith("index.html") and p not in ("games/index.html", "pyq/index.html", "gk/index.html", "quiz/index.html", "current-affairs/monthly/index.html")]
+    urls += [("/games/", "0.9", "weekly", ""), ("/pyq/", "0.9", "weekly", ""), ("/gk/", "0.9", "daily", D_GK), ("/quiz/", "0.9", "daily", D_GK), ("/current-affairs/monthly/", "0.9", "monthly", "")]
+    urls += [("/" + p[:-len("index.html")], "0.9", "weekly", "") for p in an_pages]
+    urls += [("/" + p[:-len("index.html")], "0.8", "weekly", "") for p in list(games.pages(head, header, FOOT, breadcrumb, tg_band, BASE)) + list(pyq.pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY)) + list(extra_pages) if p.count("/") > 1 and p.endswith("index.html") and p not in ("games/index.html", "pyq/index.html", "gk/index.html", "quiz/index.html", "current-affairs/monthly/index.html")]
+    urls += [("/" + p[:-len("index.html")], "0.9" if p.count("/") < 3 else "0.7", "weekly", "") for p, html in mock_pages.items() if 'content="noindex' not in html]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
-        f"  <url><loc>{BASE}{u}</loc><lastmod>{lm}</lastmod><changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u, p, c, lm in urls) + "</urlset>\n"
+        f"  <url><loc>{BASE}{u}</loc>{f'<lastmod>{lm}</lastmod>' if lm else ''}<changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u, p, c, lm in urls) + "</urlset>\n"
     write("sitemap.xml", sm)
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write("site.webmanifest", json.dumps({"name": "চাকরির পাঠশালা", "short_name": "পাঠশালা", "start_url": "/", "display": "standalone",

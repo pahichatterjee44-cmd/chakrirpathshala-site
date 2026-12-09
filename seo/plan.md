@@ -17,3 +17,15 @@
 8. **গড় (Average) — বয়স, রান, বেতনের গড়ের শর্টকাট** — Clerkship, রেল গ্রুপ-D · slug `average-formula-shortcut` · cat `clerk`।
 9. **ভারতের রাষ্ট্রপতি — নির্বাচন, ক্ষমতা, অনুচ্ছেদ ৫২–৭৮ (ফ্লোচার্ট)** — WBP, WBPSC · slug `president-of-india-article-52-78-flowchart` · cat `gk` · subject `সংবিধান` · মৌলিক অধিকারের পাতা আর `/quiz/polity/`-এ লিংক।
 10. **Synonyms/Antonyms — আগের Clerkship-এ আসা শব্দ (বাংলা মানেসহ)** — Clerkship ইংরেজি · slug `synonyms-antonyms-clerkship-list` · cat `clerk` · শুধু প্রশ্নপত্রে থাকা শব্দ নিজের বাক্যে।
+
+## ৯ ডিসেম্বর ২০২৬-এ যোগ
+
+WebSearch-এ দেখা: এগুলোর বাংলা ফল মূলত Testbook-এর এক-প্রশ্নের পাতা, লগইন-বন্ধ Unacademy ক্লাস, বা ইংরেজি লেখা — এক জায়গায় পুরো বাংলা ব্যাখ্যা নেই। **WBPSC Clerkship Part-I ২৬–২৭ ডিসেম্বর, তাই ১১–১৩ আগে নিন** (সঙ্গে ওপরের লাভ-ক্ষতি, অনুপাত, গড়)।
+
+11. **নেগেটিভ মার্কিং হিসাব — কটা প্রশ্ন আন্দাজে দেওয়া লাভের (অঙ্ক কষে, সারণিসহ)** — Clerkship (¼), রেল (⅓), SSC GD, WBP · slug `negative-marking-calculation-guess-strategy` · cat `clerk` · ফল প্রায় সব NEET/ব্যাংকের, ইংরেজিতে। `/mock/`-এর প্যাকে লিংক; প্রতিটা পরীক্ষার কাটার হার বিজ্ঞপ্তিতে মিলিয়ে।
+12. **ট্রেন, প্ল্যাটফর্ম, নৌকা ও স্রোত — সূত্র ও শর্টকাট** — Clerkship, WBP, রেল · slug `train-platform-boat-stream-formula` · cat `clerk` · শুধু ভিডিও ক্লাস আর একটা করে প্রশ্নের পাতা পাওয়া যায়।
+13. **Voice Change ও Narration — নিয়ম বাংলায়, আগে আসা ধাঁচে** — Clerkship ইংরেজি (মকে ৩–৪টা করে) · slug `voice-change-narration-rules-bengali` · cat `clerk` · Subject-Verb আর Preposition পাতার সঙ্গে পরস্পর লিংক।
+14. **সংবিধানের গুরুত্বপূর্ণ সংশোধনী — সাল, কী বদলাল (সারণি: ১ম, ৭ম, ৪২তম, ৪৪তম, ৫২তম, ৬১তম, ৭৩–৭৪তম, ৮৬তম, ১০১তম, ১০৩তম …)** — WBPSC, WBP · slug `constitution-amendments-table-bengali` · cat `gk` · subject `সংবিধান` · legislative.gov.in/indiacode-এ যাচাই।
+15. **পশ্চিমবঙ্গের জাতীয় উদ্যান, অভয়ারণ্য ও রামসার — কোন জেলায়, কী প্রাণী** — WBP/KP, WBPSC · slug `west-bengal-national-parks-sanctuaries-districts` · cat `gk` · subject `পশ্চিমবঙ্গ` · বাংলায় জেলাসহ তালিকা প্রায় নেই; wbforest.gov.in-এ যাচাই।
+16. **রক্তের সম্পর্ক — চিহ্ন দিয়ে বংশলতিকা আঁকার পদ্ধতি (SVG সহ)** — রেল গ্রুপ-D, SSC GD, WBP · slug `blood-relation-family-tree-method` · cat `clerk` · মকে প্রতি টেস্টে ৩–৪টা।
+17. **WBP কনস্টেবল শারীরিক পরীক্ষা — উচ্চতা, ওজন, দৌড় (PMT/PET), সঙ্গে প্রস্তুতি** — slug `wbp-constable-physical-test-height-running` · cat `police` · মাপ শুধু prb.wb.gov.in-এর সর্বশেষ বিজ্ঞপ্তি থেকে।

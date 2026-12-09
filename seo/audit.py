@@ -25,7 +25,7 @@ class P(HTMLParser):
         elif t == "link" and a.get("rel") == "canonical": s.canon = a.get("href")
         elif t == "h1": s.h1 += 1
         elif t == "a" and a.get("href"): s.links.append(a["href"])
-        elif t == "img" and not (a.get("alt") or "").strip(): s.imgs_noalt += 1
+        elif t == "img" and "alt" not in a: s.imgs_noalt += 1  # alt="" = সাজসজ্জার ছবি, সেটা ঠিক
         elif t == "script" and a.get("type") == "application/ld+json": s._ld = ""
         if t in ("script", "style", "svg"): s._skip += 1
     def handle_endtag(s, t):
@@ -90,7 +90,9 @@ def main():
     ld_types = {}
     for pth, p in pages.items():
         noindex = p.robots and "noindex" in p.robots
-        if noindex: issues["noindex"].append(pth)
+        if noindex:  # Google-এ তোলা হয় না (পেইড মক, ৪০৪) — মানের পরীক্ষায় শুধু ভাঙা লিংক
+            issues["noindex"].append(pth)
+        if noindex: p.title, p.desc, p.h1, p.canon = "x" * 50, "x" * 130, 1, pth
         t = (p.title or "").strip(); d = (p.desc or "").strip()
         if not (30 <= vis(t) <= 70): issues["title_len"].append(f"{pth} ({vis(t)})")
         if not (110 <= vis(d) <= 160): issues["desc_len"].append(f"{pth} ({vis(d)})")
@@ -125,7 +127,7 @@ def main():
     for k, v in issues.items():
         if v:
             print(f"\n## {k} ({len(v)})")
-            for x in v[:40]: print("  ", x)
+            for x in v[:8 if k == "noindex" else 40]: print("  ", x)
     if "--json" in sys.argv:
         json.dump({"summary": summary, "issues": issues}, open(sys.argv[sys.argv.index("--json") + 1], "w"),
                   ensure_ascii=False, indent=1)
