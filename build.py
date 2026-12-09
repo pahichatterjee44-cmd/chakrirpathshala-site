@@ -166,7 +166,7 @@ def head(title, desc, path, extra_ld=None, og_type="website"):
 <link rel="alternate" type="application/rss+xml" title="চাকরির পাঠশালা — ফ্রি পড়া" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=4">
+<link rel="stylesheet" href="/assets/style.css?v=5">
 {lds}
 <!-- Cloudflare Web Analytics (ভিজিটর গোনা — মুছবে না) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "f59d1d53ddcd4371986d5fc4716a10a1"}}'></script>
 </head>
@@ -248,7 +248,8 @@ def card(p, i=0):
     pts = "".join(f"<li>{x}</li>" for x in p["pts"])
     free = f'<a class="free" href="{link(p["free"])}" target="_blank" rel="noopener">ফ্রি স্যাম্পল</a>' if p["free"] else ""
     d = f" d{i%3+1}" if i else ""
-    im = f'<img class="pimg" src="{p["img"]}" alt="{p["title"]}" loading="lazy" width="640" height="360">' if p.get("img") else ""
+    src = p.get("img") or f'/assets/pics/{pic_for(p["exam"] + " " + p["title"] + " " + " ".join(p["pts"]), "store")}_s.webp'
+    im = f'<img class="pimg" src="{src}" alt="{p["title"]}" loading="lazy" width="640" height="360">'
     return f"""<article class="prod {cls} rv{d}" data-cat="{p['cat']}">{badge}{im}
 <div class="top"><div class="exam">{p['exam']}</div><h3>{p['title']}</h3></div>
 <div class="body"><ul>{pts}</ul>
@@ -661,8 +662,61 @@ def watermark(s):
     """প্রতিটা ছবি/ফ্লোচার্টের (.dgm) ভেতরে চাকরির পাঠশালার জলছাপ বসায় — স্ক্রিনশট বা কপি করলেও থাকে।"""
     return _WM_RE.sub(_wm_svg, s)
 
+
+# ---- ছবি: প্রতিটা কার্ড ও পাতার মাথায় বিষয়ের ছবি (src/assets/pics/<key>.webp, <key>_s.webp) ----
+PIC_RULES = [
+    ("reasoning", ["রিজনিং", "Reasoning", "যুক্তি"]),
+    ("ido", ["IDO", "শিল্প নিরাপত্তা", "কারখানা", "Factories"]),
+    ("current", ["কারেন্ট", "Current"]),
+    ("gkquiz", ["কুইজ", "Quiz", "quiz"]),
+    ("jobs", ["চাকরির খবর", "বিজ্ঞপ্তি"]),
+    ("analysis", ["বিশ্লেষণ", "PYQ", "নম্বরের ভাগ"]),
+    ("english", ["ইংরেজি", "Preposition", "Subject-Verb", "English"]),
+    ("westbengal", ["পশ্চিমবঙ্গ", "বাংলার"]),
+    ("polity", ["সংবিধান", "রাজনীতি", "মৌলিক অধিকার", "Polity"]),
+    ("economy", ["অর্থনীতি", "পরিকল্পনা", "নীতি আয়োগ"]),
+    ("environment", ["পরিবেশ", "বায়ুমণ্ডল", "ওজোন"]),
+    ("geography", ["ভূগোল", "অক্ষাংশ", "ম্যাপ", "মানচিত্র"]),
+    ("history", ["ইতিহাস", "পলাশি", "প্রাচীন", "মধ্যযুগ", "সাল সাজান"]),
+    ("science", ["বিজ্ঞান", "হৃৎপিণ্ড", "রক্ত", "বল ও", "শক্তি", "Science"]),
+    ("math", ["অঙ্ক", "সুদ", "অংশীদারি", "মিশ্রণ", "বাট্টা", "সময় ও কার্য", "ঘড়ি", "সূত্র"]),
+    ("railway", ["রেল", "গ্রুপ-D", "Group D", "NTPC"]),
+    ("games", ["গেম", "খেলুন"]),
+    ("store", ["দোকান", "PDF", "স্যাম্পল"]),
+]
+FALLBACK = {"english": "othergk", "reasoning": "math", "railway": "jobs", "ido": "science", "games": "gkquiz", "store": "analysis", "students": "current"}
+def _have(k): return os.path.exists(os.path.join(HERE, "src", "assets", "pics", k + ".webp"))
+def _ok(k): return k if _have(k) else FALLBACK.get(k, "othergk")
+def pic_for(text, default="othergk"):
+    for k, kws in PIC_RULES:
+        if any(w in text for w in kws): return _ok(k)
+    return _ok(default)
+_NC_RE = re.compile(r'(<(a|div|article) class="ncard[^"]*"[^>]*>)(.*?)(</\2>)', re.S)
+def _nc(m):
+    if 'class="nimg"' in m.group(3): return m.group(0)
+    k = pic_for(re.sub(r"<[^>]+>", " ", m.group(3)))
+    return m.group(1) + f'<img class="nimg" src="/assets/pics/{k}_s.webp" alt="" loading="lazy" width="640" height="360">' + m.group(3) + m.group(4)
+PAGE_PIC = [("/store/", "store"), ("/free/", "store"), ("/about/", "students"), ("/current-affairs/", "current"), ("/jobs/", "jobs"), ("/quiz/", "gkquiz"), ("/gk/", "othergk"), ("/pyq/", "analysis"), ("/games/", "games")]
+def decorate(s, path):
+    s = _NC_RE.sub(_nc, s)
+    p = "/" + path.replace("index.html", "")
+    m = re.search(r"<h1>(.*?)</h1>", s, re.S)
+    h1 = re.sub(r"<[^>]+>", " ", m.group(1)) if m else ""
+    key = None
+    if p.startswith("/notes/") and p != "/notes/": key = pic_for(h1 + " " + (re.search(r'<div class="crumb">(.*?)</div>', s, re.S) or [None, ""])[1], "othergk")
+    else:
+        for pre, k in PAGE_PIC:
+            if p.startswith(pre): key = k if p == pre else pic_for(h1, k); break
+    if p == "/notes/": key = "students"
+    if p == "/": key = "students"
+    if key: key = _ok(key)
+    if key:
+        s = s.replace('<section class="phero"', f'<section class="phero has-pic" style="--pic:url(/assets/pics/{key}.webp)"', 1)
+        s = s.replace('<section class="hero"', f'<section class="hero has-pic" style="--pic:url(/assets/pics/{key}.webp)"', 1)
+    return s
+
 def write(path, s):
-    if path.endswith(".html"): s = watermark(s)
+    if path.endswith(".html"): s = decorate(watermark(s), path)
     full = os.path.join(DIST, path.lstrip("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f: f.write(s)

@@ -275,7 +275,7 @@ body::after{content:"চাকরির পাঠশালা";position:fixed;le
 .motiv .mi{display:inline-block;animation:flex 2.4s ease-in-out infinite}
 @keyframes mshine{to{background-position:-200% 0}}
 @keyframes flex{0%,100%{transform:rotate(0)}50%{transform:rotate(-14deg) scale(1.15)}}
-.today{background:#fff;padding-top:48px}
+.today{background:rgba(255,255,255,.35);padding-top:48px}
 .tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
 .tday{display:flex;flex-direction:column;gap:8px;padding:18px 18px 16px;border-radius:16px;background:linear-gradient(160deg,#fff,#fff7ee);border:1px solid #f1e2cf;text-decoration:none;color:#14213d;transition:transform .25s,box-shadow .25s}
 .tday:hover{transform:translateY(-5px);box-shadow:0 14px 30px rgba(234,88,12,.15)}
@@ -296,3 +296,18 @@ body::after{content:"চাকরির পাঠশালা";position:fixed;le
 .prod .pimg{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:14px 14px 0 0;transition:transform .4s}
 .prod:hover .pimg{transform:scale(1.03)}
 .prod{overflow:hidden}
+/* ---- ছবি ও রঙিন পটভূমি (কোথাও সাদা ফাঁকা নয়) ---- */
+body{background-color:#fff3e4;background-image:
+ radial-gradient(900px 600px at 0% 0%,rgba(255,122,26,.16),transparent 60%),
+ radial-gradient(800px 700px at 100% 30%,rgba(18,181,165,.14),transparent 60%),
+ radial-gradient(900px 700px at 20% 80%,rgba(124,58,237,.12),transparent 60%),
+ radial-gradient(700px 600px at 90% 100%,rgba(255,77,109,.12),transparent 60%),
+ radial-gradient(rgba(11,21,51,.07) 1px,transparent 1.4px);
+ background-size:100% 100%,100% 100%,100% 100%,100% 100%,22px 22px;background-attachment:fixed}
+.phero.has-pic,.hero.has-pic{background-image:linear-gradient(100deg,rgba(11,21,51,.95) 0%,rgba(11,21,51,.82) 45%,rgba(11,21,51,.35) 100%),var(--pic);background-size:cover;background-position:center right}
+.hero.has-pic{background-image:radial-gradient(1200px 600px at 10% -10%,rgba(34,53,122,.9) 0%,transparent 60%),linear-gradient(160deg,rgba(11,21,51,.94) 0%,rgba(14,29,71,.86) 55%,rgba(23,41,95,.6) 100%),var(--pic)}
+.ncard{padding:0 0 22px}.ncard>*:not(.nimg){margin-left:22px;margin-right:22px}
+.ncard .nimg{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin:0 0 6px;border-bottom:3px solid var(--saffron);transition:transform .5s}
+.ncard:hover .nimg{transform:scale(1.04)}
+.ncard .ntag{align-self:flex-start}
+.prose,.ctabox{position:relative}
