@@ -168,7 +168,7 @@ def head(title, desc, path, extra_ld=None, og_type="website"):
 <link rel="alternate" type="application/rss+xml" title="চাকরির পাঠশালা — ফ্রি পড়া" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=6">
+<link rel="stylesheet" href="/assets/style.css?v=7">
 {lds}
 <!-- Cloudflare Web Analytics (ভিজিটর গোনা — মুছবে না) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "f59d1d53ddcd4371986d5fc4716a10a1"}}'></script>
 </head>
@@ -240,7 +240,7 @@ FOOT = f"""</main>
 </div></footer>
 <div class="offerbar" id="offerbar" hidden><span>🎁 <b>ফ্রি স্যাম্পল PDF</b> নিন · পুরো সেট মাত্র <b>₹১৯</b> থেকে</span><a href="/store/">দোকান দেখুন →</a><button type="button" aria-label="বন্ধ করুন" id="offerx">✕</button></div>
 <button class="totop" aria-label="ওপরে যান">↑</button>
-<script src="/assets/app.js?v=3" defer></script>
+<script src="/assets/app.js?v=4" defer></script>
 </body></html>
 """
 
@@ -325,7 +325,7 @@ def today_strip(notes):
     lab = [("ca", "📰 আজকের কারেন্ট অ্যাফেয়ার্স"), ("quiz", "✅ আজকের কুইজ"), ("jobs", "💼 আজকের চাকরির খবর"), ("gk", "🧠 নতুন জিকে অধ্যায়")]
     items = "".join(f'<a class="tday rv d{i%3+1}" href="/notes/{latest[k]["slug"]}/"><span class="tk">{t}</span><b>{latest[k]["title"]}</b><span class="tdate">{bn_date(latest[k]["date"])} →</span></a>' for i, (k, t) in enumerate(lab) if k in latest)
     return f"""<section class="today"><div class="wrap"><div class="sec-head rv"><span class="kicker"><span class="live"></span> রোজ নতুন · সব ফ্রি</span><h2>আজকের সব এক জায়গায়</h2></div><div class="tgrid">{items}</div>
-<a class="brbanner rv" href="/store/#brahma"><span class="fire">🔥</span><div><b>ব্রহ্মাস্ত্র — বিষয়ভিত্তিক মহা-সংকলন</b><span>১১টা বিষয় · প্রতিটায় ৫০০০ প্রশ্ন + নোট + আগের বছরের আসল প্রশ্ন · পুরো বিষয় ₹১৯৯, প্রতি পার্ট ₹৪৯ · আগে ফ্রি স্যাম্পল</span></div><i>দেখুন →</i></a>
+<a class="brbanner rv" href="/store/#brahma"><span class="fire">🔥</span><div><b>ব্রহ্মাস্ত্র — বিষয়ভিত্তিক মহা-সংকলন</b><span>১২টা বিষয় · প্রতিটায় ৫০০০ প্রশ্ন + নোট + আগের বছরের আসল প্রশ্ন · পুরো বিষয় ₹১৯৯, প্রতি পার্ট ₹৪৯ · আগে ফ্রি স্যাম্পল</span></div><i>দেখুন →</i></a>
 </div></section>"""
 
 def page_home(notes=()):
@@ -357,7 +357,7 @@ def page_home(notes=()):
 <div class="marq" aria-hidden="true"><div class="track">{marq}</div></div>
 {today_strip(notes)}
 
-<section style="background:#fff"><div class="wrap">
+<section class="band2"><div class="wrap">
 <div class="sec-head rv"><span class="kicker">সব ফ্রি · রোজ নতুন</span><h2>আজ কী পড়বেন, কী খেলবেন</h2><p>রোজের খবর, কুইজ, ছবি দিয়ে জিকে, পরীক্ষার বিশ্লেষণ আর ম্যাপ গেম — কোনো লগইন ছাড়াই।</p></div>
 <div class="ngrid">
 <a class="ncard rv" href="/current-affairs/"><span class="ntag">রোজ</span><h3>📰 আজকের কারেন্ট অ্যাফেয়ার্স</h3><p>রোজের দরকারি খবর বাংলায়, দুটো সূত্রে মিলিয়ে, সঙ্গে MCQ।</p><span class="nmeta">পড়ুন →</span></a>
@@ -377,7 +377,7 @@ def page_home(notes=()):
 <div class="feat rv d3"><div class="ic">💸</div><h3>কম দাম, ফ্রি স্যাম্পল</h3><p>বেশিরভাগ সেট ₹১৯–₹২৯। কেনার আগে ফ্রি স্যাম্পল পড়ে দেখে নিন।</p></div>
 </div></div></section>
 
-<section id="notes" style="background:#fff"><div class="wrap">
+<section id="notes" class="band3"><div class="wrap">
 <div class="sec-head rv"><span class="kicker">নোটের দোকান</span><h2>আপনার পরীক্ষার নোট বেছে নিন</h2><p>‘কিনুন’ টিপলে Topmate-এ নিরাপদে UPI-তে টাকা দিয়ে সঙ্গে সঙ্গে PDF পাবেন।</p></div>
 {filters()}
 <div class="products">{cards}</div>
@@ -408,7 +408,7 @@ def page_store():
     h = head("নোটের দোকান — WBPSC Clerkship, IDO ও রেলের বাংলা PDF নোট | চাকরির পাঠশালা",
              "WBPSC Clerkship-এর অঙ্ক, রিজনিং ও ইংরেজি, WBPSC IDO আর রেল গ্রুপ-D বিজ্ঞানের বাংলা নোট ও MCQ PDF — দাম ₹১৯–₹২৯, ফ্রি স্যাম্পলসহ।",
              "/store/", [products_ld(), breadcrumb([("হোম", "/"), ("নোটের দোকান", "/store/")])])
-    groups = [("brahma", "🔥 ব্রহ্মাস্ত্র — বিষয়ভিত্তিক মহা-সংকলন", "১১টা বিষয়, প্রতিটায় ৫০০০ প্রশ্ন + নোট + আগের বছরের আসল প্রশ্ন। পুরো বিষয় ₹১৯৯, প্রতিটি পার্ট আলাদা ₹৪৯। আগে ফ্রি স্যাম্পল দেখে নিন।"),
+    groups = [("brahma", "🔥 ব্রহ্মাস্ত্র — বিষয়ভিত্তিক মহা-সংকলন", "১২টা বিষয়, প্রতিটায় ৫০০০ প্রশ্ন + নোট + আগের বছরের আসল প্রশ্ন। পুরো বিষয় ₹১৯৯, প্রতিটি পার্ট আলাদা ₹৪৯। আগে ফ্রি স্যাম্পল দেখে নিন।"),
               ("clerk", "WBPSC Clerkship (Part-I)", "অঙ্ক, রিজনিং আর ইংরেজির টপিক ধরে ধরে নোট ও MCQ।"),
               ("ido", "WBPSC IDO", "নতুন সিলেবাসের Part 1–9: শিল্প নিরাপত্তা, দূষণ, পরিবেশ, শক্তি, পশ্চিমবঙ্গের শিল্প ও শিল্পনীতি — পার্ট অনুযায়ী নোট + MCQ।"),
               ("rail", "রেল গ্রুপ-D ও NTPC", "বিজ্ঞানের বাছাই করা প্রশ্ন, উত্তর ও ব্যাখ্যাসহ।"),

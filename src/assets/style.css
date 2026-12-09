@@ -314,3 +314,56 @@ body{background-color:#fff3e4;background-image:
 .prose .nfig{margin:12px 0 14px;border-radius:16px;overflow:hidden;box-shadow:0 10px 30px rgba(30,27,75,.18);aspect-ratio:16/7;background:#1e1b4b}
 .prose .nfig img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
 .prose .nfig:hover img{transform:scale(1.04)}
+/* ===== v7: প্রিমিয়াম রঙিন ডিজাইন + স্ক্রল মোশন (৯ ডিসে ২০২৬) ===== */
+:root{--g1:#ff7a1a;--g2:#ff4d6d;--g3:#7c3aed;--g4:#12b5a5;--g5:#2563eb}
+body{background-color:#fff1e2}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+ background:
+  radial-gradient(40% 35% at 15% 20%,rgba(255,122,26,.30),transparent 70%),
+  radial-gradient(35% 40% at 85% 15%,rgba(124,58,237,.24),transparent 70%),
+  radial-gradient(40% 35% at 80% 85%,rgba(18,181,165,.24),transparent 70%),
+  radial-gradient(35% 35% at 20% 85%,rgba(255,77,109,.22),transparent 70%),
+  radial-gradient(30% 30% at 50% 50%,rgba(37,99,235,.14),transparent 70%);
+ animation:aurora 26s ease-in-out infinite alternate;filter:saturate(1.15)}
+@keyframes aurora{0%{transform:translate(0,0) rotate(0) scale(1)}50%{transform:translate(3%,-2%) rotate(6deg) scale(1.06)}100%{transform:translate(-3%,3%) rotate(-5deg) scale(1.03)}}
+/* section bands: কোথাও সাদা নয় */
+main>section:nth-of-type(even),body>section:nth-of-type(even){position:relative;background:linear-gradient(135deg,rgba(124,58,237,.07),rgba(255,122,26,.08) 50%,rgba(18,181,165,.08))}
+main>section:nth-of-type(even)::before,body>section:nth-of-type(even)::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3),var(--g4),var(--g1));background-size:300% 100%;animation:shine 10s linear infinite;opacity:.8}
+.sec-head h2,section>.wrap>h2{position:relative;display:inline-block}
+.sec-head h2::after{content:"";display:block;height:5px;border-radius:5px;margin-top:6px;width:0;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3));transition:width 1s cubic-bezier(.2,.7,.2,1) .2s}
+.sec-head.in h2::after,.sec-head h2.in::after{width:100%}
+/* রঙিন কার্ড — সাদার বদলে গ্রেডিয়েন্ট + গ্রেডিয়েন্ট বর্ডার */
+.ncard,.prod,.feat,.step,.faq details,.tday,.qq{
+ background:linear-gradient(160deg,#fffaf2 0%,#fff1f5 55%,#eef4ff 100%) padding-box,
+            linear-gradient(135deg,rgba(255,122,26,.55),rgba(124,58,237,.45),rgba(18,181,165,.55)) border-box;
+ border:2px solid transparent!important}
+.ncard:nth-child(3n+2),.prod:nth-child(3n+2),.feat:nth-child(3n+2){background:linear-gradient(160deg,#f3fbff 0%,#eef0ff 55%,#fff4ec 100%) padding-box,linear-gradient(135deg,rgba(37,99,235,.5),rgba(18,181,165,.5),rgba(255,122,26,.5)) border-box}
+.ncard:nth-child(3n),.prod:nth-child(3n),.feat:nth-child(3n){background:linear-gradient(160deg,#f6fff9 0%,#fff6ea 55%,#fdf0ff 100%) padding-box,linear-gradient(135deg,rgba(18,181,165,.55),rgba(255,77,109,.45),rgba(124,58,237,.5)) border-box}
+.ncard:hover,.prod:hover,.feat:hover{box-shadow:0 24px 50px rgba(124,58,237,.18),0 10px 24px rgba(255,122,26,.15)}
+.prose{background:linear-gradient(180deg,#fffdf8 0%,#fff7ee 40%,#fbf6ff 100%) padding-box,linear-gradient(160deg,var(--g1),var(--g3),var(--g4)) border-box;border:2px solid transparent;overflow:hidden}
+.prose::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3),var(--g4));background-size:300% 100%;animation:shine 8s linear infinite}
+.prose h2{background:linear-gradient(90deg,#1b2440,#4c1d95);-webkit-background-clip:text;background-clip:text;color:transparent}
+.prose table{background:rgba(255,255,255,.6)}
+.filters button,.share a{background:linear-gradient(135deg,#fff7ee,#f3efff)}
+.filters button.on{background:linear-gradient(135deg,var(--g1),var(--g2));color:#fff;border-color:transparent}
+.faq details[open]{box-shadow:0 14px 30px rgba(124,58,237,.14)}
+/* phero-তে ভাসমান কণা */
+.phero::after,.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(circle,rgba(255,255,255,.55) 1.2px,transparent 1.6px),radial-gradient(circle,rgba(255,176,32,.6) 1.5px,transparent 2px);background-size:60px 60px,110px 110px;background-position:0 0,30px 40px;animation:drift 30s linear infinite;opacity:.35}
+@keyframes drift{to{background-position:0 -600px,30px -1060px}}
+.phero h1,.hero h1{text-shadow:0 6px 30px rgba(0,0,0,.35)}
+/* স্ক্রল প্রগ্রেস বার */
+#sprog{position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);z-index:200;background:linear-gradient(90deg,var(--g1),var(--g2),var(--g3),var(--g4));box-shadow:0 0 12px rgba(255,77,109,.6)}
+/* স্ক্রল মোশন — বিভিন্ন ধরন */
+.mo{opacity:0;transition:opacity .9s ease,transform .9s cubic-bezier(.16,.84,.3,1),filter .9s ease;will-change:transform,opacity}
+.mo.up{transform:translateY(60px)}
+.mo.left{transform:translateX(-70px) rotate(-1.5deg)}
+.mo.right{transform:translateX(70px) rotate(1.5deg)}
+.mo.zoom{transform:scale(.86);filter:blur(6px)}
+.mo.flip{transform:perspective(900px) rotateX(18deg) translateY(40px);transform-origin:50% 100%}
+.mo.in{opacity:1;transform:none;filter:none}
+.mo.in .nimg,.mo.in .pimg,.nfig.mo.in img{animation:kb 1.6s cubic-bezier(.16,.84,.3,1)}
+@keyframes kb{from{transform:scale(1.15)}to{transform:scale(1)}}
+.tilt{transition:transform .25s ease,box-shadow .3s}
+@media (prefers-reduced-motion:reduce){body::before,.phero::after,.hero::after,#sprog{animation:none}.mo{opacity:1!important;transform:none!important;filter:none!important;transition:none}}
+.band2{background:linear-gradient(135deg,rgba(255,122,26,.10),rgba(255,77,109,.08) 45%,rgba(124,58,237,.10))!important}
+.band3{background:linear-gradient(135deg,rgba(18,181,165,.10),rgba(37,99,235,.08) 50%,rgba(255,176,32,.12))!important}
