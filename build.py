@@ -98,6 +98,8 @@ PRODUCTS = [
          pts=["১৮ পাতার বাংলা নোট, ১০টা অধ্যায়", "৬৪টি MCQ, উত্তর ও ব্যাখ্যাসহ", "প্রধান-সভাপতি-সভাধিপতি, ২৪৩–২৪৩O সারণি"], price=29, badge="নতুন"),
     dict(id=2446677, free=2446681, cat="police", exam="WBP/KP কনস্টেবল · WBPSC · পশ্চিমবঙ্গ GK", title="পশ্চিমবঙ্গের লোকসংস্কৃতি — লোকনৃত্য, হস্তশিল্প, মেলা ও GI ট্যাগ",
          pts=["১৯ পাতার বাংলা নোট, ১১টা অধ্যায়", "৭৯টি MCQ, উত্তর ও ব্যাখ্যাসহ", "জেলা ধরে এক নজরে + ২০২৫-এর নতুন GI"], price=29, badge="নতুন"),
+    dict(id=2451105, free=None, cat="rail", exam="রেল Group D · ALP · Technician · RPF · বিজ্ঞান", title="🔥 বিজ্ঞান নিউমেরিক্যাল ১০০০ — ওয়ান-স্টপ PDF বই", img="/assets/books/sci1000.webp",
+         pts=["১৫৮টি আসল PYQ + ৮৪২টি PYQ-ধাঁচ ও সম্ভাব্য প্রশ্ন", "প্রতিটা অঙ্কের ধাপে ধাপে বাংলা সমাধান", "১৫ অধ্যায়ের সূত্র, PYQ বিশ্লেষণ, ১১৪ পাতা"], price=99, badge="নতুন"),
     dict(id=2444711, free=2444714, cat="rail", exam="রেল Group D · NTPC · WBP/KP · বিজ্ঞান", title="ধাতু, আকরিক ও সংকর ধাতু (Metals, Ores & Alloys)",
          pts=["২২ পাতার বাংলা নোট, ১০টা অধ্যায়", "৭৬টি MCQ, উত্তর ও ব্যাখ্যাসহ", "আকরিকের সারণি, থার্মিট, ২০টা সংকর ধাতু"], price=29, badge="নতুন"),
     dict(id=2443694, free=2443703, cat="clerk", exam="WBPSC Clerkship · ইংরেজি", title="সঠিক প্রিপোজিশন (Appropriate Preposition) ও Error Spotting",
