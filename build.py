@@ -264,7 +264,15 @@ def products_ld():
             "description": " · ".join(p["pts"]), "brand": {"@type": "Brand", "name": "চাকরির পাঠশালা"},
             "image": BASE + "/assets/og.png",
             "offers": {"@type": "Offer", "price": str(p["price"]), "priceCurrency": "INR",
-                       "availability": "https://schema.org/InStock", "url": link(p["id"])}}})
+                       "availability": "https://schema.org/InStock", "url": link(p["id"]),
+                       "shippingDetails": {"@type": "OfferShippingDetails",
+                           "shippingRate": {"@type": "MonetaryAmount", "value": "0", "currency": "INR"},
+                           "shippingDestination": {"@type": "DefinedRegion", "addressCountry": "IN"},
+                           "deliveryTime": {"@type": "ShippingDeliveryTime",
+                               "handlingTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"},
+                               "transitTime": {"@type": "QuantitativeValue", "minValue": 0, "maxValue": 0, "unitCode": "DAY"}}},
+                       "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "IN",
+                           "returnPolicyCategory": "https://schema.org/MerchantReturnNotPermitted"}}}})
     return {"@context": "https://schema.org", "@type": "ItemList", "name": "চাকরির পাঠশালা — PDF নোট", "itemListElement": items}
 
 FAQ = [
