@@ -216,7 +216,7 @@ def motiv_line():
     return MOTIV[d.toordinal() % len(MOTIV)]
 
 def header(active):
-    items = [("/", "হোম"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/quiz/", "কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/games/", "🎮 গেম"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
+    items = [("/", "হোম"), ("/mock/", "🎯 মক টেস্ট"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/quiz/", "কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/games/", "🎮 গেম"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
     a = "".join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in items)
     return f"""<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="চাকরির পাঠশালা — হোম"><span class="mark">📚</span>চাকরির পাঠশালা</a>
@@ -240,7 +240,7 @@ FOOT = f"""</main>
 </div></footer>
 <div class="offerbar" id="offerbar" hidden><span>🎁 <b>ফ্রি স্যাম্পল PDF</b> নিন · পুরো সেট মাত্র <b>₹১৯</b> থেকে</span><a href="/store/">দোকান দেখুন →</a><button type="button" aria-label="বন্ধ করুন" id="offerx">✕</button></div>
 <button class="totop" aria-label="ওপরে যান">↑</button>
-<script src="/assets/app.js?v=4" defer></script>
+<script src="/assets/app.js?v=5" defer></script>
 </body></html>
 """
 
@@ -783,7 +783,15 @@ def main():
     write("notes/index.html", page_notes_index(notes))
     for n in notes: write(f"notes/{n['slug']}/index.html", page_note(n, notes))
     write("feed.xml", rss(notes))
-    import games, pyq, extra, pyq_analysis
+    import games, pyq, extra, pyq_analysis, mocktest
+    for p, html in mocktest.pages(head, header, FOOT, breadcrumb).items(): write(p, html)
+    md = os.path.join(HERE, "mockdata")
+    if os.path.isdir(md):
+        for pk in os.listdir(md):
+            for fn in os.listdir(os.path.join(md, pk)):
+                if fn != "index.json" and fn.endswith(".json"):
+                    os.makedirs(os.path.join(DIST, "mock", "data", pk), exist_ok=True)
+                    shutil.copy(os.path.join(md, pk, fn), os.path.join(DIST, "mock", "data", pk, fn))
     for p, html in games.pages(head, header, FOOT, breadcrumb, tg_band, BASE).items(): write(p, html)
     for p, html in pyq.pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY).items(): write(p, html)
     an_pages = pyq_analysis.pages(head, header, FOOT, breadcrumb, tg_band, bn, quiz_html, link, PBY, {e['slug']: e for e in pyq.EXAMS}, TODAY)
