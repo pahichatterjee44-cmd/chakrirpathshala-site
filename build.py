@@ -180,7 +180,7 @@ def head(title, desc, path, extra_ld=None, og_type="website"):
 <link rel="alternate" type="application/rss+xml" title="চাকরির পাঠশালা — ফ্রি পড়া" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=7">
+<link rel="stylesheet" href="/assets/style.css?v=8">
 {lds}
 <!-- Cloudflare Web Analytics (ভিজিটর গোনা — মুছবে না) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "f59d1d53ddcd4371986d5fc4716a10a1"}}'></script>
 </head>
@@ -334,6 +334,11 @@ def tg_band(shop=True):
 <a class="btn tg" href="{TG}" target="_blank" rel="noopener">✈️ চ্যানেলে যোগ দিন</a></div>
 <div class="tgicon" aria-hidden="true">✈️</div></div></div></section>"""
 
+# সামনের বড় পরীক্ষা (শেষ দিন, লেখা, লিংক) — শেষ দিন পেরোলে হোম থেকে নিজে সরে যায়। শুধু যাচাই করা তারিখ।
+UPCOMING = [("2026-12-27", "WBPSC Clerkship Part-I: ২৬ ও ২৭ ডিসেম্বর", "সেশনের সময়, সিলেবাস, শেষ ১৫ দিনের রুটিন আর ৫টা ফ্রি মক এক পাতায়", "/pyq/wbpsc-clerkship/")]
+def exam_banner():
+    return "".join(f'<a class="brbanner rv" href="{u}" style="margin-bottom:14px"><span class="fire">🗓️</span><div><b>{t}</b><span>{d} →</span></div></a>' for end, t, d, u in UPCOMING if TODAY <= end)
+
 def today_strip(notes):
     latest = {}
     for n in notes:
@@ -342,12 +347,12 @@ def today_strip(notes):
     lab = [("ca", "📰 আজকের কারেন্ট অ্যাফেয়ার্স"), ("quiz", "✅ আজকের কুইজ"), ("jobs", "💼 আজকের চাকরির খবর"), ("gk", "🧠 নতুন জিকে অধ্যায়")]
     items = "".join(f'<a class="tday rv d{i%3+1}" href="/notes/{latest[k]["slug"]}/"><span class="tk">{t}</span><b>{latest[k]["title"]}</b><span class="tdate">{bn_date(latest[k]["date"])} →</span></a>' for i, (k, t) in enumerate(lab) if k in latest)
     return f"""<section class="today"><div class="wrap"><div class="sec-head rv"><span class="kicker"><span class="live"></span> রোজ নতুন · সব ফ্রি</span><h2>আজকের সব এক জায়গায়</h2></div><div class="tgrid">{items}</div>
-<a class="brbanner rv" href="/store/#brahma"><span class="fire">🔥</span><div><b>ব্রহ্মাস্ত্র — বিষয়ভিত্তিক মহা-সংকলন</b><span>১২টা বিষয় · প্রতিটায় ৫০০০ প্রশ্ন + নোট + আগের বছরের আসল প্রশ্ন · পুরো বিষয় ₹১৯৯, প্রতি পার্ট ₹৪৯ · আগে ফ্রি স্যাম্পল</span></div><i>দেখুন →</i></a>
+{exam_banner()}<a class="brbanner rv" href="/store/#brahma"><span class="fire">🔥</span><div><b>ব্রহ্মাস্ত্র — বিষয়ভিত্তিক মহা-সংকলন</b><span>১২টা বিষয় · প্রতিটায় ৫০০০ প্রশ্ন + নোট + আগের বছরের আসল প্রশ্ন · পুরো বিষয় ₹১৯৯, প্রতি পার্ট ₹৪৯ · আগে ফ্রি স্যাম্পল</span></div><i>দেখুন →</i></a>
 </div></section>"""
 
 def page_home(notes=()):
-    h = head("চাকরির পাঠশালা — WBPSC Clerkship, IDO ও রেলের বাংলা নোট ও MCQ PDF",
-             "WBPSC Clerkship, WBPSC IDO, রেল গ্রুপ-D, NTPC ও WBP/KP কনস্টেবল পরীক্ষার জন্য সহজ বাংলায় নোট, ফ্রি পড়া আর উত্তরসহ MCQ। প্রতিটা সেটের ফ্রি স্যাম্পল, দাম ₹১৯ থেকে।",
+    h = head("চাকরির পাঠশালা — ফ্রি মক টেস্ট, নোট ও MCQ: WBPSC, WBP, রেল, SSC",
+             "পশ্চিমবঙ্গের চাকরির পরীক্ষার জন্য বাংলায় ফ্রি মক টেস্ট, কারেন্ট অ্যাফেয়ার্স, জিকে, রঙিন ম্যাপ আর উত্তরসহ MCQ — WBPSC Clerkship, WBP, রেল, SSC। নোট ₹১৯ থেকে।",
              "/", [faq_ld(), {"@context": "https://schema.org", "@type": "WebSite", "name": "চাকরির পাঠশালা", "url": BASE + "/", "inLanguage": "bn"}])
     feat = PRODUCTS[:3]
     marq = "".join(f"<span>{t}</span>" for t in TOPICS * 2)
@@ -665,7 +670,8 @@ def series_nav(a, allnotes):
     if nxt: bits.append(f'<a href="/notes/{nxt["slug"]}/">পরের দিন ({bn_date(nxt["date"])}) →</a>')
     return f'<p class="snav">{" · ".join(bits)}</p>' if bits else ""
 def more_links(a):
-    L = list(QUIZ_BY_SUBJECT.get(a.get("subject"), []))
+    import mapseo
+    L = list(QUIZ_BY_SUBJECT.get(a.get("subject"), [])) + ([] if _series(a) else mapseo.BY_SUBJECT.get(a.get("subject"), []))
     if a["cat"] == "ca": L += [("/current-affairs/monthly/", "মাসিক কারেন্ট অ্যাফেয়ার্স"), ("/quiz/mock/", "১৫ মিনিটের মক টেস্ট")]
     elif a["cat"] == "jobs": L += [("/pyq/", "পরীক্ষা বিশ্লেষণ — কোন বিষয়ে কত নম্বর"), ("/store/", "পরীক্ষার নোট")]
     elif a["cat"] == "gk": L += [("/gk/", "সব জিকে অধ্যায়"), ("/quiz/", "বিষয় ধরে কুইজ")]
@@ -675,6 +681,13 @@ def more_links(a):
     for u, t in L:
         if u not in seen: seen.add(u); out.append(f'<a href="{u}">{t}</a>')
     return f'<h2>এরপর অনুশীলন করুন</h2><p>{" · ".join(out)}</p>' if out else ""
+
+def map_cta(group):
+    """ম্যাপের পাতার নিচে মানানসই ব্রহ্মাস্ত্র সেট: পশ্চিমবঙ্গের ম্যাপে পশ্চিমবঙ্গ, বাকিতে ভূগোল।"""
+    p = PBY[BRAHMA_BY_SUBJECT["পশ্চিমবঙ্গ" if group == "wb" else "ভূগোল"]]
+    return f"""<div class="ctabox rv" style="margin-top:26px"><div><span class="kicker">পুরো বিষয় চান?</span><h3>{p['exam']} — {p['title']}</h3>
+<p>{" · ".join(p['pts'])} — মাত্র <b>₹{bn(p['price'])}</b></p></div>
+<div class="btns"><a class="btn pri" href="{link(p['id'])}" target="_blank" rel="noopener">📘 সেটটা দেখুন ₹{bn(p['price'])}</a></div></div>"""
 
 def item_list(ns):
     return {"@context": "https://schema.org", "@type": "ItemList", "itemListElement": [
@@ -828,7 +841,7 @@ def main():
     write("feed.xml", rss(notes))
     import games, pyq, extra, pyq_analysis, mocktest, mapstudy, typingtest
     for p, html in typingtest.pages(head, header, FOOT, breadcrumb, tg_band).items(): write(p, html)
-    map_pages = mapstudy.pages(head, header, FOOT, breadcrumb, tg_band, bn, quiz_html, BASE)
+    map_pages = mapstudy.pages(head, header, FOOT, breadcrumb, tg_band, bn, quiz_html, BASE, map_cta)
     for p, html in map_pages.items(): write(p, html)
     mock_pages = mocktest.pages(head, header, FOOT, breadcrumb, BASE)
     for p, html in mock_pages.items(): write(p, html)
@@ -863,6 +876,9 @@ def main():
     urls += [("/" + p[:-len("index.html")], "0.9", "weekly", "") for p in an_pages]
     urls += [("/" + p[:-len("index.html")], "0.8", "weekly", "") for p in list(games.pages(head, header, FOOT, breadcrumb, tg_band, BASE)) + list(pyq.pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY)) + list(extra_pages) if p.count("/") > 1 and p.endswith("index.html") and p not in ("games/index.html", "pyq/index.html", "gk/index.html", "quiz/index.html", "current-affairs/monthly/index.html")]
     urls += [("/" + p[:-len("index.html")], "0.9" if p.count("/") < 3 else "0.7", "weekly", "") for p, html in mock_pages.items() if 'content="noindex' not in html]
+    LM = {f"/pyq/{e['slug']}/": e["checked"] for e in pyq.EXAMS if e.get("checked")}
+    LM.update({u: "2026-12-10" for u, *_ in urls if u.startswith("/map/")})  # ম্যাপের পাতা বদলালে এই তারিখ বদলাও
+    urls = [(u, p, c, lm or LM.get(u, "")) for u, p, c, lm in urls]
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{BASE}{u}</loc>{f'<lastmod>{lm}</lastmod>' if lm else ''}<changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u, p, c, lm in urls) + "</urlset>\n"
     write("sitemap.xml", sm)

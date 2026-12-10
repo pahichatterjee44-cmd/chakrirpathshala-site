@@ -10,10 +10,10 @@
 1. **লাভ-ক্ষতির অঙ্কের সূত্র ও শর্টকাট (বাংলায়)** — WBPSC Clerkship, রেল NTPC · slug `profit-loss-formula-shortcut` · cat `clerk` · product_id: Clerkship অঙ্কের সেট (PRODUCTS-এ দেখে) · ধরন: সূত্র → ক্রয়মূল্য/বিক্রয়মূল্য/ছাড় মিলিয়ে উদাহরণ → ৮–১০ MCQ। বাট্টার পাতা (`/notes/discount-true-banker-discount/`) থেকে লিংক।
 2. [হয়েছে 2026-12-09 → /notes/percentage-fraction-table-shortcut/] **শতকরা (Percentage) — ভগ্নাংশ-শতকরা সারণি ও শর্টকাট** — Clerkship, WBP, রেল · slug `percentage-fraction-table-shortcut` · cat `clerk` · লাভ-ক্ষতি, সুদ পাতার ভিত্তি; সারণি (১/২ থেকে ১/২০) অবশ্যই।
 3. [হয়েছে 2026-12-09 → /notes/west-bengal-rivers-origin-dams-table/] **পশ্চিমবঙ্গের প্রধান নদী — উৎস, গতিপথ, মোহনা, বাঁধ (সারণি + ম্যাপ-ফ্লোচার্ট)** — WBP/KP, WBPSC · slug `west-bengal-rivers-origin-dams-table` · cat `gk` · subject `পশ্চিমবঙ্গ` · তথ্য পশ্চিমবঙ্গ সরকারের সেচ দপ্তর/রাজ্য পাঠ্যবই দিয়ে যাচাই। `/quiz/west-bengal-gk/` ও `/games/india-map/`-এ লিংক।
-4. **পশ্চিমবঙ্গের জেলা ও সদর শহর — কোন জেলা কবে তৈরি (সারণি)** — WBP/KP কনস্টেবল · slug `west-bengal-districts-headquarters-list` · cat `gk` · subject `পশ্চিমবঙ্গ` · জেলার সংখ্যা ও নতুন জেলা wb.gov.in-এ যাচাই (অনিশ্চিত হলে বাদ)।
+4. [হয়েছে 2026-12-10 → /map/wb-districts/ (ম্যাপের পাতায়); আলাদা লেখা লাগবে না] **পশ্চিমবঙ্গের জেলা ও সদর শহর — কোন জেলা কবে তৈরি (সারণি)** — WBP/KP কনস্টেবল · slug `west-bengal-districts-headquarters-list` · cat `gk` · subject `পশ্চিমবঙ্গ` · জেলার সংখ্যা ও নতুন জেলা wb.gov.in-এ যাচাই (অনিশ্চিত হলে বাদ)।
 5. **RRB Group D ২০২৫–২৬ প্রশ্নপত্র বিশ্লেষণ (বিজ্ঞান সাব-টপিক ধরে)** — README-র PYQ পালায় পরের পরীক্ষা · `content/pyq-analysis/rrb-group-d.json` · ২০২৫-এর ডিসেম্বর আর ২০২৬-এর আগস্টের শিফটের প্রশ্নপত্র অনলাইনে আছে (adda247-এর PDF), প্রশ্ন নিজের ভাষায় ছোট করে — হুবহু নয়। (রবিবারের কাজ।)
 6. **অনুপাত ও সমানুপাত — বয়সের অঙ্কসহ** — Clerkship, রেল · slug `ratio-proportion-age-problems` · cat `clerk` · অংশীদারি পাতার সঙ্গে পরস্পর লিংক।
-7. **ভারতের নদী ও তাদের উপনদী — উৎস ও কোন সাগরে পড়ে (এক ছবিতে)** — রেল, SSC GD, WBP · slug `india-rivers-tributaries-flowchart` · cat `gk` · subject `ভূগোল` · কুইজ ব্যাংকের ভূগোল সেটে এই প্রশ্ন সবচেয়ে বেশি; `/notes/india-latitude-longitude-tropic-of-cancer-ist/`-এ লিংক।
+7. [হয়েছে 2026-12-10 → /map/india-rivers/-এ আছে; আলাদা লেখা লাগবে না] **ভারতের নদী ও তাদের উপনদী — উৎস ও কোন সাগরে পড়ে (এক ছবিতে)** — রেল, SSC GD, WBP · slug `india-rivers-tributaries-flowchart` · cat `gk` · subject `ভূগোল` · কুইজ ব্যাংকের ভূগোল সেটে এই প্রশ্ন সবচেয়ে বেশি; `/notes/india-latitude-longitude-tropic-of-cancer-ist/`-এ লিংক।
 8. **গড় (Average) — বয়স, রান, বেতনের গড়ের শর্টকাট** — Clerkship, রেল গ্রুপ-D · slug `average-formula-shortcut` · cat `clerk`।
 9. [হয়েছে 2026-12-10 → /notes/president-of-india-article-52-78-flowchart/] **ভারতের রাষ্ট্রপতি — নির্বাচন, ক্ষমতা, অনুচ্ছেদ ৫২–৭৮ (ফ্লোচার্ট)** — WBP, WBPSC · slug `president-of-india-article-52-78-flowchart` · cat `gk` · subject `সংবিধান` · মৌলিক অধিকারের পাতা আর `/quiz/polity/`-এ লিংক।
 10. **Synonyms/Antonyms — আগের Clerkship-এ আসা শব্দ (বাংলা মানেসহ)** — Clerkship ইংরেজি · slug `synonyms-antonyms-clerkship-list` · cat `clerk` · শুধু প্রশ্নপত্রে থাকা শব্দ নিজের বাক্যে।
@@ -26,6 +26,18 @@ WebSearch-এ দেখা: এগুলোর বাংলা ফল মূল�
 12. **ট্রেন, প্ল্যাটফর্ম, নৌকা ও স্রোত — সূত্র ও শর্টকাট** — Clerkship, WBP, রেল · slug `train-platform-boat-stream-formula` · cat `clerk` · শুধু ভিডিও ক্লাস আর একটা করে প্রশ্নের পাতা পাওয়া যায়।
 13. **Voice Change ও Narration — নিয়ম বাংলায়, আগে আসা ধাঁচে** — Clerkship ইংরেজি (মকে ৩–৪টা করে) · slug `voice-change-narration-rules-bengali` · cat `clerk` · Subject-Verb আর Preposition পাতার সঙ্গে পরস্পর লিংক।
 14. **সংবিধানের গুরুত্বপূর্ণ সংশোধনী — সাল, কী বদলাল (সারণি: ১ম, ৭ম, ৪২তম, ৪৪তম, ৫২তম, ৬১তম, ৭৩–৭৪তম, ৮৬তম, ১০১তম, ১০৩তম …)** — WBPSC, WBP · slug `constitution-amendments-table-bengali` · cat `gk` · subject `সংবিধান` · legislative.gov.in/indiacode-এ যাচাই।
-15. **পশ্চিমবঙ্গের জাতীয় উদ্যান, অভয়ারণ্য ও রামসার — কোন জেলায়, কী প্রাণী** — WBP/KP, WBPSC · slug `west-bengal-national-parks-sanctuaries-districts` · cat `gk` · subject `পশ্চিমবঙ্গ` · বাংলায় জেলাসহ তালিকা প্রায় নেই; wbforest.gov.in-এ যাচাই।
+15. [হয়েছে 2026-12-10 → /map/wb-parks/-এ আছে; আলাদা লেখা লাগবে না] **পশ্চিমবঙ্গের জাতীয় উদ্যান, অভয়ারণ্য ও রামসার — কোন জেলায়, কী প্রাণী** — WBP/KP, WBPSC · slug `west-bengal-national-parks-sanctuaries-districts` · cat `gk` · subject `পশ্চিমবঙ্গ` · বাংলায় জেলাসহ তালিকা প্রায় নেই; wbforest.gov.in-এ যাচাই।
 16. **রক্তের সম্পর্ক — চিহ্ন দিয়ে বংশলতিকা আঁকার পদ্ধতি (SVG সহ)** — রেল গ্রুপ-D, SSC GD, WBP · slug `blood-relation-family-tree-method` · cat `clerk` · মকে প্রতি টেস্টে ৩–৪টা।
 17. **WBP কনস্টেবল শারীরিক পরীক্ষা — উচ্চতা, ওজন, দৌড় (PMT/PET), সঙ্গে প্রস্তুতি** — slug `wbp-constable-physical-test-height-running` · cat `police` · মাপ শুধু prb.wb.gov.in-এর সর্বশেষ বিজ্ঞপ্তি থেকে।
+
+## ১০ ডিসেম্বর ২০২৬-এ যোগ
+
+WebSearch-এ দেখা: ১৮, ১৯, ২১, ২২-এর বাংলা ফল বাংলাদেশের সাইট (sattacademy, teachers.gov.bd), লগইন-বন্ধ Unacademy ক্লাস বা পেইড ব্যাচ; ২০ আর ২৩-এর ফল ইংরেজি। **Clerkship ২৬–২৭ ডিসে — ১৮, ১৯ আগে।** (১, ৬, ৮ নম্বরও এখনো বাকি।)
+
+18. **ল.সা.গু-গ.সা.গু ও বিভাজ্যতার নিয়ম — ঘণ্টা, টাইলস, সৈন্য সাজানোর অঙ্ক** — Clerkship, রেল · slug `lcm-hcf-divisibility-rules-shortcut` · cat `clerk` · আমাদের ৫টা ফ্রি মকেই ১১টা প্রশ্ন।
+19. **One-word Substitution ও Idiom — বাংলা মানেসহ ৫০টা** — Clerkship ইংরেজি · slug `one-word-substitution-idioms-bengali` · cat `clerk` · নিজের বাক্যে উদাহরণ।
+20. **ভারতের গিরিপথ — কোন রাজ্যে, কোন দুই জায়গা জোড়ে, মনে রাখার কৌশল** — রেল, WBP, SSC GD · slug `india-mountain-passes-state-list` · cat `gk` · subject `ভূগোল` · `/map/india-mountains/`-এ পরস্পর লিংক; উচ্চতা পরস্পরবিরোধী হলে বাদ।
+21. **Clerkship Part-II: রিপোর্ট, সারাংশ, অনুবাদ — ধরন ও নিজের লেখা নমুনা** — slug `clerkship-part-2-report-precis-translation` · cat `clerk` · Part-I-এর পরেই খোঁজ বাড়বে (২৮ ডিসে থেকে)।
+22. **সংখ্যাশ্রেণি ও কোডিং-ডিকোডিং — ধরন চেনার নিয়ম** — WBP, রেল, SSC GD · slug `number-series-coding-decoding-tricks` · cat `clerk`।
+23. **সারনাথ — বুদ্ধের প্রথম উপদেশ, অশোক স্তম্ভ, ভারতের ৪৫তম UNESCO স্থান (২০২৬)** — সব পরীক্ষা · slug `sarnath-45th-unesco-world-heritage-india` · cat `gk` · subject `ইতিহাস` · unesco.org দেখে; `/map/india-unesco/`-এ লিংক।
+24. **Clerkship Part-I ২০২৬ প্রশ্ন বিশ্লেষণ** — পরীক্ষার পরে (২৭–২৮ ডিসে) · `content/pyq-analysis/wbpsc-clerkship.json`-এ নতুন সাল · আসল প্রশ্ন হাতে পেলে তবেই।

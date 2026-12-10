@@ -368,3 +368,13 @@ main>section:nth-of-type(even)::before,body>section:nth-of-type(even)::before{co
 @media (prefers-reduced-motion:reduce){body::before,.phero::after,.hero::after,#sprog{animation:none}.mo{opacity:1!important;transform:none!important;filter:none!important;transition:none}}
 .band2{background:linear-gradient(135deg,rgba(255,122,26,.10),rgba(255,77,109,.08) 45%,rgba(124,58,237,.10))!important}
 .band3{background:linear-gradient(135deg,rgba(18,181,165,.10),rgba(37,99,235,.08) 50%,rgba(255,176,32,.12))!important}
+
+/* SEO/মোবাইল (১০ ডিসে ২০২৬): লেখা কখনো লুকোনো থাকবে না (Google ও ধীর ফোনের জন্য), নড়াচড়া থাকবে; পাশে সরে যাওয়া বন্ধ */
+main{overflow-x:clip}
+.prose.rv{opacity:1;transform:none}
+.prose>.mo{opacity:1;filter:none}
+@media (scripting:none){.rv{opacity:1;transform:none}}
+@media (max-width:640px){.prose>.mo.left{transform:translateX(-18px)}.prose>.mo.right{transform:translateX(18px)}.prose>.mo.up{transform:translateY(28px)}.prose>.mo.zoom{transform:scale(.97)}.prose>.mo.in{transform:none}}
+.prose td a{font-weight:600}
+/* লেখার ভেতরের লিংক আগে সাধারণ লেখার মতোই দেখাত — এখন নীল ও দাগ দেওয়া */
+.prose p a:not(.btn):not([class]),.prose li a:not(.btn):not([class]),.prose td a:not(.btn):not([class]){color:#0b57c4;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}

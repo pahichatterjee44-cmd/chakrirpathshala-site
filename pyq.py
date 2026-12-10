@@ -19,9 +19,13 @@ EXAMS = [
       sources=[("Testbook — WBP Constable Question Paper 2025", "https://testbook.com/news/wbp-constable-question-paper-2025/"),
                ("Adda247 — WBP Constable Syllabus & Exam Pattern", "https://www.adda247.com/jobs/wb-police-constable-syllabus")]),
  dict(slug="wbpsc-clerkship", name="WBPSC Clerkship", full="WBPSC ক্লার্কশিপ পরীক্ষা (Part-I, MCQ)", cat="clerk", product=2441630,
-      qs=100, marks=100, time="৯০ মিনিট", neg="নেগেটিভ মার্কিং নিয়ে সূত্রগুলো এক কথা বলে না, তাই বিজ্ঞপ্তি দেখে নিন",
+      qs=100, marks=100, time="৯০ মিনিট", neg="ভুলে ¼ কাটা (বেশিরভাগ সূত্রে), অ্যাডমিট কার্ডের নির্দেশে মিলিয়ে নিন",
       sections=[("সাধারণ জ্ঞান (General Studies)", 40), ("ইংরেজি", 30), ("পাটিগণিত", 30)],
-      last="২০২৪-এর Part-I পরীক্ষা হয়েছিল ১৬ ও ১৭ নভেম্বর ২০২৪; WBPSC প্রশ্নপত্র নিজের সাইটে (psc.wb.gov.in) দিয়েছিল। Part-II-তে ইংরেজি ৫০ + বাংলা/হিন্দি/উর্দু/নেপালি/সাঁওতালি ৫০ নম্বরের লিখিত পরীক্ষা।",
+      checked="2026-12-10", extra="clerkship",
+      h1="WBPSC Clerkship ২০২৬: পরীক্ষার তারিখ, সিলেবাস, নম্বরের ভাগ ও ১৫ দিনের প্রস্তুতি",
+      seo_title="WBPSC Clerkship পরীক্ষা ২৬–২৭ ডিসেম্বর ২০২৬ — সিলেবাস ও প্রস্তুতি",
+      seo_desc="WBPSC Clerkship Part-I ২৬ ও ২৭ ডিসেম্বর ২০২৬: সেশনের সময়, অ্যাডমিট কার্ড, ১০০ নম্বরের সিলেবাস, নেগেটিভ মার্কিং, ১৫ দিনের রুটিন আর ফ্রি মক — বাংলায়।",
+      last="আগের বারের Part-I পরীক্ষা হয়েছিল ১৬ ও ১৭ নভেম্বর ২০২৪; WBPSC প্রশ্নপত্র নিজের সাইটে (psc.wb.gov.in) দিয়েছিল। Part-II-তে ইংরেজি ৫০ + বাংলা/হিন্দি/উর্দু/নেপালি/সাঁওতালি ৫০ নম্বরের লিখিত পরীক্ষা।",
       attempts=[], attempts_src="",
       level="২০২৪-এ সাধারণ জ্ঞান মাঝারি থেকে কঠিন, ইংরেজি মাঝারি, পাটিগণিত সহজ থেকে মাঝারি (Adda247-এর প্রার্থী-মত)।",
       topics={"সাধারণ জ্ঞান": "ভারতের ভূগোল, ইতিহাস ও সংস্কৃতি, রাজনীতি, অর্থনীতি, বিজ্ঞান, বিখ্যাত স্থান, আন্তর্জাতিক বিষয়, কারেন্ট অ্যাফেয়ার্স",
@@ -32,7 +36,10 @@ EXAMS = [
             "ইংরেজিতে ভুল বেশি হয় Preposition, Subject-Verb Agreement আর Error Spotting-এ।"],
       sources=[("Adda247 — WBPSC Clerkship Exam Analysis 2024", "https://adda247.com/exams/west-bengal/wbpsc-clerkship-exam-analysis-2024"),
                ("FreeJobAlert — WBPSC Clerkship Syllabus & Exam Pattern", "https://www.freejobalert.com/articles/wbpsc-clerk-syllabus-and-exam-pattern-3071113"),
-               ("Adda247 — Clerkship Question Paper 2024 (psc.wb.gov.in-এ প্রকাশ)", "https://adda247.com/exams/west-bengal/wbpsc-clerkship-question-paper-2024-shift-wise-paper")]),
+               ("Adda247 — Clerkship Question Paper 2024 (psc.wb.gov.in-এ প্রকাশ)", "https://adda247.com/exams/west-bengal/wbpsc-clerkship-question-paper-2024-shift-wise-paper"),
+               ("Testbook — Clerkship Exam Date 2026 (সেশনের সময়সূচি)", "https://testbook.com/news/wbpsc-clerkship-exam-date-2026-out/"),
+               ("Adda247 — Clerkship Exam Date 2026 (নম্বর, নেগেটিভ, পাশ নম্বর)", "https://www.adda247.com/exams/west-bengal/wbpsc-clerkship-exam-date-2026/"),
+               ("Adda247 — Clerkship Syllabus", "https://www.adda247.com/exams/west-bengal/wbpsc-clerkship-syllabus/")]),
  dict(slug="wbpsc-miscellaneous", name="WBPSC Miscellaneous", full="WBPSC মিসলেনিয়াস সার্ভিসেস (প্রিলিমস)", cat="clerk", product=None,
       qs=100, marks=200, time="৯০ মিনিট", neg="বিজ্ঞপ্তিতে দেখে নিন",
       sections=[("সাধারণ জ্ঞান (৭৫ প্রশ্ন × ২)", 150), ("পাটিগণিত (২৫ প্রশ্ন × ২)", 50)],
@@ -117,6 +124,93 @@ EXAMS = [
 COLORS = ["#ff7a1a", "#12b5a5", "#5b6cff", "#ff4d6d", "#ffb020", "#8b5cf6", "#22c55e", "#0ea5e9"]
 
 
+# ───── পরীক্ষার হাব (১০ ডিসে ২০২৬): ফ্রি মক + অধ্যায়ের লিংক, প্রশ্নোত্তর, Clerkship-এর বিশেষ অংশ ─────
+# EXAMS-এর dict-এ ঐচ্ছিক ঘর: h1, seo_title, seo_desc, checked ("YYYY-MM-DD" — তথ্য সত্যি যেদিন মেলানো হলো), extra ("clerkship")।
+MOCK = {"wbp-constable": "wbp-constable", "wbpsc-clerkship": "clerkship", "wbpsc-miscellaneous": "wbpsc-misc", "wbssc-group-d": "wbssc-group-d",
+        "rrb-group-d": "rrb-group-d", "rrb-ntpc": "rrb-ntpc", "ssc-gd": "ssc-gd"}
+# কোন পরীক্ষায় কোন ধরনের লেখা
+KIND = {"wbp-constable": ("math", "eng", "gk"), "wbpsc-clerkship": ("math", "eng", "gk"), "wbpsc-miscellaneous": ("math", "gk"), "wb-excise-constable": ("math", "eng", "gk"),
+        "wbssc-group-d": ("math", "gk"), "rrb-group-d": ("math", "sci", "gk"), "rrb-ntpc": ("math", "sci", "gk"), "ssc-gd": ("math", "eng", "gk")}
+KINDNAME = {"math": "অঙ্ক ও রিজনিং", "eng": "ইংরেজি", "gk": "সাধারণ জ্ঞান", "sci": "বিজ্ঞান"}
+
+
+def _notes():
+    import os, json
+    d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "content", "notes")
+    return [json.load(open(os.path.join(d, f), encoding="utf-8")) for f in sorted(os.listdir(d)) if f.endswith(".json")]
+
+
+def _kind(n):
+    import re
+    if n["slug"].startswith(("daily-gk-quiz", "current-affairs-", "job-news-")): return None
+    if n["cat"] == "clerk":
+        return "eng" if re.search(r"preposition|subject-verb|voice|narration|synonym|english|idiom", n["slug"]) else "math"
+    if n["cat"] == "rail" or n.get("subject") == "বিজ্ঞান": return "sci"
+    return "gk" if n["cat"] == "gk" else None
+
+
+def hub(e):
+    """এই পরীক্ষার ফ্রি অধ্যায় ও মক — নতুন লেখা উঠলে নিজে থেকে যোগ হয়।"""
+    ns, out = _notes(), []
+    for k in KIND.get(e["slug"], ("gk",)):
+        li = "".join(f'<li><a href="/notes/{n["slug"]}/">{(n.get("seo_title") or n["title"])}</a></li>' for n in ns if _kind(n) == k or (k == "gk" and _kind(n) == "sci" and "sci" not in KIND.get(e["slug"], ()) and n["cat"] == "gk"))
+        if li: out.append(f"<h3>{KINDNAME[k]}</h3><ul>{li}</ul>")
+    m = MOCK.get(e["slug"])
+    mk = ""
+    if m:
+        li = " · ".join(f'<a href="/mock/{m}/{i}/">মক {bnum(i)}</a>' for i in range(1, 6))
+        mk = f'<h2>{e["name"]} ফ্রি মক টেস্ট</h2><p>ঘড়ি ধরে, নেগেটিভ মার্কিংসহ, উত্তরের ব্যাখ্যা বাংলায়। প্রথম পাঁচটা ফ্রি: {li}। <a href="/mock/{m}/">সব মকের তালিকা</a></p>'
+    return mk + f'<h2>{e["name"]}-এর জন্য ফ্রি অধ্যায়</h2>' + "".join(out)
+
+
+def bnum(x): return "".join("০১২৩৪৫৬৭৮৯"[int(c)] if c.isdigit() else c for c in str(x))
+
+
+def clerkship_top():
+    return """<h2>WBPSC Clerkship ২০২৬ পরীক্ষা কবে</h2>
+<p><b>Part-I পরীক্ষা ২৬ ও ২৭ ডিসেম্বর ২০২৬</b>, মোট তিনটে সেশনে। আপনার সেশন কোনটা, সেটা অ্যাডমিট কার্ডে লেখা থাকবে। অ্যাডমিট কার্ড ১৪ ডিসেম্বর থেকে <a href="https://psc.wb.gov.in" target="_blank" rel="noopener">psc.wb.gov.in</a>-এ পাওয়ার কথা; কমিশন অফিস থেকে আলাদা করে দেয় না, তাই নামিয়ে দুটো প্রিন্ট রেখে দিন।</p>
+<table><tr><th>সেশন</th><th>তারিখ</th><th>সময়</th></tr>
+<tr><td>প্রথম</td><td>২৬ ডিসেম্বর, শনিবার</td><td>সকাল ১১টা – দুপুর ১২:৩০</td></tr>
+<tr><td>দ্বিতীয়</td><td>২৬ ডিসেম্বর, শনিবার</td><td>দুপুর ২:৩০ – বিকেল ৪টে</td></tr>
+<tr><td>তৃতীয়</td><td>২৭ ডিসেম্বর, রবিবার</td><td>সকাল ১১টা – দুপুর ১২:৩০</td></tr></table>"""
+
+
+def clerkship_plan():
+    L = lambda u, t: f'<a href="{u}">{t}</a>'
+    rows = [
+     ("১৫–১৪ দিন আগে", L("/notes/percentage-fraction-table-shortcut/", "শতকরা"), L("/notes/subject-verb-agreement-rules-bengali/", "Subject-Verb Agreement"), L("/notes/fundamental-rights-article-12-35-flowchart/", "মৌলিক অধিকার") + ", " + L("/notes/president-of-india-article-52-78-flowchart/", "রাষ্ট্রপতি")),
+     ("১৩–১২ দিন আগে", L("/notes/simple-compound-interest-formula/", "সরল ও চক্রবৃদ্ধি সুদ"), L("/notes/appropriate-preposition-rules-bengali/", "Preposition"), L("/map/wb-districts/", "পশ্চিমবঙ্গের জেলা") + ", " + L("/map/wb-rivers/", "নদী")),
+     ("১১–১০ দিন আগে", L("/notes/partnership-formula-shortcut/", "অংশীদারি কারবার"), L("/mock/clerkship/1/", "মক ১") + " দিয়ে ভুলের তালিকা", L("/notes/five-year-plans-india-flowchart-niti-aayog/", "পঞ্চবার্ষিকী পরিকল্পনা")),
+     ("৯–৮ দিন আগে", L("/notes/time-work-pipes-cisterns-formula/", "সময়-কার্য, নল-চৌবাচ্চা"), "প্রতিশব্দ, বিপরীতশব্দ", L("/map/india-rivers/", "ভারতের নদী") + ", " + L("/map/india-parks/", "জাতীয় উদ্যান")),
+     ("৭–৬ দিন আগে", L("/notes/discount-true-banker-discount/", "বাট্টা ও ছাড়") + ", " + L("/notes/mixture-alligation-rule-shortcut/", "মিশ্রণ"), L("/mock/clerkship/2/", "মক ২"), L("/notes/plassey-to-buxar-british-rule-bengal-flowchart/", "পলাশি থেকে বক্সার")),
+     ("৫–৪ দিন আগে", L("/mock/clerkship/3/", "মক ৩") + " ও " + L("/mock/clerkship/4/", "মক ৪"), "আগের ভুলগুলো আবার", L("/current-affairs/monthly/", "মাসিক কারেন্ট অ্যাফেয়ার্স")),
+     ("৩–২ দিন আগে", "সূত্রের খাতা একবার", L("/mock/clerkship/5/", "মক ৫"), L("/quiz/polity/", "সংবিধান") + " ও " + L("/quiz/west-bengal-gk/", "পশ্চিমবঙ্গ") + " কুইজ"),
+     ("আগের দিন", "নতুন কিছু নয়", "অ্যাডমিট কার্ড, পরিচয়পত্র, কলম গুছিয়ে রাখা", "কেন্দ্রের রাস্তা দেখে নেওয়া, তাড়াতাড়ি ঘুম")]
+    tb = "".join(f"<tr><td><b>{a}</b></td><td>{b}</td><td>{c}</td><td>{d}</td></tr>" for a, b, c, d in rows)
+    return f"""<h2>শেষ ১৫ দিনের রুটিন</h2><p>প্রতি দু’দিনে একটা অঙ্কের অধ্যায়, একটা ইংরেজি আর একটা জিকে। নামে চাপলে ফ্রি অধ্যায় বা মক খুলবে। এটা আমাদের সাজানো পরামর্শ, নিজের দুর্বল বিষয় দেখে আগে-পরে করে নিন।</p>
+<table><tr><th>কবে</th><th>অঙ্ক</th><th>ইংরেজি / মক</th><th>সাধারণ জ্ঞান</th></tr>{tb}</table>
+<h2>ভুলে নম্বর কাটলে আন্দাজ করবেন কিনা — হিসাব</h2>
+<p>চারটে অপশন, ঠিক হলে ১, ভুলে ¼ ধরলে: একেবারে না জেনে দাগালে গড়ে লাভ (১ × ¼) − (¼ × ¾) = <b>+০.০৬</b>, প্রায় কিছুই না। একটা অপশন বাদ দিতে পারলে গড়ে <b>+০.১৭</b>, দুটো বাদ দিতে পারলে <b>+০.৩৮</b>। তাই অন্তত একটা অপশন নিশ্চিত বাদ দিতে পারলে তবেই দাগান।</p>
+<h2>Part-I-এর পরে কী</h2>
+<p>Part-I পেরোলে Part-II লিখিত: ইংরেজি ৫০ আর বাংলা/হিন্দি/উর্দু/নেপালি/সাঁওতালি ৫০, এক ঘণ্টায় — রিপোর্ট, সারাংশ, অনুবাদ। মেধাতালিকা হয় দুই পার্টের নম্বর মিলিয়ে। শেষে কম্পিউটার ও টাইপিং শুধু পাশ করতে হয়: মিনিটে ইংরেজি ২০ বা বাংলা ১০ শব্দ। <a href="/typing/">এখানে ফ্রি টাইপিং প্র্যাকটিস</a> করতে পারেন।</p>"""
+
+
+CLERK_QA = [
+ ("WBPSC Clerkship ২০২৬ পরীক্ষা কবে?", "Part-I পরীক্ষা ২৬ ডিসেম্বর (দুটো সেশন) ও ২৭ ডিসেম্বর ২০২৬ (একটা সেশন)।"),
+ ("Clerkship-এর অ্যাডমিট কার্ড কবে, কোথায় পাব?", "১৪ ডিসেম্বর ২০২৬ থেকে psc.wb.gov.in-এ পাওয়ার কথা। কমিশন অফিস থেকে ডুপ্লিকেট দেওয়া হয় না।"),
+ ("Clerkship Part-I-এ কোন বিষয়ে কত নম্বর?", "মোট ১০০ প্রশ্ন, ১০০ নম্বর, সময় ৯০ মিনিট: সাধারণ জ্ঞান ৪০, ইংরেজি ৩০, পাটিগণিত ৩০।"),
+ ("Clerkship-এ নেগেটিভ মার্কিং আছে?", "Adda247 সহ বেশিরভাগ সূত্র বলছে প্রতি ভুলে ০.২৫ কাটা যায়; Testbook-এর একটা পাতায় লেখা আছে নেগেটিভ নেই। তাই কাটা যাবে ধরে নিয়েই প্রস্তুতি নিন, আর অ্যাডমিট কার্ড বা প্রশ্নপত্রের নির্দেশ দেখে নিশ্চিত হন।"),
+ ("পাশ নম্বর কত?", "Adda247-এর তথ্যে সাধারণ ও EWS ৪০%, OBC ৩৮%, SC ৩৫%, ST ও প্রতিবন্ধী ৩০%। এটা ন্যূনতম; ডাক পাওয়ার কাট-অফ সাধারণত আলাদা ও বেশি হয়।"),
+]
+
+
+def qa_list(e):
+    if e.get("extra") == "clerkship": return CLERK_QA
+    return [(f"{e['name']} পরীক্ষায় কতগুলো প্রশ্ন থাকে?", f"{bnum(e['qs'])}টি প্রশ্ন, মোট {bnum(e['marks'])} নম্বর, সময় {e['time']}।"),
+            (f"{e['name']} পরীক্ষায় নেগেটিভ মার্কিং আছে?", e["neg"] + "।"),
+            (f"{e['name']} পরীক্ষায় কোন বিষয়ে কত নম্বর?", "; ".join(f"{n}: {bnum(m)}" for n, m in e["sections"]) + "।")]
+
+
 def bars(sections, total):
     rows = []
     for i, (n, m) in enumerate(sections):
@@ -177,9 +271,13 @@ def pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY):
         title = f"{e['name']} পরীক্ষার বিশ্লেষণ — কোন বিষয়ে কত নম্বর, কী পড়বেন | চাকরির পাঠশালা"
         desc = f"{e['full']}: {e['qs']}টি প্রশ্ন, {e['marks']} নম্বর, {e['time']}। বিষয়ভিত্তিক নম্বরের ভাগ চার্টে, আগের পরীক্ষার ধরন, গুরুত্বপূর্ণ অধ্যায় আর কৌশল — বাংলায়।"
         faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
-            {"@type": "Question", "name": f"{e['name']} পরীক্ষায় কতগুলো প্রশ্ন থাকে?", "acceptedAnswer": {"@type": "Answer", "text": f"{e['qs']}টি প্রশ্ন, মোট {e['marks']} নম্বর, সময় {e['time']}।"}},
-            {"@type": "Question", "name": f"{e['name']} পরীক্ষায় নেগেটিভ মার্কিং আছে?", "acceptedAnswer": {"@type": "Answer", "text": e["neg"] + "।"}},
-            {"@type": "Question", "name": f"{e['name']} পরীক্ষায় কোন বিষয়ে কত নম্বর?", "acceptedAnswer": {"@type": "Answer", "text": "; ".join(f"{n}: {m}" for n, m in e["sections"])}}]}
+            {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in qa_list(e)]}
+        title, desc = e.get("seo_title", title), e.get("seo_desc", desc)
+        h1 = e.get("h1") or f"{e['name']} পরীক্ষা বিশ্লেষণ: কোন বিষয়ে কত নম্বর, কী পড়বেন"
+        clk = e.get("extra") == "clerkship"
+        faqh = f"<h2>{e['name']} নিয়ে প্রশ্ন ও উত্তর</h2>" + "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in qa_list(e))
+        ck = e.get("checked")
+        chk = f"শেষ যাচাই: {bn(int(ck[8:10]))}-{bn(ck[5:7])}-{bn(ck[:4])}" if ck else "তথ্য সংগ্রহ: ডিসেম্বর ২০২৬"
         hh = head(title, desc, path, [breadcrumb([("হোম", "/"), ("পরীক্ষা বিশ্লেষণ", "/pyq/"), (e["name"], path)]), faq])
         legend = "".join(f'<li><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:{COLORS[i % len(COLORS)]};margin-right:6px"></span>{n} — {bn(m)}</li>' for i, (n, m) in enumerate(e["sections"]))
         att = ""
@@ -197,6 +295,7 @@ def pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY):
         an = pyq_analysis.load().get(e["slug"])
         anbox = (pyq_analysis.CSS + pyq_analysis.summary_box(an, bn)) if an else '<div class="an-hl" style="background:#f5f6fb;border-radius:18px;padding:14px 18px"><b>📊 আসল প্রশ্নপত্র ধরে সাব-টপিক বিশ্লেষণ</b> — এই পরীক্ষার জন্য তৈরি হচ্ছে, শিগগিরই যোগ হবে।</div>'
         body = f"""
+{clerkship_top() if clk else ""}
 <p class="lead2">{e['full']} — এক নজরে পুরো ছবি। {e['last']}</p>
 {anbox}
 <div class="pgrid"><div><b>{bn(e['qs'])}</b>প্রশ্ন</div><div><b>{bn(e['marks'])}</b>মোট নম্বর</div><div><b>{e['time']}</b>সময়</div><div><b style="font-size:1rem">{e['neg']}</b>নেগেটিভ</div></div>
@@ -207,13 +306,16 @@ def pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY):
 {att}
 <h2>কোন অধ্যায় থেকে প্রশ্ন আসে</h2>{topics}
 <h2>পরীক্ষার হলের কৌশল</h2><ol class="rules">{tips}</ol>
+{clerkship_plan() if clk else ""}
+{hub(e)}
+{faqh}
 <h2>আরও অনুশীলন (ফ্রি)</h2><p><a href="/games/india-map/">ভারতের ম্যাপ গেম</a> · <a href="/games/history-timeline/">ইতিহাসের সময়রেখা</a> · <a href="/gk/">ছবি দিয়ে জিকে অধ্যায়</a> · <a href="/current-affairs/">রোজের কারেন্ট অ্যাফেয়ার্স</a> · <a href="/quiz/">আজকের কুইজ</a></p>
 <h2>সূত্র</h2><ul class="srcs">{srcs}</ul>
-<p><small>নিয়োগের নিয়ম বদলাতে পারে। আবেদনের আগে সবসময় অফিসিয়াল বিজ্ঞপ্তি দেখে নিন। শেষ যাচাই: {bn(TODAY[8:10])}-{bn(TODAY[5:7])}-{bn(TODAY[:4])}।</small></p>"""
+<p><small>নিয়োগের নিয়ম বদলাতে পারে। আবেদনের আগে সবসময় অফিসিয়াল বিজ্ঞপ্তি দেখে নিন। {chk}।</small></p>"""
         out[f"pyq/{e['slug']}/index.html"] = hh + header("/pyq/") + PYQ_CSS + f"""
 <section class="phero"><div class="blob b2"></div><div class="wrap" style="position:relative">
 <div class="crumb"><a href="/">হোম</a> › <a href="/pyq/">পরীক্ষা বিশ্লেষণ</a> › {e['name']}</div>
-<h1>{e['name']} পরীক্ষা বিশ্লেষণ: কোন বিষয়ে কত নম্বর, কী পড়বেন</h1><p>{e['full']}</p></div></section>
+<h1>{h1}</h1><p>{e['full']}</p></div></section>
 <section><div class="wrap"><article class="prose rv">{body}</article>
 <div style="max-width:860px;margin:30px auto 0">{cta}</div></div></section>
 {tg_band()}""" + FOOT

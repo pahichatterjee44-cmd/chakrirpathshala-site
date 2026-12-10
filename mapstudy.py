@@ -1,5 +1,6 @@
 # চাকরির পাঠশালা — ম্যাপ স্টাডি (ফ্রি)। content/mapstudy/pages.json থেকে (জেনারেটর: /home/claude/maps). build.py থেকে ডাকা হয়।
 import json, os
+import mapseo
 HERE = os.path.dirname(os.path.abspath(__file__))
 GROUPS = [("india", "🇮🇳 ভারত", "রাজ্য, নদী, পর্বত, উদ্যান, বাঁধ, খনিজ, বন্দর, সীমান্ত, UNESCO"),
           ("wb", "🟢 পশ্চিমবঙ্গ", "জেলা, নদনদী, অরণ্য, শিল্প-খনি, প্রাকৃতিক বিভাগ"),
@@ -55,7 +56,7 @@ def load():
     if not os.path.exists(p): return []
     return json.load(open(p, encoding="utf-8"))
 
-def pages(head, header, FOOT, breadcrumb, tg_band, bn, quiz_html, BASE):
+def pages(head, header, FOOT, breadcrumb, tg_band, bn, quiz_html, BASE, cta=None):
     P = load()
     if not P: return {}
     out = {}
@@ -70,8 +71,10 @@ def pages(head, header, FOOT, breadcrumb, tg_band, bn, quiz_html, BASE):
         secs += f'<h2 class="mgrp" id="{g}">{nm}</h2><p style="color:var(--muted);margin:0 0 14px">{d}</p><div class="mgrid">{cards}</div>'
     nq = sum(len(p["quiz"]) for p in P)
     h = head("ম্যাপ স্টাডি — ভারত, পশ্চিমবঙ্গ ও পৃথিবীর রঙিন মানচিত্রে ভূগোল (ফ্রি) | চাকরির পাঠশালা",
-             f"রঙিন মানচিত্রে ভারতের রাজ্য-নদী-পর্বত-জাতীয় উদ্যান-বাঁধ-খনিজ-বন্দর, পশ্চিমবঙ্গের জেলা-নদী-অরণ্য, পৃথিবীর নদী-পর্বত-মরুভূমি-প্রণালী। {len(P)}টি ম্যাপ, {nq}টি MCQ — WBCS, WBPSC, রেল, SSC, WBP-র জন্য পুরো ফ্রি।",
-             "/map/", [breadcrumb([("হোম", "/"), ("ম্যাপ স্টাডি", "/map/")])])
+             f"ভারত, পশ্চিমবঙ্গ ও পৃথিবীর নদী, পর্বত, জেলা, জাতীয় উদ্যান, বাঁধ, প্রণালী রঙিন মানচিত্রে। {bn(len(P))}টি ম্যাপ, {bn(nq)}টি MCQ — WBPSC, WBP, রেল, SSC-র জন্য ফ্রি।",
+             "/map/", [breadcrumb([("হোম", "/"), ("ম্যাপ স্টাডি", "/map/")]),
+              {"@context": "https://schema.org", "@type": "ItemList", "name": "ম্যাপ স্টাডি", "itemListElement": [
+                  {"@type": "ListItem", "position": i, "name": mapseo.SEO.get(p["slug"], ("", p["title"]))[1], "url": f"{BASE}/map/{p['slug']}/"} for i, p in enumerate(P, 1)]}])
     out["map/index.html"] = h + header("/map/") + CSS + f"""
 <section class="phero"><div class="blob b1"></div><div class="wrap" style="position:relative">
 <div class="crumb"><a href="/">হোম</a> › ম্যাপ স্টাডি</div><h1>ম্যাপ স্টাডি 🗺️ — মানচিত্রে ভূগোল</h1>
@@ -83,6 +86,8 @@ def pages(head, header, FOOT, breadcrumb, tg_band, bn, quiz_html, BASE):
 <p>আরও: <a href="/games/india-map/">ভারতের ম্যাপ গেম</a> · <a href="/quiz/india-geography/">ভারতের ভূগোল কুইজ</a> · <a href="/quiz/west-bengal-gk/">পশ্চিমবঙ্গের জিকে কুইজ</a> · <a href="/pyq/">পরীক্ষা বিশ্লেষণ</a></p></article></div></section>
 {tg_band()}""" + FOOT
     # প্রতিটি পাতা
+    h1of = {f"/map/{p['slug']}/": mapseo.SEO.get(p["slug"], ("", p["title"]))[1] for p in P}
+    h1of.update(mapseo.EXTRA_NAME)
     for g, gn, _ in GROUPS:
         ps = sorted([p for p in P if p["group"] == g], key=lambda p: p["order"])
         for i, p in enumerate(ps):
@@ -96,16 +101,31 @@ def pages(head, header, FOOT, breadcrumb, tg_band, bn, quiz_html, BASE):
             note = f'<p class="mnote">ℹ️ {p["note"]}</p>' if p.get("note") else ""
             title = f"{p['title']} — রঙিন ম্যাপ, তথ্য ও MCQ ({gn.split(' ',1)[1]}) | চাকরির পাঠশালা"
             desc = f"{p['sub']}। ম্যাপের সঙ্গে {len(p['rows'])}টি তথ্য, পরীক্ষায় আসা পয়েন্ট ও {len(p['quiz'])}টি উত্তরসহ MCQ — WBCS, WBPSC, রেল, SSC, WBP-র জন্য ফ্রি।"
-            h = head(title, desc, url, [breadcrumb([("হোম", "/"), ("ম্যাপ স্টাডি", "/map/"), (p["title"], url)])])
+            h1 = p["title"]
+            if p["slug"] in mapseo.SEO:
+                title, h1, lead = mapseo.SEO[p["slug"]]
+                desc = f"{lead}। {bn(len(p['rows']))}টি তথ্যের সারণি আর উত্তরসহ {bn(len(qs))}টি MCQ, ফ্রি।"
+            fq = mapseo.FAQ.get(p["slug"])
+            ld = [breadcrumb([("হোম", "/"), ("ম্যাপ স্টাডি", "/map/"), (h1, url)]),
+                  {"@context": "https://schema.org", "@type": "LearningResource", "name": h1, "description": desc, "url": BASE + url, "inLanguage": "bn",
+                   "learningResourceType": "মানচিত্র ও MCQ", "isAccessibleForFree": True, "publisher": {"@type": "Organization", "name": "চাকরির পাঠশালা", "url": BASE + "/"}}]
+            faq = ""
+            if fq:
+                ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in fq["qa"]]})
+                faq = '<article class="prose" style="margin-top:30px"><h2>প্রশ্ন ও উত্তর</h2>' + "".join(f"<h3>{q}</h3><p>{a}</p>" for q, a in fq["qa"]) + '<p><small>সূত্র: ' + " · ".join(f'<a href="{u}" target="_blank" rel="noopener nofollow">{t}</a>' for t, u in fq["src"]) + '</small></p></article>'
+            rl = [(u, h1of[u]) for u in mapseo.REL.get(p["slug"], []) if u in h1of] + mapseo.BASE_Q[g]
+            relbox = '<article class="prose" style="margin-top:26px"><h2>এর সঙ্গে পড়ুন</h2><p>' + " · ".join(f'<a href="{u}">{t}</a>' for u, t in rl) + "</p></article>"
+            h = head(title, desc, url, ld)
             out[f"map/{p['slug']}/index.html"] = h + header("/map/") + CSS + f"""
 <section class="phero"><div class="blob b2"></div><div class="wrap" style="position:relative">
-<div class="crumb"><a href="/">হোম</a> › <a href="/map/">ম্যাপ স্টাডি</a> › <a href="/map/#{g}">{gn.split(' ',1)[1]}</a> › {p['title']}</div><h1>{p['icon']} {p['title']}</h1><p>{p['sub']}</p></div></section>
+<div class="crumb"><a href="/">হোম</a> › <a href="/map/">ম্যাপ স্টাডি</a> › <a href="/map/#{g}">{gn.split(' ',1)[1]}</a> › {h1}</div><h1>{p['icon']} {h1}</h1><p>{p['sub']}</p></div></section>
 <section style="padding-top:10px"><div class="wrap">
 <div class="mapbox"><div class="mapbar"><button type="button" data-act="hide">🙈 লেবেল লুকিয়ে অনুশীলন</button><button type="button" data-act="zoom">🔍 বড় করে দেখুন</button><button type="button" data-act="full">⛶ পুরো স্ক্রিন</button></div>
 <div class="mapscroll">{p['svg']}</div>{note}</div>
 <h2 style="margin-top:30px">⭐ পরীক্ষায় প্রায়ই আসে</h2><div class="epts rv"><ul>{pts}</ul></div>
 <h2 style="margin-top:30px">📋 তথ্যের সারণি</h2><div class="tscroll"><table class="ftable"><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>
 <h2 style="margin-top:30px">✍️ নিজেকে যাচাই করুন — {bn(len(qs))}টি MCQ</h2>{quiz_html(qs)}
+{faq}{relbox}{cta(g) if cta else ""}
 {pdf}<div class="mnav">{prv}{nxt}</div></div></section>
 {tg_band()}{JS}""" + FOOT
     return out
