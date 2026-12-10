@@ -231,7 +231,7 @@ def motiv_line():
     return MOTIV[d.toordinal() % len(MOTIV)]
 
 def header(active):
-    items = [("/", "হোম"), ("/mock/", "🎯 মক টেস্ট"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/quiz/", "কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/games/", "🎮 গেম"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
+    items = [("/", "হোম"), ("/mock/", "🎯 মক টেস্ট"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/quiz/", "কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/map/", "🗺️ ম্যাপ"), ("/games/", "🎮 গেম"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
     a = "".join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in items)
     return f"""<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="চাকরির পাঠশালা — হোম"><span class="mark">📚</span>চাকরির পাঠশালা</a>
@@ -247,7 +247,7 @@ FOOT = f"""</main>
 <div class="cols">
 <div><a class="logo" href="/"><span class="mark">📚</span>চাকরির পাঠশালা</a>
 <p>পশ্চিমবঙ্গ সরকার ও রেলের চাকরির পরীক্ষার জন্য সহজ বাংলায় নোট আর MCQ — কম দামে, ফ্রি স্যাম্পলসহ।</p></div>
-<div><h4>পাতা</h4><a href="/">হোম</a><a href="/store/">নোটের দোকান</a><a href="/notes/">ফ্রি পড়া ও MCQ</a><a href="/current-affairs/">কারেন্ট অ্যাফেয়ার্স</a><a href="/jobs/">চাকরির খবর</a><a href="/quiz/">আজকের কুইজ</a><a href="/gk/">ছবি দিয়ে জিকে</a><a href="/pyq/">পরীক্ষা বিশ্লেষণ</a><a href="/games/">ফ্রি গেম</a><a href="/current-affairs/monthly/">মাসিক কারেন্ট অ্যাফেয়ার্স</a><a href="/free/">ফ্রি PDF</a><a href="/about/">আমাদের কথা</a></div>
+<div><h4>পাতা</h4><a href="/">হোম</a><a href="/store/">নোটের দোকান</a><a href="/notes/">ফ্রি পড়া ও MCQ</a><a href="/current-affairs/">কারেন্ট অ্যাফেয়ার্স</a><a href="/jobs/">চাকরির খবর</a><a href="/quiz/">আজকের কুইজ</a><a href="/gk/">ছবি দিয়ে জিকে</a><a href="/pyq/">পরীক্ষা বিশ্লেষণ</a><a href="/games/">ফ্রি গেম</a><a href="/map/">ম্যাপ স্টাডি</a><a href="/current-affairs/monthly/">মাসিক কারেন্ট অ্যাফেয়ার্স</a><a href="/free/">ফ্রি PDF</a><a href="/about/">আমাদের কথা</a></div>
 <div><h4>পরীক্ষা</h4><a href="/store/#brahma">🔥 ব্রহ্মাস্ত্র</a><a href="/store/#clerk">WBPSC Clerkship</a><a href="/store/#ido">WBPSC IDO</a><a href="/store/#rail">রেল গ্রুপ-D ও NTPC</a><a href="/store/#police">WBP / KP কনস্টেবল</a></div>
 <div><h4>আমাদের সঙ্গে থাকুন</h4><a href="{TG}" target="_blank" rel="noopener">Telegram চ্যানেল</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a><a href="{BLOG}" target="_blank" rel="noopener">ব্লগ</a><a href="{STORE}" target="_blank" rel="noopener">Topmate দোকান</a></div>
 </div>
@@ -823,7 +823,9 @@ def main():
     write("notes/index.html", page_notes_index(notes))
     for n in notes: write(f"notes/{n['slug']}/index.html", page_note(n, notes))
     write("feed.xml", rss(notes))
-    import games, pyq, extra, pyq_analysis, mocktest
+    import games, pyq, extra, pyq_analysis, mocktest, mapstudy
+    map_pages = mapstudy.pages(head, header, FOOT, breadcrumb, tg_band, bn, quiz_html, BASE)
+    for p, html in map_pages.items(): write(p, html)
     mock_pages = mocktest.pages(head, header, FOOT, breadcrumb, BASE)
     for p, html in mock_pages.items(): write(p, html)
     md = os.path.join(HERE, "mockdata")
@@ -853,6 +855,7 @@ def main():
     urls = [("/", "1.0", "daily", D_ALL), ("/store/", "0.9", "daily", ""), ("/notes/", "0.9", "daily", D_ALL), ("/current-affairs/", "0.9", "daily", D_CA), ("/jobs/", "0.9", "daily", D_JOB), ("/free/", "0.8", "weekly", ""), ("/about/", "0.4", "monthly", "")]
     urls += [(f"/notes/{n['slug']}/", "0.8", "monthly", n.get("updated", n["date"])) for n in notes]
     urls += [("/games/", "0.9", "weekly", ""), ("/pyq/", "0.9", "weekly", ""), ("/gk/", "0.9", "daily", D_GK), ("/quiz/", "0.9", "daily", D_GK), ("/current-affairs/monthly/", "0.9", "monthly", "")]
+    urls += [("/" + p[:-len("index.html")], "0.9" if p == "map/index.html" else "0.8", "monthly", "") for p in map_pages]
     urls += [("/" + p[:-len("index.html")], "0.9", "weekly", "") for p in an_pages]
     urls += [("/" + p[:-len("index.html")], "0.8", "weekly", "") for p in list(games.pages(head, header, FOOT, breadcrumb, tg_band, BASE)) + list(pyq.pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY)) + list(extra_pages) if p.count("/") > 1 and p.endswith("index.html") and p not in ("games/index.html", "pyq/index.html", "gk/index.html", "quiz/index.html", "current-affairs/monthly/index.html")]
     urls += [("/" + p[:-len("index.html")], "0.9" if p.count("/") < 3 else "0.7", "weekly", "") for p, html in mock_pages.items() if 'content="noindex' not in html]
