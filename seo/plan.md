@@ -23,7 +23,7 @@
 WebSearch-এ দেখা: এগুলোর বাংলা ফল মূলত Testbook-এর এক-প্রশ্নের পাতা, লগইন-বন্ধ Unacademy ক্লাস, বা ইংরেজি লেখা — এক জায়গায় পুরো বাংলা ব্যাখ্যা নেই। **WBPSC Clerkship Part-I ২৬–২৭ ডিসেম্বর, তাই ১১–১৩ আগে নিন** (সঙ্গে ওপরের লাভ-ক্ষতি, অনুপাত, গড়)।
 
 11. **নেগেটিভ মার্কিং হিসাব — কটা প্রশ্ন আন্দাজে দেওয়া লাভের (অঙ্ক কষে, সারণিসহ)** — Clerkship (¼), রেল (⅓), SSC GD, WBP · slug `negative-marking-calculation-guess-strategy` · cat `clerk` · ফল প্রায় সব NEET/ব্যাংকের, ইংরেজিতে। `/mock/`-এর প্যাকে লিংক; প্রতিটা পরীক্ষার কাটার হার বিজ্ঞপ্তিতে মিলিয়ে।
-12. **ট্রেন, প্ল্যাটফর্ম, নৌকা ও স্রোত — সূত্র ও শর্টকাট** — Clerkship, WBP, রেল · slug `train-platform-boat-stream-formula` · cat `clerk` · শুধু ভিডিও ক্লাস আর একটা করে প্রশ্নের পাতা পাওয়া যায়।
+12. [হয়েছে 2026-12-11 → /notes/train-platform-boat-stream-formula/] **ট্রেন, প্ল্যাটফর্ম, নৌকা ও স্রোত — সূত্র ও শর্টকাট** — Clerkship, WBP, রেল · slug `train-platform-boat-stream-formula` · cat `clerk` · শুধু ভিডিও ক্লাস আর একটা করে প্রশ্নের পাতা পাওয়া যায়।
 13. **Voice Change ও Narration — নিয়ম বাংলায়, আগে আসা ধাঁচে** — Clerkship ইংরেজি (মকে ৩–৪টা করে) · slug `voice-change-narration-rules-bengali` · cat `clerk` · Subject-Verb আর Preposition পাতার সঙ্গে পরস্পর লিংক।
 14. **সংবিধানের গুরুত্বপূর্ণ সংশোধনী — সাল, কী বদলাল (সারণি: ১ম, ৭ম, ৪২তম, ৪৪তম, ৫২তম, ৬১তম, ৭৩–৭৪তম, ৮৬তম, ১০১তম, ১০৩তম …)** — WBPSC, WBP · slug `constitution-amendments-table-bengali` · cat `gk` · subject `সংবিধান` · legislative.gov.in/indiacode-এ যাচাই।
 15. [হয়েছে 2026-12-10 → /map/wb-parks/-এ আছে; আলাদা লেখা লাগবে না] **পশ্চিমবঙ্গের জাতীয় উদ্যান, অভয়ারণ্য ও রামসার — কোন জেলায়, কী প্রাণী** — WBP/KP, WBPSC · slug `west-bengal-national-parks-sanctuaries-districts` · cat `gk` · subject `পশ্চিমবঙ্গ` · বাংলায় জেলাসহ তালিকা প্রায় নেই; wbforest.gov.in-এ যাচাই।
@@ -36,7 +36,7 @@ WebSearch-এ দেখা: ১৮, ১৯, ২১, ২২-এর বাংল�
 
 18. **ল.সা.গু-গ.সা.গু ও বিভাজ্যতার নিয়ম — ঘণ্টা, টাইলস, সৈন্য সাজানোর অঙ্ক** — Clerkship, রেল · slug `lcm-hcf-divisibility-rules-shortcut` · cat `clerk` · আমাদের ৫টা ফ্রি মকেই ১১টা প্রশ্ন।
 19. **One-word Substitution ও Idiom — বাংলা মানেসহ ৫০টা** — Clerkship ইংরেজি · slug `one-word-substitution-idioms-bengali` · cat `clerk` · নিজের বাক্যে উদাহরণ।
-20. **ভারতের গিরিপথ — কোন রাজ্যে, কোন দুই জায়গা জোড়ে, মনে রাখার কৌশল** — রেল, WBP, SSC GD · slug `india-mountain-passes-state-list` · cat `gk` · subject `ভূগোল` · `/map/india-mountains/`-এ পরস্পর লিংক; উচ্চতা পরস্পরবিরোধী হলে বাদ।
+20. [হয়েছে 2026-12-11 → /notes/india-mountain-passes-state-list/] **ভারতের গিরিপথ — কোন রাজ্যে, কোন দুই জায়গা জোড়ে, মনে রাখার কৌশল** — রেল, WBP, SSC GD · slug `india-mountain-passes-state-list` · cat `gk` · subject `ভূগোল` · `/map/india-mountains/`-এ পরস্পর লিংক; উচ্চতা পরস্পরবিরোধী হলে বাদ।
 21. **Clerkship Part-II: রিপোর্ট, সারাংশ, অনুবাদ — ধরন ও নিজের লেখা নমুনা** — slug `clerkship-part-2-report-precis-translation` · cat `clerk` · Part-I-এর পরেই খোঁজ বাড়বে (২৮ ডিসে থেকে)।
 22. **সংখ্যাশ্রেণি ও কোডিং-ডিকোডিং — ধরন চেনার নিয়ম** — WBP, রেল, SSC GD · slug `number-series-coding-decoding-tricks` · cat `clerk`।
 23. **সারনাথ — বুদ্ধের প্রথম উপদেশ, অশোক স্তম্ভ, ভারতের ৪৫তম UNESCO স্থান (২০২৬)** — সব পরীক্ষা · slug `sarnath-45th-unesco-world-heritage-india` · cat `gk` · subject `ইতিহাস` · unesco.org দেখে; `/map/india-unesco/`-এ লিংক।
