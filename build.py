@@ -12,7 +12,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "dist")
 
 # Products that are already visible on Topmate get their own link; the rest open the store.
-HIDDEN = {2451891, 2451899, 2450231, 2450243, 2448503, 2448512}  # এখনো Topmate-এ Hidden — এগুলোর বোতাম দোকানের মূল পাতায় যায় (০৯.১২.২০২৬: ব্রহ্মাস্ত্র সিরিজ দোকানে দেখা যাচ্ছে, তাই তালিকা থেকে সরানো)
+HIDDEN = {2453659, 2453665, 2450243, 2448503, 2448512}  # এখনো Topmate-এ Hidden — এগুলোর বোতাম দোকানের মূল পাতায় যায় (০৯.১২.২০২৬: ব্রহ্মাস্ত্র সিরিজ দোকানে দেখা যাচ্ছে, তাই তালিকা থেকে সরানো)
 
 def link(pid):
     return STORE if pid in HIDDEN else f"{STORE}/{pid}"
@@ -72,6 +72,8 @@ PRODUCTS = [
          pts=["১৬ পাতা, ১২টি নিয়ম বাংলায়", "৬৪টি MCQ", "ভুল খোঁজার প্রশ্নের কৌশল"], price=29),
     dict(id=2438548, free=2438550, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="মিশ্রণ ও অ্যালিগেশন (Mixture & Alligation)",
          pts=["১৭ পাতা, ৪৫+ সমাধান করা উদাহরণ", "৬৪টি MCQ", "আড়াআড়ি নিয়ম, বারবার প্রতিস্থাপন"], price=29),
+    dict(id=2453659, free=2453665, cat="clerk", exam="WBPSC Clerkship · WBP/KP · রেল · অঙ্ক", title="লাভ-ক্ষতি (Profit & Loss) — ছাড়, ভুল ওজন, শর্টকাটসহ",
+         pts=["১৭ পাতার নোট, ২৩টি সমাধান করা উদাহরণ", "৬৪টি MCQ — উত্তর ও ব্যাখ্যাসহ", "৪টি পরীক্ষার ফাঁদ + রিভিশন বক্স"], price=29, badge="নতুন"),
     dict(id=2451891, free=2451899, cat="clerk", exam="WBPSC Clerkship · WBP/KP · রেল · অঙ্ক", title="সময়-দূরত্ব, ট্রেন ও নৌকা-স্রোত",
          pts=["১৬ পাতার PDF, ৯টা অধ্যায়, ২৩টা সমাধান করা উদাহরণ", "৬৪টি MCQ, উত্তর ও ব্যাখ্যাসহ", "খুঁটি-প্ল্যাটফর্ম ও নৌকার শর্টকাট, সব সূত্র এক পাতায়"], price=29, badge="নতুন"),
     dict(id=2440171, free=2440176, cat="clerk", exam="WBPSC Clerkship · অঙ্ক", title="সময় ও কার্য, নল ও চৌবাচ্চা",
