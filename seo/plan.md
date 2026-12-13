@@ -41,3 +41,14 @@ WebSearch-এ দেখা: ১৮, ১৯, ২১, ২২-এর বাংল�
 22. **সংখ্যাশ্রেণি ও কোডিং-ডিকোডিং — ধরন চেনার নিয়ম** — WBP, রেল, SSC GD · slug `number-series-coding-decoding-tricks` · cat `clerk`।
 23. **সারনাথ — বুদ্ধের প্রথম উপদেশ, অশোক স্তম্ভ, ভারতের ৪৫তম UNESCO স্থান (২০২৬)** — সব পরীক্ষা · slug `sarnath-45th-unesco-world-heritage-india` · cat `gk` · subject `ইতিহাস` · unesco.org দেখে; `/map/india-unesco/`-এ লিংক।
 24. **Clerkship Part-I ২০২৬ প্রশ্ন বিশ্লেষণ** — পরীক্ষার পরে (২৭–২৮ ডিসে) · `content/pyq-analysis/wbpsc-clerkship.json`-এ নতুন সাল · আসল প্রশ্ন হাতে পেলে তবেই।
+
+## ১৩ ডিসেম্বর ২০২৬-এ যোগ
+
+WebSearch-এ দেখা: নদী, সময়-কাজ, সরল-চক্রবৃদ্ধি সুদ আমাদের আছে (আবার নয়)। নিচের বিষয়গুলোর বাংলা ফল মূলত বাংলাদেশের সাইট (sattacademy), Testbook-এর এক-প্রশ্নের পাতা বা ইংরেজি লেখা; পশ্চিমবঙ্গের পরীক্ষার চোখে সাজানো পুরো বাংলা লেখা চোখে পড়েনি।
+
+25. **বাংলার নবজাগরণ — সংস্কারক, প্রতিষ্ঠান, সাল (কালানুক্রমিক সারণি + ফ্লোচার্ট)** — WBPSC Misc, Clerkship, WBP · slug `bengal-renaissance-reformers-institutions-table` · cat `gk` · রামমোহন, ডিরোজিও, বিদ্যাসাগর, অক্ষয়কুমার, রামকৃষ্ণ-বিবেকানন্দ; হিন্দু কলেজ, এশিয়াটিক সোসাইটি, ব্রাহ্ম সমাজ। পলাশি-বক্সার পাতার সঙ্গে পরস্পর লিংক। সাল নিজে মিলিয়ে নেবে (সরকারি/বিশ্ববিদ্যালয়ের সূত্র)।
+26. **চক্রবৃদ্ধি সুদ — অর্ধবার্ষিক/ত্রৈমাসিক হিসাব ও সরল-চক্রবৃদ্ধির পার্থক্যের শর্টকাট** — Clerkship, WBP, রেল · slug `compound-interest-half-yearly-difference-shortcut` · cat `clerk` · আমাদের `simple-compound-interest-formula`-এ অর্ধবার্ষিক/ত্রৈমাসিক নেই (০ বার), তাই এটা তার পরের ধাপ; ২ ও ৩ বছরের পার্থক্যের সূত্র, সারণি।
+27. **পশ্চিমবঙ্গের সংস্কারক ও সংস্থা: কে কোন সংস্থা/পত্রিকা গড়েছেন (MCQ-সহ)** — WBPSC Misc, WBP · slug `bengal-journals-institutions-founders-mcq` · cat `gk` · ২৫-এর পরে; সংবাদ-সাময়িকপত্র (সংবাদ কৌমুদী, তত্ত্ববোধিনী, বঙ্গদর্শন…) ও প্রতিষ্ঠাতা।
+28. **সময় ও দূরত্ব — গড় গতিবেগ, আপেক্ষিক গতি, দেখা-যাওয়া ধাঁচের অঙ্ক** — রেল, SSC GD, WBP · slug `time-distance-average-speed-relative-shortcut` · cat `clerk` · `train-platform-boat-stream-formula`-এর সঙ্গে জোড়া, কিন্তু আলাদা (ট্রেন-নৌকা বাদে সাধারণ গতি)।
+29. **RRB গ্রুপ ডি-র পর কী: PET (শারীরিক পরীক্ষা), নথি যাচাই, মেডিক্যাল — ধাপে ধাপে** — রেল · slug `rrb-group-d-pet-document-verification-medical-steps` · cat `rail` · ১২ নভেম্বর ২০২৬-এর CBT ফলের পর এই খোঁজ বাড়ছে; PET-এর তারিখ ঘোষণা না হলে তারিখ বানাবে না, শুধু নিয়ম (RRB-র নিজের বিজ্ঞপ্তি থেকে মিলিয়ে)।
+30. **SSC GD নতুন বিজ্ঞপ্তি এলে: যোগ্যতা, শারীরিক মাপ (PST/PET), আবেদনের ধাপ** — SSC GD · slug `ssc-gd-eligibility-pst-pet-application-steps` · cat `police` · শুধু অফিসিয়াল বিজ্ঞপ্তি বেরোলে (ssc.gov.in থেকে মিলিয়ে); আগে নয়।

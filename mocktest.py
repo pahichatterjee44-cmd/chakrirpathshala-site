@@ -166,6 +166,11 @@ def pages(head0, header, FOOT, breadcrumb, BASE="https://chakrirpathshala.in"):
                 desc = f"{t['title']} — {bn(t.get('q', d['q']))} প্রশ্ন, {bn(d['dur'])} মিনিটের অনলাইন টেস্ট, প্রতিটা প্রশ্নের বাংলায় ব্যাখ্যা।"
             hh = head(title, desc, f"/mock/{s}/{n}/", [breadcrumb([("হোম", "/"), ("মক টেস্ট", "/mock/"), (d["name"], f"/mock/{s}/"), (t["title"], f"/mock/{s}/{n}/")])])
             below = ""
+            sib = ""
+            if tc:
+                others = [x for x in tests if x["n"] <= d["free"] and x["n"] != n]
+                if others:
+                    sib = "<p><b>এই প্যাকের অন্য ফ্রি টেস্ট:</b> " + " · ".join(f'<a href="/mock/{s}/{x["n"]}/">{x["title"]}</a>' for x in others) + "</p>"
             if tc:
                 rows = "".join(f"<tr><td><b>{nm}</b></td><td>{bn(cn)}</td><td>" + ", ".join(f"{a} ({bn(b)})" for a, b in c[:6]) + "</td></tr>" for nm, cn, c in topic_counts(tc))
                 qs = ""
@@ -176,7 +181,7 @@ def pages(head0, header, FOOT, breadcrumb, BASE="https://chakrirpathshala.in"):
 <section><div class="wrap"><article class="prose"><h2>এই টেস্টে কোন অধ্যায় থেকে কত প্রশ্ন</h2>
 <table><tr><th>বিভাগ</th><th>প্রশ্ন</th><th>বেশি প্রশ্নের অধ্যায়</th></tr>{rows}</table><p>{d['marking']}</p>
 <h2>{t['title']} — নমুনা প্রশ্ন ও ব্যাখ্যা</h2><p>আগে ওপরের টেস্টটা দিয়ে নিন, তারপর এখানে মিলিয়ে দেখুন।</p>{qs}
-<h2>সঙ্গে পড়ুন</h2><p>{pack_links(s, P)}</p></article></div></section>"""
+<h2>সঙ্গে পড়ুন</h2>{sib}<p>{pack_links(s, P)}</p></article></div></section>"""
             page = hh + header("/mock/") + f"""
 <section class="mk-sec"><div class="wrap"><div class="crumb mk-crumb"><a href="/">হোম</a> › <a href="/mock/">মক টেস্ট</a> › <a href="/mock/{s}/">{d['name']}</a> › {t['title']}</div>
 <h1 style="font-size:clamp(20px,3vw,28px);margin:0 0 14px">{t['title']} — {'ফ্রি অনলাইন টেস্ট' if free else 'অনলাইন টেস্ট'}</h1>

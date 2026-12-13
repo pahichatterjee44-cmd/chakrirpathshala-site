@@ -121,6 +121,24 @@ EXAMS = [
                ("Adda247 — SSC GD Exam Pattern 2026", "https://www.adda247.com/ssc-gd/exam-pattern")]),
 ]
 
+# ───── সর্বশেষ অবস্থা (১৩ ডিসে ২০২৬ যাচাই): status = পাতার শুরুতে সরাসরি উত্তর, faq_extra = অতিরিক্ত প্রশ্নোত্তর ─────
+for _e in EXAMS:
+    if _e["slug"] == "rrb-group-d":
+        _e.update(checked="2026-12-13",
+            status="<b>সর্বশেষ অবস্থা:</b> RRB গ্রুপ ডি (CEN 09/2025, ২২,১৯৫টি লেভেল-১ পদ)-এর CBT হয়েছে ৩ থেকে ২৫ আগস্ট ২০২৬, ফল বেরিয়েছে ১২ নভেম্বর ২০২৬ (জোন ধরে PDF আর স্কোরকার্ড RRB-র আঞ্চলিক সাইটে)। পরের ধাপ শারীরিক পরীক্ষা (PET), তারপর নথি যাচাই ও মেডিক্যাল; PET-এর তারিখ আমরা যে সূত্রগুলো দেখেছি তাতে এখনো ঘোষিত নয়, RRB-র সাইটে দেখুন।",
+            last="কম্পিউটারে (CBT) একাধিক শিফটে পরীক্ষা। সর্বশেষ বিজ্ঞপ্তি CEN 09/2025, ২২,১৯৫টি লেভেল-১ পদ; CBT ৩–২৫ আগস্ট ২০২৬-এ হয়ে গেছে।",
+            faq_extra=[("RRB গ্রুপ ডি CEN 09/2025-এর ফল কবে বেরিয়েছে?", "CBT-র ফল ১২ নভেম্বর ২০২৬-এ ঘোষণা হয়েছে বলে FreeJobAlert ও অন্য সূত্রে পাওয়া গেছে; জোন ধরে আলাদা PDF আর স্কোরকার্ড আপনার RRB-র সাইটে।"),
+                       ("RRB গ্রুপ ডি-র পাশ নম্বর (ন্যূনতম) কত?", "CBT-তে অসংরক্ষিত ও EWS-এর জন্য ৪০%, OBC (নন-ক্রিমি লেয়ার), SC ও ST-র জন্য ৩০%; PwBD প্রার্থীদের ২ নম্বর পর্যন্ত ছাড় থাকতে পারে। কাট-অফ জোনভেদে আলাদা, তাই নিজের RRB-র তালিকা দেখুন।"),
+                       ("RRB গ্রুপ ডি-র CBT-র পর কী কী ধাপ?", "শারীরিক দক্ষতা পরীক্ষা (PET), নথি যাচাই ও মেডিক্যাল। PET-এর তারিখ ঘোষণা হলে RRB-র সাইটে, SMS ও ইমেইলে জানানো হবে।")])
+        _e["sources"] = _e["sources"] + [("FreeJobAlert — RRB Group D CEN 09/2025 ফল ও স্কোরকার্ড", "https://www.freejobalert.com/articles/rrb-group-d-cen-09-2025-result-2026-3068505"),
+                                         ("Shiksha — RRB Group D ২০২৬ (CBT ৩–২৫ আগস্ট, ফল প্রকাশিত)", "https://www.shiksha.com/exams/rrb-group-d-exam")]
+    if _e["slug"] == "ssc-gd":
+        _e.update(checked="2026-12-13",
+            status="<b>সর্বশেষ অবস্থা:</b> SSC GD-র পরের চক্রের (২০২৭) অফিসিয়াল বিজ্ঞপ্তি বেরিয়েছে কিনা আমরা নিশ্চিত সূত্রে মেলাতে পারিনি। অক্টোবর ২০২৬-এর একটা খবরে SSC-র ক্যালেন্ডার ধরে বিজ্ঞপ্তি আসার কথা বলা হয়েছিল, পরীক্ষা পরিকল্পিত ২০২৭-এর জানুয়ারি–মার্চে, আর ৪৫,০০০-এর বেশি পদ 'প্রত্যাশিত' — এগুলো অনুমান, ঘোষণা নয়। আবেদনের আগে ssc.gov.in-এ বিজ্ঞপ্তি দেখে নিন।",
+            faq_extra=[("SSC GD-র নতুন বিজ্ঞপ্তি কবে বেরোবে?", "আমরা যে সূত্রগুলো দেখেছি (অক্টোবর ২০২৬ পর্যন্ত) সবই SSC-র ক্যালেন্ডার ধরে অনুমান করছে, অফিসিয়াল তারিখ নয়। সঠিক তারিখ ও পদসংখ্যা ssc.gov.in-এর বিজ্ঞপ্তিতেই পাবেন।")])
+        _e["sources"] = _e["sources"] + [("Daily Jagran — SSC GD 2027 (১৯ অক্টোবর ২০২৬, অনুমানভিত্তিক)", "https://www.thedailyjagran.com/education/news/ssc-gd-recruitment-2027-ssc-to-release-gd-constable-notification-likely-to-be-out-soon-check-exam-date-eligibility-and-application-process-10333212")]
+
+
 COLORS = ["#ff7a1a", "#12b5a5", "#5b6cff", "#ff4d6d", "#ffb020", "#8b5cf6", "#22c55e", "#0ea5e9"]
 
 
@@ -206,7 +224,7 @@ CLERK_QA = [
 
 def qa_list(e):
     if e.get("extra") == "clerkship": return CLERK_QA
-    return [(f"{e['name']} পরীক্ষায় কতগুলো প্রশ্ন থাকে?", f"{bnum(e['qs'])}টি প্রশ্ন, মোট {bnum(e['marks'])} নম্বর, সময় {e['time']}।"),
+    return e.get("faq_extra", []) + [(f"{e['name']} পরীক্ষায় কতগুলো প্রশ্ন থাকে?", f"{bnum(e['qs'])}টি প্রশ্ন, মোট {bnum(e['marks'])} নম্বর, সময় {e['time']}।"),
             (f"{e['name']} পরীক্ষায় নেগেটিভ মার্কিং আছে?", e["neg"] + "।"),
             (f"{e['name']} পরীক্ষায় কোন বিষয়ে কত নম্বর?", "; ".join(f"{n}: {bnum(m)}" for n, m in e["sections"]) + "।")]
 
@@ -296,6 +314,7 @@ def pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY):
         anbox = (pyq_analysis.CSS + pyq_analysis.summary_box(an, bn)) if an else '<div class="an-hl" style="background:#f5f6fb;border-radius:18px;padding:14px 18px"><b>📊 আসল প্রশ্নপত্র ধরে সাব-টপিক বিশ্লেষণ</b> — এই পরীক্ষার জন্য তৈরি হচ্ছে, শিগগিরই যোগ হবে।</div>'
         body = f"""
 {clerkship_top() if clk else ""}
+{('<div class="an-hl" style="background:#fff7ea;border-radius:18px;padding:14px 18px;margin:0 0 14px">'+e['status']+'</div>') if e.get('status') else ''}
 <p class="lead2">{e['full']} — এক নজরে পুরো ছবি। {e['last']}</p>
 {anbox}
 <div class="pgrid"><div><b>{bn(e['qs'])}</b>প্রশ্ন</div><div><b>{bn(e['marks'])}</b>মোট নম্বর</div><div><b>{e['time']}</b>সময়</div><div><b style="font-size:1rem">{e['neg']}</b>নেগেটিভ</div></div>

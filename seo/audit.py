@@ -85,7 +85,7 @@ def main():
         for loc in re.findall(r"<loc>(.*?)</loc>", open(smf, encoding="utf-8").read()):
             sm.add(urlparse(loc).path or "/")
     issues = {k: [] for k in ["title_len", "desc_len", "h1", "canonical", "broken_links", "img_noalt",
-                              "not_in_sitemap", "bad_jsonld", "thin_lt300", "orphan", "noindex"]}
+                              "not_in_sitemap", "bad_jsonld", "thin_lt300", "orphan", "weak_inbound_le2", "dup_title", "dup_desc", "noindex"]}
     inbound = {k: 0 for k in pages}
     ld_types = {}
     for pth, p in pages.items():
@@ -121,6 +121,16 @@ def main():
     for k, v in inbound.items():
         if v == 0 and k not in ("/", "/404.html") and not (pages[k].robots and "noindex" in pages[k].robots):
             issues["orphan"].append(k)
+    # ১৩ ডিসে ২০২৬ যোগ: কম ভেতরের লিংক (≤২) আর একই শিরোনাম/বিবরণ
+    for k, v in inbound.items():
+        if 0 < v <= 2 and k != "/404.html" and not (pages[k].robots and "noindex" in pages[k].robots):
+            issues["weak_inbound_le2"].append(f"{k} ({v})")
+    seen_t, seen_d = {}, {}
+    for pth, p in pages.items():
+        if p.robots and "noindex" in p.robots: continue
+        seen_t.setdefault((p.title or "").strip(), []).append(pth); seen_d.setdefault((p.desc or "").strip(), []).append(pth)
+    issues["dup_title"] = [f"{v}" for t, v in seen_t.items() if len(v) > 1 and pth != "/404.html"]
+    issues["dup_desc"] = [f"{v}" for t, v in seen_d.items() if len(v) > 1]
     summary = {"pages": len(pages), "sitemap_urls": len(sm), **{k: len(v) for k, v in issues.items()},
                "jsonld_types": ld_types}
     print(json.dumps(summary, ensure_ascii=False))
