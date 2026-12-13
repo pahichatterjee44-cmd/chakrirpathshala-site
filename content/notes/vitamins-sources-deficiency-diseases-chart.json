@@ -1,0 +1,147 @@
+{
+ "slug": "vitamins-sources-deficiency-diseases-chart",
+ "date": "2026-12-13",
+ "order": 5,
+ "cat": "gk",
+ "subject": "বিজ্ঞান",
+ "exam": "বিজ্ঞান · ছবি দিয়ে জিকে",
+ "product_id": 2448867,
+ "title": "ভিটামিন — উৎস ও অভাবজনিত রোগ এক ছবিতে, মনে রাখার কৌশল ও ১০টি MCQ",
+ "seo_title": "ভিটামিনের উৎস ও অভাবজনিত রোগ — ছবি, সারণি ও MCQ বাংলায়",
+ "desc": "ভিটামিন A, B, C, D, E, K — উৎস, রাসায়নিক নাম আর অভাবজনিত রোগ এক ছবিতে; ফ্যাটে ও জলে দ্রবণীয় ভাগ, মনে রাখার কৌশল ও রেল-WBP-র ধাঁচে ১০টা MCQ।",
+ "intro": "রেল, SSC GD, WBP আর ক্লার্কশিপের জীববিজ্ঞানে প্রায় প্রতিবার আসে ‘কোন রোগ কোন ভিটামিনের অভাবে’। আজ <b>ভিটামিনের নাম, উৎস আর রোগ — সব এক ছবিতে</b>, সঙ্গে মনে রাখার ছোট কৌশল।",
+ "sections": [
+  {
+   "h": "এক ছবিতে ভিটামিন",
+   "html": "<div class=\"dgm\"><svg viewBox=\"0 0 460 852\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"ভিটামিনের উৎস ও অভাবজনিত রোগ\"><rect width=\"460\" height=\"852\" rx=\"16\" fill=\"#f8fafc\"/><rect x=\"20\" y=\"14\" width=\"420\" height=\"56\" rx=\"12\" fill=\"#0f172a\"/><text x=\"230\" y=\"38\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">ভিটামিন — উৎস ও অভাবজনিত রোগ</text><text x=\"230\" y=\"58\" font-size=\"12.5\" font-weight=\"400\" fill=\"#cbd5e1\" text-anchor=\"middle\">ফ্যাটে দ্রবণীয় ও জলে দ্রবণীয়</text><rect x=\"14\" y=\"84\" width=\"432\" height=\"304\" rx=\"12\" fill=\"#fffbeb\" stroke=\"#b45309\" stroke-width=\"1.5\"/><rect x=\"14\" y=\"84\" width=\"432\" height=\"28\" rx=\"12\" fill=\"#b45309\"/><text x=\"230\" y=\"103\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">ফ্যাটে দ্রবণীয়: A · D · E · K</text><rect x=\"24\" y=\"120\" width=\"412\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#b45309\" stroke-width=\"1\"/><text x=\"34\" y=\"138\" font-size=\"15.5\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"start\">ভিটামিন A (রেটিনল)</text><text x=\"34\" y=\"156\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">গাজর, কলিজা, ডিমের কুসুম, পেঁপে</text><text x=\"34\" y=\"173\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">অভাবে: রাতকানা</text><rect x=\"24\" y=\"186\" width=\"412\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#b45309\" stroke-width=\"1\"/><text x=\"34\" y=\"204\" font-size=\"15.5\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"start\">ভিটামিন D (ক্যালসিফেরল)</text><text x=\"34\" y=\"222\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">সূর্যালোক, মাছের তেল, ডিম</text><text x=\"34\" y=\"239\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">অভাবে: রিকেটস (শিশু), অস্টিওম্যালেসিয়া</text><rect x=\"24\" y=\"252\" width=\"412\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#b45309\" stroke-width=\"1\"/><text x=\"34\" y=\"270\" font-size=\"15.5\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"start\">ভিটামিন E (টোকোফেরল)</text><text x=\"34\" y=\"288\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">উদ্ভিজ্জ তেল, বাদাম</text><text x=\"34\" y=\"305\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">অভাবে: প্রজনন ক্ষমতা কমে</text><rect x=\"24\" y=\"318\" width=\"412\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#b45309\" stroke-width=\"1\"/><text x=\"34\" y=\"336\" font-size=\"15.5\" font-weight=\"700\" fill=\"#b45309\" text-anchor=\"start\">ভিটামিন K (ফাইলোকুইনোন)</text><text x=\"34\" y=\"354\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">সবুজ শাকসবজি</text><text x=\"34\" y=\"371\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">অভাবে: রক্ত জমাট বাঁধে না</text><rect x=\"14\" y=\"402\" width=\"432\" height=\"436\" rx=\"12\" fill=\"#eff6ff\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><rect x=\"14\" y=\"402\" width=\"432\" height=\"28\" rx=\"12\" fill=\"#1d4ed8\"/><text x=\"230\" y=\"421\" font-size=\"16\" font-weight=\"700\" fill=\"#fff\" text-anchor=\"middle\">জলে দ্রবণীয়: B-কমপ্লেক্স ও C</text><rect x=\"24\" y=\"438\" width=\"412\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1\"/><text x=\"34\" y=\"456\" font-size=\"15.5\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"start\">ভিটামিন B১ (থায়ামিন)</text><text x=\"34\" y=\"474\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">ঢেঁকিছাঁটা চাল, ডাল</text><text x=\"34\" y=\"491\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">অভাবে: বেরিবেরি</text><rect x=\"24\" y=\"504\" width=\"412\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1\"/><text x=\"34\" y=\"522\" font-size=\"15.5\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"start\">ভিটামিন B২ (রিবোফ্লাভিন)</text><text x=\"34\" y=\"540\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">দুধ, ডিম</text><text x=\"34\" y=\"557\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">অভাবে: ঠোঁটের কোণে ঘা</text><rect x=\"24\" y=\"570\" width=\"412\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1\"/><text x=\"34\" y=\"588\" font-size=\"15.5\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"start\">ভিটামিন B৩ (নায়াসিন)</text><text x=\"34\" y=\"606\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">মাংস, মাছ</text><text x=\"34\" y=\"623\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">অভাবে: পেলাগ্রা</text><rect x=\"24\" y=\"636\" width=\"412\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1\"/><text x=\"34\" y=\"654\" font-size=\"15.5\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"start\">ভিটামিন B৯ (ফলিক অ্যাসিড)</text><text x=\"34\" y=\"672\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">সবুজ শাক</text><text x=\"34\" y=\"689\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">অভাবে: রক্তাল্পতা</text><rect x=\"24\" y=\"702\" width=\"412\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1\"/><text x=\"34\" y=\"720\" font-size=\"15.5\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"start\">ভিটামিন B১২ (সায়ানোকোবালামিন)</text><text x=\"34\" y=\"738\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">মাছ, মাংস, দুধ — কোবাল্ট আছে</text><text x=\"34\" y=\"755\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">অভাবে: পার্নিশিয়াস অ্যানিমিয়া</text><rect x=\"24\" y=\"768\" width=\"412\" height=\"60\" rx=\"8\" fill=\"#fff\" stroke=\"#1d4ed8\" stroke-width=\"1\"/><text x=\"34\" y=\"786\" font-size=\"15.5\" font-weight=\"700\" fill=\"#1d4ed8\" text-anchor=\"start\">ভিটামিন C (অ্যাসকরবিক অ্যাসিড)</text><text x=\"34\" y=\"804\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">লেবু, আমলকী, কমলা</text><text x=\"34\" y=\"821\" font-size=\"13.5\" font-weight=\"400\" fill=\"#334155\" text-anchor=\"start\">অভাবে: স্কার্ভি</text></svg></div>"
+  },
+  {
+   "h": "জমে থাকে, না জমে — ভাগটা মনে রাখুন",
+   "html": "<p><b>ফ্যাটে দ্রবণীয়</b> (A, D, E, K) দেহে জমে থাকে — বেশি খেলে ক্ষতি; <b>জলে দ্রবণীয়</b> (B-কমপ্লেক্স, C) জমে না, রোজ দরকার। ভিটামিন B১২ প্রধানত প্রাণীজ খাবারে মেলে।</p>"
+  },
+  {
+   "h": "আগে যা এসেছে",
+   "html": "<p>আমাদের বিশ্লেষণে <a href=\"/pyq/wbp-constable/prosno-bishleshon/\">WBP কনস্টেবল ২০২৫-এর প্রশ্নপত্রে</a> ‘<b>ভিটামিন D ফ্যাটে দ্রবণীয়</b>’ এসেছিল। ভিটামিনের নাম-রোগ-উৎস জোড়া রেল গ্রুপ ডি, SSC GD আর ক্লার্কশিপের জীববিদ্যা অংশের নিয়মিত প্রশ্ন।</p>"
+  },
+  {
+   "h": "এই অধ্যায় থেকে আর কী আসতে পারে",
+   "html": "<ul><li>‘কোন রোগ কোন ভিটামিনের অভাবে?’ — রাতকানা, বেরিবেরি, পেলাগ্রা, স্কার্ভি, রিকেটস।</li><li>রাসায়নিক নাম — রেটিনল, থায়ামিন, অ্যাসকরবিক অ্যাসিড, ক্যালসিফেরল, টোকোফেরল।</li><li>ধাতু-সম্পর্ক — B১২ ও কোবাল্ট।</li><li>ফ্যাটে বনাম জলে দ্রবণীয় — কোনটা ‘জমে’ থাকে।</li></ul>"
+  },
+  {
+   "h": "মনে রাখার কৌশল",
+   "html": "<div class=\"fbox\"><p><b>ফ্যাটে দ্রবণীয় = ‘ADEK’</b> (এডেক)। রোগের সারি: <b>A-রাতকানা, B১-বেরিবেরি, C-স্কার্ভি, D-রিকেটস, K-রক্ত জমাট</b> — বর্ণমালার ক্রমে।</p></div>"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "কোন ভিটামিনের অভাবে রাতকানা রোগ হয়?",
+   "o": [
+    "ভিটামিন B১",
+    "ভিটামিন A",
+    "ভিটামিন K",
+    "ভিটামিন E"
+   ],
+   "a": 1,
+   "e": "A — রেটিনল; উৎস গাজর, কলিজা।"
+  },
+  {
+   "q": "বেরিবেরি রোগ কোন ভিটামিনের অভাবে?",
+   "o": [
+    "ভিটামিন B১ (থায়ামিন)",
+    "ভিটামিন B১২",
+    "ভিটামিন C",
+    "ভিটামিন D"
+   ],
+   "a": 0,
+   "e": "ঢেঁকিছাঁটা চালে B১ থাকে, কলে-ছাঁটা চালে কমে যায়।"
+  },
+  {
+   "q": "কোন ভিটামিনে ধাতু (কোবাল্ট) থাকে?",
+   "o": [
+    "ভিটামিন C",
+    "ভিটামিন K",
+    "ভিটামিন B১২",
+    "ভিটামিন B৩"
+   ],
+   "a": 2,
+   "e": "B১২ (সায়ানোকোবালামিন)।"
+  },
+  {
+   "q": "রক্ত জমাট বাঁধতে সাহায্য করে কোন ভিটামিন?",
+   "o": [
+    "ভিটামিন A",
+    "ভিটামিন E",
+    "ভিটামিন B২",
+    "ভিটামিন K"
+   ],
+   "a": 3,
+   "e": "K — সবুজ শাকসবজিতে পাওয়া যায়।"
+  },
+  {
+   "q": "পেলাগ্রা রোগ কোন ভিটামিনের অভাবে?",
+   "o": [
+    "ভিটামিন B৩ (নায়াসিন)",
+    "ভিটামিন B১",
+    "ভিটামিন B৬",
+    "ভিটামিন A"
+   ],
+   "a": 0,
+   "e": "ত্বক, ডায়রিয়া ও স্মৃতিভ্রংশ — ‘তিন D’।"
+  },
+  {
+   "q": "ফলিক অ্যাসিড কোন ভিটামিন?",
+   "o": [
+    "ভিটামিন B৭",
+    "ভিটামিন B৯",
+    "ভিটামিন B১২",
+    "ভিটামিন D"
+   ],
+   "a": 1,
+   "e": "অভাবে মেগালোব্লাস্টিক অ্যানিমিয়া; গর্ভাবস্থায় বিশেষ দরকার।"
+  },
+  {
+   "q": "সূর্যালোকে ত্বকে কোন ভিটামিন তৈরি হয়?",
+   "o": [
+    "ভিটামিন C",
+    "ভিটামিন A",
+    "ভিটামিন D",
+    "ভিটামিন B১২"
+   ],
+   "a": 2,
+   "e": "অভাবে রিকেটস।"
+  },
+  {
+   "q": "‘অ্যান্টি-স্টেরিলিটি’ ভিটামিন নামে পরিচিত—",
+   "o": [
+    "ভিটামিন D",
+    "ভিটামিন K",
+    "ভিটামিন A",
+    "ভিটামিন E"
+   ],
+   "a": 3,
+   "e": "E — টোকোফেরল; উদ্ভিজ্জ তেলে থাকে।"
+  },
+  {
+   "q": "নিচের কোনটি জলে দ্রবণীয় ভিটামিন?",
+   "o": [
+    "ভিটামিন C",
+    "ভিটামিন A",
+    "ভিটামিন D",
+    "ভিটামিন K"
+   ],
+   "a": 0,
+   "e": "জলে দ্রবণীয়: B-কমপ্লেক্স ও C — দেহে জমে না।"
+  },
+  {
+   "q": "অ্যাসকরবিক অ্যাসিডের অভাবে কী রোগ হয়?",
+   "o": [
+    "রিকেটস",
+    "স্কার্ভি",
+    "গলগণ্ড",
+    "বেরিবেরি"
+   ],
+   "a": 1,
+   "e": "মাড়ি ফোলা ও রক্ত পড়া; উৎস লেবু, আমলকী।"
+  }
+ ]
+}
