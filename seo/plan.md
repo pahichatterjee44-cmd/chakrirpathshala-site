@@ -7,7 +7,7 @@
 
 ## ৮ ডিসেম্বর ২০২৬-এ যোগ
 
-1. **লাভ-ক্ষতির অঙ্কের সূত্র ও শর্টকাট (বাংলায়)** — WBPSC Clerkship, রেল NTPC · slug `profit-loss-formula-shortcut` · cat `clerk` · product_id: Clerkship অঙ্কের সেট (PRODUCTS-এ দেখে) · ধরন: সূত্র → ক্রয়মূল্য/বিক্রয়মূল্য/ছাড় মিলিয়ে উদাহরণ → ৮–১০ MCQ। বাট্টার পাতা (`/notes/discount-true-banker-discount/`) থেকে লিংক।
+1. [হয়েছে 2026-12-14 → /notes/profit-loss-formula-shortcut/] **লাভ-ক্ষতির অঙ্কের সূত্র ও শর্টকাট (বাংলায়)** — WBPSC Clerkship, রেল NTPC · slug `profit-loss-formula-shortcut` · cat `clerk` · product_id: Clerkship অঙ্কের সেট (PRODUCTS-এ দেখে) · ধরন: সূত্র → ক্রয়মূল্য/বিক্রয়মূল্য/ছাড় মিলিয়ে উদাহরণ → ৮–১০ MCQ। বাট্টার পাতা (`/notes/discount-true-banker-discount/`) থেকে লিংক।
 2. [হয়েছে 2026-12-09 → /notes/percentage-fraction-table-shortcut/] **শতকরা (Percentage) — ভগ্নাংশ-শতকরা সারণি ও শর্টকাট** — Clerkship, WBP, রেল · slug `percentage-fraction-table-shortcut` · cat `clerk` · লাভ-ক্ষতি, সুদ পাতার ভিত্তি; সারণি (১/২ থেকে ১/২০) অবশ্যই।
 3. [হয়েছে 2026-12-09 → /notes/west-bengal-rivers-origin-dams-table/] **পশ্চিমবঙ্গের প্রধান নদী — উৎস, গতিপথ, মোহনা, বাঁধ (সারণি + ম্যাপ-ফ্লোচার্ট)** — WBP/KP, WBPSC · slug `west-bengal-rivers-origin-dams-table` · cat `gk` · subject `পশ্চিমবঙ্গ` · তথ্য পশ্চিমবঙ্গ সরকারের সেচ দপ্তর/রাজ্য পাঠ্যবই দিয়ে যাচাই। `/quiz/west-bengal-gk/` ও `/games/india-map/`-এ লিংক।
 4. [হয়েছে 2026-12-10 → /map/wb-districts/ (ম্যাপের পাতায়); আলাদা লেখা লাগবে না] **পশ্চিমবঙ্গের জেলা ও সদর শহর — কোন জেলা কবে তৈরি (সারণি)** — WBP/KP কনস্টেবল · slug `west-bengal-districts-headquarters-list` · cat `gk` · subject `পশ্চিমবঙ্গ` · জেলার সংখ্যা ও নতুন জেলা wb.gov.in-এ যাচাই (অনিশ্চিত হলে বাদ)।
