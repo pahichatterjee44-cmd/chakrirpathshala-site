@@ -93,3 +93,12 @@
 **বাকি / ব্যবহারকারীর হাতে:** পুরনো pages.dev property থেকে "Change of address" আবার চেষ্টা (Chrome লাগে; ক্লাউড রানে হয় না) — চ্যাটে বলুন। Search Console-এর সংখ্যা ১০ ডিসের পর আর আসেনি — ৯:০৭-এর কাজ Chrome ছাড়া চললে সংখ্যা আসবে না।
 
 **কাল:** Clerkship অ্যাডমিট কার্ড ১৪ ডিসে বেরোলে পাতা হালনাগাদ (psc.wb.gov.in থেকে মিলিয়ে); WBP কনস্টেবল ও রেল NTPC পাতার সর্বশেষ অবস্থা যাচাই; হোমের মোবাইল পাতা ছোট করার প্রস্তাব; কুইজ পাতায় ItemList।
+
+## ১৫ ডিসেম্বর ২০২৬ (Search Console হাতে দেখা — ব্যবহারকারীর অনুরোধে)
+
+**Search Console** (Browser 1, pahichatterjee44@gmail.com, property `https://chakrirpathshala.in/` — URL-prefix; `sc-domain:` নয়): ৭–১৩ ডিসে ক্লিক ১, impression ৫২, গড় অবস্থান ৯.৭। কীওয়ার্ড (সবগুলোতে ক্লিক ০): "রেলের সূত্র" ৩, "মক" ১, "masik current affairs" ১, "wbpsc assistant professor mock test free" ১, "wbpsc police prosecutor free mock test" ১। ইনডেক্স ১১৬, না-ইনডেক্স ৬৫।
+
+**না-ইনডেক্সের কারণ:** ৪৯ = `/mock/.../N/` পেইড মক পাতার ইচ্ছাকৃত noindex (ঠিক আছে); ১৪ = "Crawled - currently not indexed" (mock/wbpsc-misc/4-5, mock/rrb-ntpc/1,4, mock/wbssc-group-d/1, notes/job-news-2026-12-08, notes/current-affairs-2026-12-08, pyq/wbpsc-miscellaneous, pyq/rrb-group-d, current-affairs/2026-12 …); ২ = "Discovered - currently not indexed"। /pyq/wbpsc-clerkship/ ইনডেক্সড।
+
+**করা হয়েছে:** /pyq/rrb-group-d/-এর জন্য "Request indexing" (সফল)। /pyq/wbpsc-miscellaneous/-এর অনুরোধ গেল কিনা নিশ্চিত নয়।
+**মনে রাখার:** Search Console-এ সরাসরি `inspect?id=` লিংক কাজ করে না — ওপরের সার্চ বাক্সে URL লিখে Enter দিতে হয়। Browser 2-তে অন্য জিমেইল (abhisekplkpa) — সেখানে property নেই।
