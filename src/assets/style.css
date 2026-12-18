@@ -378,3 +378,6 @@ main{overflow-x:clip}
 .prose td a{font-weight:600}
 /* লেখার ভেতরের লিংক আগে সাধারণ লেখার মতোই দেখাত — এখন নীল ও দাগ দেওয়া */
 .prose p a:not(.btn):not([class]),.prose li a:not(.btn):not([class]),.prose td a:not(.btn):not([class]){color:#0b57c4;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}
+
+.wafab{position:fixed;right:12px;bottom:70px;z-index:40;background:#25d366;color:#fff;border-radius:999px;padding:10px 14px;font-weight:700;font-size:14px;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.nav a.cta.wa{background:#25d366}

@@ -5,6 +5,7 @@ import json, os, re, shutil, sys, datetime
 BASE = os.environ.get("BASE", "https://chakrirpathshala.in").rstrip("/")
 STORE = "https://topmate.io/chakrirpathshala"
 TG = "https://t.me/ChakrirPathshalaWB"
+WA = "https://wa.me/916295603204?text=%E0%A6%86%E0%A6%AE%E0%A6%BF%20%E0%A6%AB%E0%A7%8D%E0%A6%B0%E0%A6%BF%20%E0%A6%A8%E0%A7%8B%E0%A6%9F%20%E0%A6%9A%E0%A6%BE%E0%A6%87"
 YT = "https://www.youtube.com/@ChakrirPathshalaWB"
 BLOG = "https://chakrirpathshala.blogspot.com"
 TODAY = datetime.date.today().isoformat()
@@ -186,7 +187,7 @@ def head(title, desc, path, extra_ld=None, og_type="website"):
 <link rel="alternate" type="application/rss+xml" title="চাকরির পাঠশালা — ফ্রি পড়া" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=8">
+<link rel="stylesheet" href="/assets/style.css?v=9">
 {lds}
 <!-- Cloudflare Web Analytics (ভিজিটর গোনা — মুছবে না) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "f59d1d53ddcd4371986d5fc4716a10a1"}}'></script>
 </head>
@@ -244,7 +245,7 @@ def header(active):
     return f"""<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="চাকরির পাঠশালা — হোম"><span class="mark">📚</span>চাকরির পাঠশালা</a>
 <button class="burger" aria-label="মেনু" aria-expanded="false">☰</button>
-<nav class="nav" aria-label="প্রধান মেনু">{a}<a class="cta" href="{TG}" target="_blank" rel="noopener">Telegram-এ যোগ দিন</a></nav>
+<nav class="nav" aria-label="প্রধান মেনু">{a}<a class="cta wa" href="{WA}" target="_blank" rel="noopener">WhatsApp-এ ফ্রি নোট</a><a class="cta" href="{TG}" target="_blank" rel="noopener">Telegram-এ যোগ দিন</a></nav>
 </div></header>
 <div class="motiv" role="note"><div class="wrap"><span class="mi">💪</span><b>আজকের অনুপ্রেরণা:</b> {motiv_line()}</div></div>
 <main id="main">
@@ -257,11 +258,12 @@ FOOT = f"""</main>
 <p>পশ্চিমবঙ্গ সরকার ও রেলের চাকরির পরীক্ষার জন্য সহজ বাংলায় নোট আর MCQ — কম দামে, ফ্রি স্যাম্পলসহ।</p></div>
 <div><h4>পাতা</h4><a href="/">হোম</a><a href="/store/">নোটের দোকান</a><a href="/notes/">ফ্রি পড়া ও MCQ</a><a href="/current-affairs/">কারেন্ট অ্যাফেয়ার্স</a><a href="/jobs/">চাকরির খবর</a><a href="/quiz/">আজকের কুইজ</a><a href="/gk/">ছবি দিয়ে জিকে</a><a href="/pyq/">পরীক্ষা বিশ্লেষণ</a><a href="/games/">ফ্রি গেম</a><a href="/typing/">টাইপিং প্র্যাকটিস</a><a href="/map/">ম্যাপ স্টাডি</a><a href="/current-affairs/monthly/">মাসিক কারেন্ট অ্যাফেয়ার্স</a><a href="/free/">ফ্রি PDF</a><a href="/about/">আমাদের কথা</a></div>
 <div><h4>পরীক্ষা</h4><a href="/store/#brahma">🔥 ব্রহ্মাস্ত্র</a><a href="/store/#clerk">WBPSC Clerkship</a><a href="/store/#ido">WBPSC IDO</a><a href="/store/#rail">রেল গ্রুপ-D ও NTPC</a><a href="/store/#police">WBP / KP কনস্টেবল</a></div>
-<div><h4>আমাদের সঙ্গে থাকুন</h4><a href="{TG}" target="_blank" rel="noopener">Telegram চ্যানেল</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a><a href="{BLOG}" target="_blank" rel="noopener">ব্লগ</a><a href="{STORE}" target="_blank" rel="noopener">Topmate দোকান</a></div>
+<div><h4>আমাদের সঙ্গে থাকুন</h4><a href="{WA}" target="_blank" rel="noopener">WhatsApp-এ যোগাযোগ</a><a href="{TG}" target="_blank" rel="noopener">Telegram চ্যানেল</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a><a href="{BLOG}" target="_blank" rel="noopener">ব্লগ</a><a href="{STORE}" target="_blank" rel="noopener">Topmate দোকান</a></div>
 </div>
 <div class="copy">© {bn(datetime.date.today().year)} চাকরির পাঠশালা · সব নোট নিজেদের লেখা · কেনাকাটা নিরাপদে Topmate-এর মাধ্যমে</div>
 </div></footer>
 <div class="offerbar" id="offerbar" hidden><span>🎁 <b>ফ্রি স্যাম্পল PDF</b> নিন · পুরো সেট মাত্র <b>₹১৯</b> থেকে</span><a href="/store/">দোকান দেখুন →</a><button type="button" aria-label="বন্ধ করুন" id="offerx">✕</button></div>
+<a class="wafab" href="{WA}" target="_blank" rel="noopener" aria-label="WhatsApp-এ যোগাযোগ">💬 WhatsApp</a>
 <button class="totop" aria-label="ওপরে যান">↑</button>
 <script src="/assets/app.js?v=5" defer></script>
 </body></html>
