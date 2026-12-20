@@ -52,3 +52,15 @@ WebSearch-এ দেখা: নদী, সময়-কাজ, সরল-চক�
 28. **সময় ও দূরত্ব — গড় গতিবেগ, আপেক্ষিক গতি, দেখা-যাওয়া ধাঁচের অঙ্ক** — রেল, SSC GD, WBP · slug `time-distance-average-speed-relative-shortcut` · cat `clerk` · `train-platform-boat-stream-formula`-এর সঙ্গে জোড়া, কিন্তু আলাদা (ট্রেন-নৌকা বাদে সাধারণ গতি)।
 29. **RRB গ্রুপ ডি-র পর কী: PET (শারীরিক পরীক্ষা), নথি যাচাই, মেডিক্যাল — ধাপে ধাপে** — রেল · slug `rrb-group-d-pet-document-verification-medical-steps` · cat `rail` · ১২ নভেম্বর ২০২৬-এর CBT ফলের পর এই খোঁজ বাড়ছে; PET-এর তারিখ ঘোষণা না হলে তারিখ বানাবে না, শুধু নিয়ম (RRB-র নিজের বিজ্ঞপ্তি থেকে মিলিয়ে)।
 30. **SSC GD নতুন বিজ্ঞপ্তি এলে: যোগ্যতা, শারীরিক মাপ (PST/PET), আবেদনের ধাপ** — SSC GD · slug `ssc-gd-eligibility-pst-pet-application-steps` · cat `police` · শুধু অফিসিয়াল বিজ্ঞপ্তি বেরোলে (ssc.gov.in থেকে মিলিয়ে); আগে নয়।
+
+## ২০ ডিসেম্বর ২০২৬-এ যোগ
+
+WebSearch-এ দেখা ("সংবিধানের ১২টি তফসিল বাংলায়"): বাংলা ফলে বাংলাদেশের সংবিধান, ইংরেজি/হিন্দি মনেমনিক পাতা আর ভিডিও-ক্লাস — ভারতের সংবিধানের জন্য সহজ বাংলা সারণি-পাতা কম। নিচের সব তথ্য লেখার সময় অফিসিয়াল/নির্ভরযোগ্য সূত্রে মিলিয়ে নিতে হবে (সংখ্যা মুখস্থ নয়)।
+
+31. **সংবিধানের ১২টি তফসিল — কোনটায় কী, মনে রাখার কৌশল (MCQ-সহ)** — সব পরীক্ষা · slug `constitution-12-schedules-bengali-table` · cat `gk` · subject `সংবিধান` · সারণি + ছবি; ৭ম তফসিলের তিন তালিকা আলাদা করে।
+32. **নির্দেশমূলক নীতি (অনু ৩৬–৫১) বনাম মৌলিক অধিকার বনাম মৌলিক কর্তব্য (৫১A)** — WBP, ক্লার্কশিপ, রেল · slug `dpsp-fundamental-duties-vs-rights-table` · cat `gk` · `fundamental-rights-article-12-35-flowchart`-এ লিংক; "তিনটে গুলিয়ে দেওয়া প্রশ্ন"-এর সরাসরি উত্তর।
+33. **লোকসভা বনাম রাজ্যসভা — সদস্য, মেয়াদ, বয়স, ক্ষমতার তুলনা সারণি** — সব পরীক্ষা · slug `lok-sabha-vs-rajya-sabha-comparison-table` · cat `gk` · `president-of-india-article-52-78-flowchart`-এর সঙ্গে জোড়া; সংখ্যা সংসদের অফিসিয়াল সাইটে মেলাতে হবে।
+34. **রাজ্যপাল, মুখ্যমন্ত্রী ও বিধানসভা (অনু ১৫২–২১৩) — পশ্চিমবঙ্গের উদাহরণসহ** — WBP, ক্লার্কশিপ, Misc · slug `governor-chief-minister-vidhan-sabha-west-bengal` · cat `gk` · বিধানসভার আসন ২৯৪ — মেলাতে হবে।
+35. **GDP, GNP, NDP, NNP, মাথাপিছু আয় — সংজ্ঞা, সূত্র, উদাহরণ** — সব পরীক্ষা · slug `gdp-gnp-ndp-nnp-national-income-formula-bengali` · cat `gk` · subject `অর্থনীতি` · `rbi-banking-structure-monetary-policy-flowchart`-এ লিংক।
+36. **কম্পিউটার বেসিক — ফুল ফর্ম ও কিবোর্ড শর্টকাট (MCQ-সহ)** — ক্লার্কশিপ, রেল, WBP · slug `computer-basics-full-forms-keyboard-shortcuts-bengali` · cat `clerk` · ক্লার্কশিপের কম্পিউটার অংশের জন্য।
+37. **ভারতের প্রধান বন্দর — কোনটা কোন রাজ্যে/নদীতে (সারণি, কলকাতা-হলদিয়া সহ)** — রেল, SSC, WBP · slug `india-major-ports-state-table` · cat `gk` · subject `ভূগোল` · ম্যাপের পাতায় লিংক।

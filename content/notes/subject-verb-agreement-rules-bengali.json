@@ -7,7 +7,7 @@
  "free_id": 2438546,
  "title": "Subject-Verb Agreement-এর ১২টি নিয়ম বাংলায় — উদাহরণ ও ১০টি MCQ",
  "desc": "Error Spotting ও শূন্যস্থানের জন্য Subject-Verb Agreement-এর ১২টি দরকারি নিয়ম বাংলায় — either/neither, along with, a number of, many a সহ উত্তরসহ ১০টি MCQ।",
- "intro": "ইংরেজির ভুল খোঁজা (Error Spotting) আর শূন্যস্থানের অনেক প্রশ্নই কর্তা আর ক্রিয়ার মিল নিয়ে। নিচের ১২টা নিয়ম জানা থাকলে বেশিরভাগ প্রশ্নের উত্তর সহজে আসবে।",
+ "intro": "<b>সংক্ষেপে মূল সূত্র: ক্রিয়া মেলে আসল কর্তার সঙ্গে</b> — মাঝের with/along with, বা of-এর পরের শব্দের সঙ্গে নয়। ইংরেজির ভুল খোঁজা (Error Spotting) আর শূন্যস্থানের অনেক প্রশ্নই কর্তা আর ক্রিয়ার মিল নিয়ে। নিচের ১২টা নিয়ম জানা থাকলে বেশিরভাগ প্রশ্নের উত্তর সহজে আসবে।",
  "sections": [
   {
    "h": "১২টি নিয়ম",
@@ -139,5 +139,28 @@
    "a": 1,
    "e": "পরের বিশেষ্য books বহুবচন → are।"
   }
- ]
+ ],
+ "faq": [
+  {
+   "q": "Subject-Verb Agreement কী?",
+   "a": "বাক্যে কর্তা (subject) একবচন হলে ক্রিয়া একবচন, বহুবচন হলে বহুবচন হবে — একে Subject-Verb Agreement বলে। যেমন: He writes. They write."
+  },
+  {
+   "q": "Either…or আর Neither…nor-এ ক্রিয়া কার সঙ্গে মেলে?",
+   "a": "কাছের কর্তার সঙ্গে। যেমন: Neither the teacher nor the students were present — ক্রিয়া ‘students’-এর সঙ্গে মিলে বহুবচন।"
+  },
+  {
+   "q": "along with, as well as, together with থাকলে ক্রিয়া কেমন হয়?",
+   "a": "প্রথম কর্তা অনুযায়ী। যেমন: The captain, along with his players, has arrived — ক্রিয়া ‘captain’-এর সঙ্গে মিলে একবচন।"
+  },
+  {
+   "q": "The number of আর A number of-এর পার্থক্য কী?",
+   "a": "The number of → একবচন ক্রিয়া (The number of accidents is rising)। A number of → বহুবচন ক্রিয়া (A number of students are absent)।"
+  },
+  {
+   "q": "Each, every, everyone-এর সঙ্গে ক্রিয়া একবচন না বহুবচন?",
+   "a": "একবচন। যেমন: Each of the boys gets a prize."
+  }
+ ],
+ "updated": "2026-12-20"
 }

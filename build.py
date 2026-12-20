@@ -592,6 +592,12 @@ def ca_sections(secs):
         out.append(f'<h2>{x["h"]}</h2><figure class="nfig"><img src="/assets/pics/{k}_s.webp" data-k="{k}" alt="" loading="lazy" width="640" height="360"></figure>{x["html"]}')
     return "".join(out)
 
+def note_faq_ld(a):
+    if not a.get("faq"): return []
+    tx = lambda t: re.sub(r"<[^>]+>", "", t)
+    return [{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": tx(f["q"]), "acceptedAnswer": {"@type": "Answer", "text": tx(f["a"])}} for f in a["faq"]]}]
+
 def page_note(a, allnotes):
     path = f"/notes/{a['slug']}/"
     prod = PBY.get(a.get("product_id")) or PBY.get(BRAHMA_BY_SUBJECT.get(a.get("subject")))
@@ -601,13 +607,15 @@ def page_note(a, allnotes):
            "publisher": {"@type": "Organization", "name": "চাকরির পাঠশালা", "logo": {"@type": "ImageObject", "url": BASE + "/assets/logo-512.png"}},
            "image": BASE + "/assets/og.png", "mainEntityOfPage": BASE + path}
     h = head((a.get("seo_title") or trim_title(a["title"])) + " | চাকরির পাঠশালা", a["desc"], path,
-             [art, breadcrumb([("হোম", "/"), CATPAGE.get(a["cat"], ("/notes/", "ফ্রি পড়া"))[::-1], (a["title"][:60], path)])], og_type="article")
+             [art, breadcrumb([("হোম", "/"), CATPAGE.get(a["cat"], ("/notes/", "ফ্রি পড়া"))[::-1], (a["title"][:60], path)])] + note_faq_ld(a), og_type="article")
     secs = ca_sections(a.get("sections", [])) if a.get("cat") == "ca" else "".join(f"<h2>{x['h']}</h2>{x['html']}" for x in a.get("sections", []))
     exs = ""
     if a.get("examples"):
         exs = "<h2>সমাধান করা উদাহরণ</h2>" + "".join(
             f'<div class="ex"><p class="exq"><b>উদাহরণ {bn(i)}:</b> {e["q"]}</p><p class="exa"><b>সমাধান:</b> {e["a"]}</p></div>' for i, e in enumerate(a["examples"], 1))
     quiz = f"<h2>নিজে যাচাই করুন — {bn(len(a['quiz']))}টি MCQ</h2>" + quiz_html(a["quiz"]) if a.get("quiz") else ""
+    if a.get("faq"):  # ২০ ডিসে ২০২৬ SEO: পাতার প্রশ্নোত্তর (দৃশ্যমান লেখা = FAQPage schema-র লেখা)
+        quiz += "<h2>প্রায়ই জিজ্ঞাসিত প্রশ্ন</h2>" + "".join(f"<h3>{f['q']}</h3><p>{f['a']}</p>" for f in a["faq"])
     cta = ""
     if prod:
         free_btn = f'<a class="btn ghost2" href="{link(prod["free"])}" target="_blank" rel="noopener">🎁 ফ্রি স্যাম্পল PDF</a>' if prod.get("free") else ""
