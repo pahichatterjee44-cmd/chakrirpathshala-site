@@ -41,7 +41,7 @@ def pages(head, header, FOOT, breadcrumb, tg_band, quiz_html):
     qs = [{"q": q, "o": o, "a": a, "e": e} for q, o, a, e in QUIZ]
     body = f"""<section class="phero"><div class="wrap"><div class="crumb"><a href="/">হোম</a> › Clerkship শেষ মুহূর্ত</div>
 <h1>⚡ WBPSC Clerkship Part-I: শেষ মুহূর্তের রিভিশন</h1><p>পরীক্ষা ২৬ ও ২৭ ডিসেম্বর ২০২৬। এখন নতুন বই নয়, জানা জিনিস ঝালিয়ে নিন। আপনার তারিখ, সেশন আর রিপোর্টিং সময় অ্যাডমিট কার্ডে মিলিয়ে নিন।</p>
-<div class="btns" style="margin-top:14px"><a class="btn pri" href="/mock/clerkship/1/">▶ ফ্রি ফুল মক দিন</a><a class="btn ghost" href="/practice/">অধ্যায়ভিত্তিক টেস্ট</a></div></div></section>
+<div class="btns" style="margin-top:14px"><a class="btn pri" href="/assets/clerkship-last-minute-free.pdf" download>⬇ ফ্রি PDF (রিভিশন + ১০০ প্রশ্ন)</a><a class="btn ghost" href="/mock/clerkship/1/">▶ ফ্রি ফুল মক দিন</a><a class="btn ghost" href="/practice/">অধ্যায়ভিত্তিক টেস্ট</a></div></div></section>
 <section><div class="wrap"><article class="prose">
 <h2>৯০ মিনিট কীভাবে ভাগ করবেন (আমাদের পরামর্শ)</h2>
 <table><tr><th>বিভাগ</th><th>প্রশ্ন</th><th>সময়</th></tr><tr><td>ইংরেজি</td><td>৩০</td><td>২০ মিনিট</td></tr><tr><td>জিকে</td><td>৪০</td><td>২০ মিনিট</td></tr><tr><td>অঙ্ক</td><td>৩০</td><td>৪০ মিনিট</td></tr><tr><td>মিলিয়ে দেখা ও বাদ পড়া প্রশ্ন</td><td>—</td><td>১০ মিনিট</td></tr></table>
