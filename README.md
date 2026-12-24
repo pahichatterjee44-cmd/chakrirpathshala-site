@@ -97,3 +97,7 @@
 ## পরীক্ষা ধরে ফ্রি মক (freemock.py)
 
 `/wbssc-clerk-free-mock-test/`, `/wb-police-warder-free-mock-test/` — ডেটা `tools/make_examsets.py` (অধ্যায় টেস্টের প্রশ্ন থেকে)। প্যাটার্ন যাচাই না হলে নতুন পরীক্ষা যোগ করবেন না।
+
+## তালিকা ও দ্বিতীয় দফার টেস্ট
+
+`charts.py` (/chart/, ডেটা content/charts/lists.json, PDF: tools/make_charts_pdf.py)। প্রশ্ন বানাতে: `tools/make_practice.py` তারপর `tools/make_practice2.py`। তথ্য যোগ করলে যাচাই করে যোগ করুন।

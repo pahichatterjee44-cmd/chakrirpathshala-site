@@ -60,7 +60,7 @@ def pages(head0, header, FOOT, breadcrumb, tg_band, BASE):
     out["practice/index.html"] = h + header("/mock/") + f"""
 <section class="phero"><div class="wrap"><div class="crumb"><a href="/">হোম</a> › অধ্যায়ভিত্তিক টেস্ট</div>
 <h1>📝 অধ্যায়ভিত্তিক ফ্রি টেস্ট</h1><p>যে অধ্যায়ে দুর্বল, সেটাই আগে দিন। {bn(len(M))}টা অধ্যায়, {bn(total)}টা প্রশ্ন — সব ফ্রি, লগইন ছাড়া।</p>
-<div class="btns" style="margin-top:14px"><a class="btn pri" href="/mock/">পুরো পেপারের মক টেস্ট →</a></div></div></section>{blocks}{tg_band()}""" + FOOT
+<div class="btns" style="margin-top:14px"><a class="btn pri" href="/mock/">পুরো পেপারের মক টেস্ট →</a><a class="btn ghost" href="/chart/">📋 তালিকা ও ফ্ল্যাশকার্ড</a></div></div></section>{blocks}{tg_band()}""" + FOOT
     for m in M:
         slug, name, sec = m["slug"], m["name"], m["sec"]
         tips = m.get("note") or "".join(f"<li>{x}</li>" for x in TIPS.get(slug, GKTIP))

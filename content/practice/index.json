@@ -350,5 +350,257 @@
   ],
   "n": 16,
   "note": "<li>Passive = be verb + past participle</li><li>Present continuous → is/am/are <b>being</b> + V3</li><li>Modal → modal + <b>be</b> + V3</li><li>আদেশ → Let + object + be + V3</li>"
+ },
+ {
+  "slug": "partnership",
+  "sec": "অঙ্ক",
+  "name": "অংশীদারি",
+  "sets": [
+   "partnership-1",
+   "partnership-2"
+  ],
+  "n": 40,
+  "note": "<li>লাভ ভাগ হয় মূলধন × সময়ের অনুপাতে</li><li>সময় সমান হলে শুধু মূলধনের অনুপাত</li>"
+ },
+ {
+  "slug": "mixture",
+  "sec": "অঙ্ক",
+  "name": "মিশ্রণ",
+  "sets": [
+   "mixture-1",
+   "mixture-2"
+  ],
+  "n": 40,
+  "note": "<li>অনুপাতের অংশ যোগ করে ১ ভাগের মান বের করুন</li><li>শুধু জল মেশালে দুধের পরিমাণ বদলায় না</li>"
+ },
+ {
+  "slug": "fraction",
+  "sec": "অঙ্ক",
+  "name": "ভগ্নাংশ",
+  "sets": [
+   "fraction-1",
+   "fraction-2"
+  ],
+  "n": 40,
+  "note": "<li>যোগ-বিয়োগে আগে ল.সা.গু</li><li>'এর' মানে গুণ</li>"
+ },
+ {
+  "slug": "square-cube-root",
+  "sec": "অঙ্ক",
+  "name": "বর্গ, ঘন ও মূল",
+  "sets": [
+   "square-cube-root-1",
+   "square-cube-root-2"
+  ],
+  "n": 40,
+  "note": "<li>১-৩০ বর্গ ও ১-২০ ঘন মুখস্থ রাখুন</li><li>শেষ অঙ্ক দেখে অপশন বাদ দিন</li>"
+ },
+ {
+  "slug": "unitary-method",
+  "sec": "অঙ্ক",
+  "name": "ঐকিক নিয়ম",
+  "sets": [
+   "unitary-method-1",
+   "unitary-method-2"
+  ],
+  "n": 40,
+  "note": "<li>আগে ১টার মান বের করুন</li><li>তারপর যত চাই তত দিয়ে গুণ</li>"
+ },
+ {
+  "slug": "probability",
+  "sec": "অঙ্ক",
+  "name": "সম্ভাবনা",
+  "sets": [
+   "probability-1",
+   "probability-2"
+  ],
+  "n": 40,
+  "note": "<li>সম্ভাবনা = অনুকূল ঘটনা / মোট ঘটনা</li><li>মান সবসময় ০ থেকে ১-এর মধ্যে</li>"
+ },
+ {
+  "slug": "indices",
+  "sec": "অঙ্ক",
+  "name": "সূচক",
+  "sets": [
+   "indices-1",
+   "indices-2"
+  ],
+  "n": 40,
+  "note": "<li>গুণে ঘাত যোগ, ভাগে ঘাত বিয়োগ</li><li>যেকোনো অশূন্য সংখ্যার ঘাত ০ হলে মান ১</li>"
+ },
+ {
+  "slug": "blood-relation",
+  "sec": "রিজনিং",
+  "name": "রক্তের সম্পর্ক",
+  "sets": [
+   "blood-relation-1"
+  ],
+  "n": 15,
+  "note": "<li>ছবি বা বংশতালিকা এঁকে নিন</li><li>বাবার দিক আর মায়ের দিক আলাদা রাখুন</li>"
+ },
+ {
+  "slug": "letter-series",
+  "sec": "রিজনিং",
+  "name": "অক্ষরের ধারা",
+  "sets": [
+   "letter-series-1",
+   "letter-series-2"
+  ],
+  "n": 34,
+  "note": "<li>অক্ষরের ক্রমসংখ্যা লিখে অন্তর দেখুন</li><li>E=৫, J=১০, O=১৫, T=২০</li>"
+ },
+ {
+  "slug": "odd-one-out",
+  "sec": "রিজনিং",
+  "name": "বেমানান বাছাই",
+  "sets": [
+   "odd-one-out-1",
+   "odd-one-out-2"
+  ],
+  "n": 40,
+  "note": "<li>তিনটের মিল আগে খুঁজুন</li>"
+ },
+ {
+  "slug": "analogy",
+  "sec": "রিজনিং",
+  "name": "সাদৃশ্য (Analogy)",
+  "sets": [
+   "analogy-1",
+   "analogy-2"
+  ],
+  "n": 40,
+  "note": "<li>প্রথম জোড়ার সম্পর্কটা এক বাক্যে বলুন, তারপর দ্বিতীয়টায় বসান</li>"
+ },
+ {
+  "slug": "symbol-operation",
+  "sec": "রিজনিং",
+  "name": "চিহ্ন বদলের অঙ্ক",
+  "sets": [
+   "symbol-operation-1",
+   "symbol-operation-2"
+  ],
+  "n": 40,
+  "note": "<li>আগে সব চিহ্ন বদলে নতুন লাইন লিখুন</li><li>তারপর BODMAS</li>"
+ },
+ {
+  "slug": "order-ranking",
+  "sec": "রিজনিং",
+  "name": "ছোট-বড় সাজানো",
+  "sets": [
+   "order-ranking-1",
+   "order-ranking-2"
+  ],
+  "n": 40,
+  "note": "<li>প্রতিটা তথ্য > চিহ্ন দিয়ে লিখে জোড়া লাগান</li>"
+ },
+ {
+  "slug": "gk-state-capitals",
+  "sec": "সাধারণ জ্ঞান",
+  "name": "ভারতের রাজ্য ও রাজধানী",
+  "sets": [
+   "gk-state-capitals"
+  ],
+  "n": 24,
+  "note": "<li><a href=\"/chart/state-capitals/\">পুরো তালিকাটা আগে পড়ে নিন</a></li><li>ভুল হলে ব্যাখ্যাটা খাতায় লিখুন</li>"
+ },
+ {
+  "slug": "gk-important-days",
+  "sec": "সাধারণ জ্ঞান",
+  "name": "গুরুত্বপূর্ণ দিবস",
+  "sets": [
+   "gk-important-days"
+  ],
+  "n": 28,
+  "note": "<li><a href=\"/chart/important-days/\">পুরো তালিকাটা আগে পড়ে নিন</a></li><li>ভুল হলে ব্যাখ্যাটা খাতায় লিখুন</li>"
+ },
+ {
+  "slug": "gk-si-units",
+  "sec": "সাধারণ জ্ঞান",
+  "name": "ভৌত রাশি ও SI একক",
+  "sets": [
+   "gk-si-units"
+  ],
+  "n": 18,
+  "note": "<li><a href=\"/chart/si-units/\">পুরো তালিকাটা আগে পড়ে নিন</a></li><li>ভুল হলে ব্যাখ্যাটা খাতায় লিখুন</li>"
+ },
+ {
+  "slug": "gk-inventions",
+  "sec": "সাধারণ জ্ঞান",
+  "name": "আবিষ্কার ও আবিষ্কারক",
+  "sets": [
+   "gk-inventions"
+  ],
+  "n": 16,
+  "note": "<li><a href=\"/chart/inventions/\">পুরো তালিকাটা আগে পড়ে নিন</a></li><li>ভুল হলে ব্যাখ্যাটা খাতায় লিখুন</li>"
+ },
+ {
+  "slug": "gk-books-authors",
+  "sec": "সাধারণ জ্ঞান",
+  "name": "বাংলা বই ও লেখক",
+  "sets": [
+   "gk-books-authors"
+  ],
+  "n": 16,
+  "note": "<li><a href=\"/chart/books-authors/\">পুরো তালিকাটা আগে পড়ে নিন</a></li><li>ভুল হলে ব্যাখ্যাটা খাতায় লিখুন</li>"
+ },
+ {
+  "slug": "gk-dances-states",
+  "sec": "সাধারণ জ্ঞান",
+  "name": "ভারতের নৃত্য ও রাজ্য",
+  "sets": [
+   "gk-dances-states"
+  ],
+  "n": 12,
+  "note": "<li><a href=\"/chart/dances-states/\">পুরো তালিকাটা আগে পড়ে নিন</a></li><li>ভুল হলে ব্যাখ্যাটা খাতায় লিখুন</li>"
+ },
+ {
+  "slug": "english-idioms",
+  "sec": "ইংরেজি",
+  "name": "Idioms and Phrases",
+  "sets": [
+   "english-idioms"
+  ],
+  "n": 20,
+  "note": "<li>idiom-এর মানে শব্দ ধরে ধরে হয় না, পুরোটা একসঙ্গে মুখস্থ করুন</li><li>প্রতিটার সঙ্গে নিজের একটা বাক্য বানান</li>"
+ },
+ {
+  "slug": "english-spelling",
+  "sec": "ইংরেজি",
+  "name": "Correct Spelling",
+  "sets": [
+   "english-spelling"
+  ],
+  "n": 16,
+  "note": "<li>receive, believe: c-এর পরে সাধারণত ei</li><li>accommodate-এ দুটো c আর দুটো m</li><li>ভুল হওয়া বানান খাতায় আলাদা লিখে রাখুন</li>"
+ },
+ {
+  "slug": "english-articles",
+  "sec": "ইংরেজি",
+  "name": "Articles",
+  "sets": [
+   "english-articles"
+  ],
+  "n": 14,
+  "note": "<li>উচ্চারণ স্বরধ্বনি দিয়ে শুরু হলে <b>an</b>: an hour, an honest man</li><li><b>a</b> university, <b>a</b> one-rupee coin</li><li>অনন্য জিনিসে <b>the</b>: the sun</li>"
+ },
+ {
+  "slug": "english-tense",
+  "sec": "ইংরেজি",
+  "name": "Tense",
+  "sets": [
+   "english-tense"
+  ],
+  "n": 12,
+  "note": "<li>since/for থাকলে সাধারণত perfect (continuous)</li><li>yesterday, ago, last থাকলে simple past</li><li>if-এর অংশে ভবিষ্যৎ বোঝাতেও present</li>"
+ },
+ {
+  "slug": "english-phrasal",
+  "sec": "ইংরেজি",
+  "name": "Phrasal Verbs",
+  "sets": [
+   "english-phrasal"
+  ],
+  "n": 12,
+  "note": "<li>একই verb, আলাদা preposition = আলাদা মানে</li><li>look after, look into, look for একসঙ্গে পড়ুন</li>"
  }
 ]

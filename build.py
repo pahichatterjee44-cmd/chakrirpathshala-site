@@ -402,7 +402,8 @@ def page_home(notes=()):
 <a class="ncard rv d2" href="/current-affairs/monthly/"><span class="ntag">মাসিক · এক্সক্লুসিভ</span><h3>📅 মাসের কারেন্ট অ্যাফেয়ার্স</h3><p>পুরো মাসের সেরা খবর এক পাতায়, পরীক্ষার আগে রিভিশনের জন্য।</p><span class="nmeta">দেখুন →</span></a>
 <a class="ncard rv" href="/gk/"><span class="ntag">ছবি দিয়ে জিকে</span><h3>🧠 অধ্যায় ধরে জিকে</h3><p>ইতিহাস, ভূগোল, পরিবেশ — ছবি আর ফ্লোচার্টে বোঝানো, সঙ্গে সম্ভাব্য প্রশ্ন।</p><span class="nmeta">পড়ুন →</span></a>
 <a class="ncard rv d1" href="/pyq/"><span class="ntag">পরীক্ষা বিশ্লেষণ</span><h3>📊 কোন পরীক্ষায় কোথা থেকে কত নম্বর</h3><p>WBP, WBPSC, রেল, SSC আর কম-জানা পরীক্ষার নম্বরের ভাগ ছবিতে।</p><span class="nmeta">দেখুন →</span></a>
-<a class="ncard rv d1" href="/practice/"><span class="ntag">নতুন · ফ্রি</span><h3>📝 অধ্যায়ভিত্তিক টেস্ট</h3><p>অঙ্ক, রিজনিং, ইংরেজি, জিকে — অধ্যায় ধরে ১৩০০+ প্রশ্ন, প্রতিটার ব্যাখ্যা।</p><span class="nmeta">টেস্ট দিন →</span></a>
+<a class="ncard rv d2" href="/chart/"><span class="ntag">নতুন · ফ্রি</span><h3>📋 তালিকা ও ফ্ল্যাশকার্ড</h3><p>রাজধানী, দিবস, SI একক, বই-লেখক, বর্গ-ঘন — সঙ্গে ফ্রি PDF।</p><span class="nmeta">পড়ুন →</span></a>
+<a class="ncard rv d1" href="/practice/"><span class="ntag">নতুন · ফ্রি</span><h3>📝 অধ্যায়ভিত্তিক টেস্ট</h3><p>অঙ্ক, রিজনিং, ইংরেজি, জিকে — অধ্যায় ধরে ১৯০০+ প্রশ্ন, প্রতিটার ব্যাখ্যা।</p><span class="nmeta">টেস্ট দিন →</span></a>
 <a class="ncard rv d2" href="/games/"><span class="ntag">ফ্রি গেম</span><h3>🎮 ছয়টা জিকে গেম</h3><p>অঙ্কের ঝড়, জিকে দৌড়, মিলিয়ে দাও, ম্যাপ, সময়রেখা ও রাজধানী।</p><span class="nmeta">খেলুন →</span></a>
 <a class="ncard rv" href="/typing/"><span class="ntag">নতুন · রোজ</span><h3>⌨️ ইংরেজি টাইপিং প্র্যাকটিস</h3><p>রোজ নতুন প্যারাগ্রাফ, টাইমার আর স্পিডের হিসাব — Clerkship-এর ২০ WPM-এর জন্য।</p><span class="nmeta">শুরু করুন →</span></a>
 </div></div></section>
@@ -863,10 +864,11 @@ def main():
     write("notes/index.html", page_notes_index(notes))
     for n in notes: write(f"notes/{n['slug']}/index.html", page_note(n, notes))
     write("feed.xml", rss(notes))
-    import games, pyq, extra, pyq_analysis, mocktest, mapstudy, typingtest, practice, lastmin, freemock
+    import games, pyq, extra, pyq_analysis, mocktest, mapstudy, typingtest, practice, lastmin, freemock, charts
     pr_pages = practice.pages(head, header, FOOT, breadcrumb, tg_band, BASE)
     lm_pages = lastmin.pages(head, header, FOOT, breadcrumb, tg_band, quiz_html)
     fm_pages = freemock.pages(head, header, FOOT, breadcrumb, tg_band, BASE)
+    fm_pages.update(charts.pages(head, header, FOOT, breadcrumb, tg_band, BASE))
     for p, html in list(pr_pages.items()) + list(lm_pages.items()) + list(fm_pages.items()): write(p, html)
     for p, html in typingtest.pages(head, header, FOOT, breadcrumb, tg_band).items(): write(p, html)
     map_pages = mapstudy.pages(head, header, FOOT, breadcrumb, tg_band, bn, quiz_html, BASE, map_cta)
