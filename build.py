@@ -189,7 +189,7 @@ def head(title, desc, path, extra_ld=None, og_type="website"):
 <link rel="alternate" type="application/rss+xml" title="চাকরির পাঠশালা — ফ্রি পড়া" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=10">
+<link rel="stylesheet" href="/assets/style.css?v=12">
 {lds}
 <!-- Cloudflare Web Analytics (ভিজিটর গোনা — মুছবে না) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "f59d1d53ddcd4371986d5fc4716a10a1"}}'></script>
 </head>
@@ -247,7 +247,7 @@ def motiv_line():
     return MOTIV[d.toordinal() % len(MOTIV)]
 
 def header(active):
-    items = [("/", "হোম"), ("/search/", "🔍 খুঁজুন"), ("/daily/", "📅 আজকের ১০"), ("/mock/", "🎯 মক টেস্ট"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/practice/", "অধ্যায় টেস্ট"), ("/quiz/", "কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/map/", "🗺️ ম্যাপ"), ("/games/", "🎮 গেম"), ("/typing/", "⌨️ টাইপিং"), ("/tools/", "🧰 টুল"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
+    items = [("/", "হোম"), ("/search/", '🔍<span class="nt"> খুঁজুন</span>'), ("/daily/", "📅 আজকের ১০"), ("/mock/", "🎯 মক টেস্ট"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/practice/", "অধ্যায় টেস্ট"), ("/quiz/", "কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/map/", "🗺️ ম্যাপ"), ("/games/", "🎮 গেম"), ("/typing/", "⌨️ টাইপিং"), ("/tools/", "🧰 টুল"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
     a = "".join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in items)
     return f"""<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="চাকরির পাঠশালা — হোম"><span class="mark">📚</span>চাকরির পাঠশালা</a>
@@ -826,7 +826,7 @@ def pic_for(text, default="othergk"):
     return _ok(default)
 _NC_RE = re.compile(r'(<(a|div|article) class="ncard[^"]*"[^>]*>)(.*?)(</\2>)', re.S)
 def _nc(m):
-    if 'class="nimg"' in m.group(3): return m.group(0)
+    if 'class="nimg"' in m.group(3) or 'data-nopic' in m.group(1): return m.group(0)
     t = re.sub(r"<[^>]+>", " ", m.group(3))
     k = news_pic(t, seed=len(t)) if "current-affairs-20" in m.group(1) else pic_for(t)
     return m.group(1) + f'<img class="nimg" src="/assets/pics/{k}_s.webp" alt="" loading="lazy" width="640" height="360">' + m.group(3) + m.group(4)
@@ -854,8 +854,12 @@ def decorate(s, path):
         s = s.replace('<section class="hero"', f'<section class="hero has-pic" style="--pic:url(/assets/pics/{key}.webp)"', 1)
     return s
 
+_SL = re.compile(r"([A-Za-z০-৯)%])/(?=[০-৯])")  # ২৪ ডিসে ২০২৬: "ab/১০০"-তে / আর ১ গায়ে লেগে পড়া যেত না, তাই দু'পাশে সরু ফাঁক
+_FB = re.compile(r'<div class="fbox">.*?</div>', re.S)  # সূত্রের বাক্সে / না লিখে ÷, বাকি সূত্রের সঙ্গে মিলিয়ে
 def write(path, s):
     if path.endswith(".html"): s = decorate(watermark(s), path)
+    if path.endswith((".html", ".json")) and not path.endswith(("sitemap.xml", "site.webmanifest")): s = _SL.sub("\\1\u2009/\u2009", s)
+    if path.endswith(".html"): s = _FB.sub(lambda m: m.group(0).replace("\u2009/\u2009", " ÷ "), s)
     full = os.path.join(DIST, path.lstrip("/"))
     os.makedirs(os.path.dirname(full), exist_ok=True)
     with open(full, "w", encoding="utf-8") as f: f.write(s)
@@ -894,7 +898,8 @@ def main():
             for fn in os.listdir(os.path.join(md, pk)):
                 if fn != "index.json" and fn.endswith(".json"):
                     os.makedirs(os.path.join(DIST, "mock", "data", pk), exist_ok=True)
-                    shutil.copy(os.path.join(md, pk, fn), os.path.join(DIST, "mock", "data", pk, fn))
+                    if fn.endswith(".enc.json"): shutil.copy(os.path.join(md, pk, fn), os.path.join(DIST, "mock", "data", pk, fn))
+                    else: open(os.path.join(DIST, "mock", "data", pk, fn), "w", encoding="utf-8").write(_SL.sub("\\1\u2009/\u2009", open(os.path.join(md, pk, fn), encoding="utf-8").read()))
     for p, html in games.pages(head, header, FOOT, breadcrumb, tg_band, BASE).items(): write(p, html)
     for p, html in pyq.pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY).items(): write(p, html)
     an_pages = pyq_analysis.pages(head, header, FOOT, breadcrumb, tg_band, bn, quiz_html, link, PBY, {e['slug']: e for e in pyq.EXAMS}, TODAY)

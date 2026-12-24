@@ -134,7 +134,7 @@ def pages(head, header, FOOT, breadcrumb, tg_band, BASE):
     css = f'<link rel="stylesheet" href="/assets/tools.css?v={V}">'
     chapters = [{"slug": c["slug"], "sec": c["sec"], "name": c["name"]} for c in practice.meta()]
     data = {"age": AGE, "marks": MARKS, "salary": SALARY, "physical": PHYS, "plan": None}
-    cards = "".join(f'<a class="ncard" href="/tools/{s}/"><span class="ntag">ফ্রি · লগইন ছাড়া</span><h3>{n}</h3><p>{one}</p><span class="nmeta">খুলুন →</span></a>' for s, a, n, one, *_ in TOOLS)
+    cards = "".join(f'<a class="ncard" data-nopic href="/tools/{s}/"><span class="ntag">ফ্রি · লগইন ছাড়া</span><h3>{n}</h3><p>{one}</p><span class="nmeta">খুলুন →</span></a>' for s, a, n, one, *_ in TOOLS)
     h = head("ফ্রি টুল: বয়স, নম্বর, বেতন ক্যালকুলেটর, OMR, পড়ার ছক | চাকরির পাঠশালা",
              "সরকারি চাকরির পরীক্ষার্থীদের জন্য বাংলায় আটটা ফ্রি টুল: বয়স ও নম্বর ক্যালকুলেটর, বেতনের আন্দাজ, নিজের টেস্ট, OMR শিট, পড়ার ছক, পুলিশের মাপ, অগ্রগতি।",
              "/tools/", [breadcrumb([("হোম", "/"), ("টুল", "/tools/")])])

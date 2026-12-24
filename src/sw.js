@@ -1,6 +1,6 @@
 /* নেট থাকলে সবসময় নতুনটা; না থাকলে আগে দেখা পাতা */
 var C = 'cp-v1';
-var CORE = ['/daily/', '/mistakes/', '/assets/style.css?v=10', '/assets/daily.js?v=2', '/data/qpool.json'];
+var CORE = ['/daily/', '/mistakes/', '/assets/style.css?v=12', '/assets/daily.js?v=2', '/data/qpool.json'];
 self.addEventListener('install', function (e) { e.waitUntil(caches.open(C).then(function (c) { return c.addAll(CORE); }).then(function () { return self.skipWaiting(); })); });
 self.addEventListener('activate', function (e) { e.waitUntil(caches.keys().then(function (k) { return Promise.all(k.filter(function (x) { return x !== C; }).map(function (x) { return caches.delete(x); })); }).then(function () { return self.clients.claim(); })); });
 self.addEventListener('fetch', function (e) {
