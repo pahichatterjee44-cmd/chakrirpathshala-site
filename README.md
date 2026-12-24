@@ -88,3 +88,8 @@
 ## টাইপিং প্র্যাকটিস (১০ ডিসে ২০২৬) — `/typing/`
 - `typingtest.py` পাতা বানায়; প্যারাগ্রাফ `content/typing/passages.txt` (এক লাইনে `শিরোনাম|লেখা`, শুধু ইংরেজি ASCII)। রোজ একটা করে আসে, তালিকা শেষ হলে আবার প্রথম থেকে — নতুনগুলো তালিকার **শেষে** যোগ করবে, মাঝখানে নয়।
 - CSS/JS বদলালে `typingtest.py`-র `V` বাড়াও (ক্যাশ)।
+
+## অধ্যায়ভিত্তিক ফ্রি টেস্ট, গেম, শেষ মুহূর্তের রিভিশন (২৪ ডিসে ২০২৬)
+- `/practice/` — `practice.py`। প্রশ্ন বানায় `python3 tools/make_practice.py` (অঙ্ক/রিজনিং হিসাব করে, জিকে `content/quizbank` থেকে, ইংরেজি `content/practice/english.json`)। কুইজ ব্যাংকে প্রশ্ন যোগ হলে স্ক্রিপ্টটা আবার চালালে জিকে টেস্টও বাড়ে।
+- নতুন গেম: `/games/math-sprint/`, `/games/gk-run/`, `/games/match/` (`games.py`)।
+- `/clerkship-last-minute/` — `lastmin.py`। ২৭ ডিসেম্বরের পর হোম ব্যানার নিজে সরে যায়।

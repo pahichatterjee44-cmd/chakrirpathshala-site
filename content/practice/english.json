@@ -1,0 +1,805 @@
+[
+ {
+  "slug": "english-preposition",
+  "name": "Preposition",
+  "note": "<li>good / bad <b>at</b> কোনো কাজে</li><li>afraid / proud / fond <b>of</b></li><li>die <b>of</b> রোগে, die <b>from</b> কারণে</li><li>নির্দিষ্ট সময়ে <b>at</b>, দিনে <b>on</b>, মাস-সালে <b>in</b></li>",
+  "qs": [
+   [
+    "He is good ___ mathematics.",
+    "at",
+    "in",
+    "on",
+    "with",
+    "good at = কোনো কাজে পারদর্শী।"
+   ],
+   [
+    "She is afraid ___ dogs.",
+    "of",
+    "from",
+    "with",
+    "by",
+    "afraid of।"
+   ],
+   [
+    "The man died ___ cholera.",
+    "of",
+    "by",
+    "with",
+    "for",
+    "রোগে মৃত্যু: die of।"
+   ],
+   [
+    "I have been living here ___ 2015.",
+    "since",
+    "for",
+    "from",
+    "by",
+    "নির্দিষ্ট শুরুর সময় থেকে: since।"
+   ],
+   [
+    "I have been waiting ___ two hours.",
+    "for",
+    "since",
+    "from",
+    "at",
+    "সময়ের পরিমাণ: for।"
+   ],
+   [
+    "The meeting will be held ___ Monday.",
+    "on",
+    "in",
+    "at",
+    "to",
+    "বারের আগে on।"
+   ],
+   [
+    "He divided the mangoes ___ the two boys.",
+    "between",
+    "among",
+    "in",
+    "into",
+    "দুজনের মধ্যে between।"
+   ],
+   [
+    "She is married ___ a doctor.",
+    "to",
+    "with",
+    "by",
+    "of",
+    "married to।"
+   ],
+   [
+    "We should abide ___ the rules.",
+    "by",
+    "with",
+    "to",
+    "in",
+    "abide by = মেনে চলা।"
+   ],
+   [
+    "He is fond ___ music.",
+    "of",
+    "with",
+    "at",
+    "in",
+    "fond of।"
+   ],
+   [
+    "The patient has recovered ___ fever.",
+    "from",
+    "of",
+    "off",
+    "out",
+    "recover from।"
+   ],
+   [
+    "I congratulated him ___ his success.",
+    "on",
+    "for",
+    "at",
+    "to",
+    "congratulate someone on।"
+   ],
+   [
+    "He insisted ___ going there.",
+    "on",
+    "at",
+    "for",
+    "to",
+    "insist on।"
+   ],
+   [
+    "This book belongs ___ me.",
+    "to",
+    "with",
+    "of",
+    "for",
+    "belong to।"
+   ],
+   [
+    "She is senior ___ me in service.",
+    "to",
+    "than",
+    "from",
+    "of",
+    "senior/junior-এর পরে to।"
+   ],
+   [
+    "He prefers tea ___ coffee.",
+    "to",
+    "than",
+    "over to",
+    "from",
+    "prefer A to B।"
+   ],
+   [
+    "The cat jumped ___ the table.",
+    "onto",
+    "in",
+    "at",
+    "of",
+    "উপরে ওঠার গতি: onto।"
+   ],
+   [
+    "He was accused ___ theft.",
+    "of",
+    "for",
+    "with",
+    "in",
+    "accused of; charged with।"
+   ],
+   [
+    "I am looking forward ___ meeting you.",
+    "to",
+    "for",
+    "at",
+    "of",
+    "look forward to + V-ing।"
+   ],
+   [
+    "Beware ___ pickpockets.",
+    "of",
+    "from",
+    "with",
+    "by",
+    "beware of।"
+   ]
+  ]
+ },
+ {
+  "slug": "english-synonym",
+  "name": "Synonym",
+  "note": "<li>শব্দটি বাক্যে বসিয়ে দেখুন</li><li>বিপরীত অর্থের অপশন ফাঁদ হিসেবে থাকে</li><li>রোজ ১০টা শব্দ খাতায় লিখে আবার পড়ুন</li>",
+  "qs": [
+   [
+    "Synonym of ABANDON",
+    "desert",
+    "keep",
+    "adopt",
+    "collect",
+    "abandon = ত্যাগ করা (desert)।"
+   ],
+   [
+    "Synonym of BRIEF",
+    "short",
+    "long",
+    "broad",
+    "heavy",
+    "brief = সংক্ষিপ্ত।"
+   ],
+   [
+    "Synonym of CANDID",
+    "frank",
+    "secret",
+    "clever",
+    "shy",
+    "candid = অকপট।"
+   ],
+   [
+    "Synonym of DILIGENT",
+    "industrious",
+    "lazy",
+    "careless",
+    "dull",
+    "diligent = পরিশ্রমী।"
+   ],
+   [
+    "Synonym of ELOQUENT",
+    "fluent",
+    "silent",
+    "rude",
+    "slow",
+    "eloquent = বাগ্মী।"
+   ],
+   [
+    "Synonym of FRUGAL",
+    "thrifty",
+    "costly",
+    "wasteful",
+    "generous",
+    "frugal = মিতব্যয়ী।"
+   ],
+   [
+    "Synonym of GENUINE",
+    "authentic",
+    "false",
+    "doubtful",
+    "common",
+    "genuine = খাঁটি।"
+   ],
+   [
+    "Synonym of HOSTILE",
+    "unfriendly",
+    "kind",
+    "helpful",
+    "calm",
+    "hostile = শত্রুভাবাপন্ন।"
+   ],
+   [
+    "Synonym of IMMENSE",
+    "huge",
+    "tiny",
+    "narrow",
+    "weak",
+    "immense = বিশাল।"
+   ],
+   [
+    "Synonym of LUCID",
+    "clear",
+    "vague",
+    "dark",
+    "rough",
+    "lucid = স্পষ্ট।"
+   ],
+   [
+    "Synonym of MEAGRE",
+    "scanty",
+    "plenty",
+    "rich",
+    "extra",
+    "meagre = যৎসামান্য।"
+   ],
+   [
+    "Synonym of NOVICE",
+    "beginner",
+    "expert",
+    "teacher",
+    "judge",
+    "novice = শিক্ষানবিশ।"
+   ],
+   [
+    "Synonym of OBSOLETE",
+    "outdated",
+    "modern",
+    "useful",
+    "popular",
+    "obsolete = অচল, সেকেলে।"
+   ],
+   [
+    "Synonym of PRUDENT",
+    "wise",
+    "rash",
+    "foolish",
+    "greedy",
+    "prudent = বিচক্ষণ।"
+   ],
+   [
+    "Synonym of RELUCTANT",
+    "unwilling",
+    "eager",
+    "ready",
+    "happy",
+    "reluctant = অনিচ্ছুক।"
+   ],
+   [
+    "Synonym of SCARCE",
+    "rare",
+    "abundant",
+    "cheap",
+    "usual",
+    "scarce = দুষ্প্রাপ্য।"
+   ],
+   [
+    "Synonym of TRANQUIL",
+    "peaceful",
+    "noisy",
+    "angry",
+    "busy",
+    "tranquil = শান্ত।"
+   ],
+   [
+    "Synonym of VACANT",
+    "empty",
+    "full",
+    "occupied",
+    "crowded",
+    "vacant = খালি।"
+   ],
+   [
+    "Synonym of VALIANT",
+    "brave",
+    "timid",
+    "weak",
+    "cruel",
+    "valiant = সাহসী।"
+   ],
+   [
+    "Synonym of ZEAL",
+    "enthusiasm",
+    "apathy",
+    "sorrow",
+    "doubt",
+    "zeal = উৎসাহ।"
+   ]
+  ]
+ },
+ {
+  "slug": "english-antonym",
+  "name": "Antonym",
+  "note": "<li>আগে শব্দটির অর্থ ভাবুন, তারপর উল্টোটা</li><li>অপশনে সমার্থক শব্দ ফাঁদ হিসেবে থাকে</li><li>un-, in-, dis- দিয়ে অনেক বিপরীত শব্দ হয়</li>",
+  "qs": [
+   [
+    "Antonym of ANCIENT",
+    "modern",
+    "old",
+    "aged",
+    "historic",
+    "ancient (প্রাচীন) ↔ modern।"
+   ],
+   [
+    "Antonym of BARREN",
+    "fertile",
+    "dry",
+    "empty",
+    "bare",
+    "barren (অনুর্বর) ↔ fertile।"
+   ],
+   [
+    "Antonym of CAUTIOUS",
+    "careless",
+    "careful",
+    "alert",
+    "wary",
+    "cautious ↔ careless।"
+   ],
+   [
+    "Antonym of DEFEAT",
+    "victory",
+    "loss",
+    "failure",
+    "fall",
+    "defeat ↔ victory।"
+   ],
+   [
+    "Antonym of EXPAND",
+    "contract",
+    "enlarge",
+    "spread",
+    "grow",
+    "expand ↔ contract।"
+   ],
+   [
+    "Antonym of FLEXIBLE",
+    "rigid",
+    "soft",
+    "pliant",
+    "elastic",
+    "flexible ↔ rigid।"
+   ],
+   [
+    "Antonym of GUILTY",
+    "innocent",
+    "criminal",
+    "wrong",
+    "bad",
+    "guilty ↔ innocent।"
+   ],
+   [
+    "Antonym of HUMBLE",
+    "proud",
+    "modest",
+    "meek",
+    "simple",
+    "humble ↔ proud।"
+   ],
+   [
+    "Antonym of INFERIOR",
+    "superior",
+    "lower",
+    "poor",
+    "minor",
+    "inferior ↔ superior।"
+   ],
+   [
+    "Antonym of JOY",
+    "sorrow",
+    "delight",
+    "pleasure",
+    "glee",
+    "joy ↔ sorrow।"
+   ],
+   [
+    "Antonym of LIBERTY",
+    "slavery",
+    "freedom",
+    "right",
+    "choice",
+    "liberty ↔ slavery।"
+   ],
+   [
+    "Antonym of MAXIMUM",
+    "minimum",
+    "most",
+    "greatest",
+    "total",
+    "maximum ↔ minimum।"
+   ],
+   [
+    "Antonym of OPTIMIST",
+    "pessimist",
+    "idealist",
+    "artist",
+    "activist",
+    "optimist (আশাবাদী) ↔ pessimist।"
+   ],
+   [
+    "Antonym of PERMANENT",
+    "temporary",
+    "lasting",
+    "stable",
+    "fixed",
+    "permanent ↔ temporary।"
+   ],
+   [
+    "Antonym of PRAISE",
+    "blame",
+    "admire",
+    "applaud",
+    "honour",
+    "praise ↔ blame।"
+   ],
+   [
+    "Antonym of RAPID",
+    "slow",
+    "quick",
+    "swift",
+    "fast",
+    "rapid ↔ slow।"
+   ],
+   [
+    "Antonym of SCATTER",
+    "gather",
+    "spread",
+    "throw",
+    "sprinkle",
+    "scatter ↔ gather।"
+   ],
+   [
+    "Antonym of TRANSPARENT",
+    "opaque",
+    "clear",
+    "thin",
+    "bright",
+    "transparent ↔ opaque।"
+   ],
+   [
+    "Antonym of VIRTUE",
+    "vice",
+    "merit",
+    "goodness",
+    "honesty",
+    "virtue ↔ vice।"
+   ],
+   [
+    "Antonym of ACCEPT",
+    "reject",
+    "receive",
+    "take",
+    "admit",
+    "accept ↔ reject।"
+   ]
+  ]
+ },
+ {
+  "slug": "english-one-word",
+  "name": "One-word substitution",
+  "note": "<li>-cide = হত্যা, -logy = বিদ্যা, -cracy = শাসন</li><li>omni- = সব, bi- = দুই, auto- = নিজে</li><li>-phobia = ভয়, -phile = প্রেমী</li>",
+  "qs": [
+   [
+    "One who knows everything",
+    "omniscient",
+    "omnipotent",
+    "omnipresent",
+    "omnivorous",
+    "omniscient = সর্বজ্ঞ।"
+   ],
+   [
+    "One who is present everywhere",
+    "omnipresent",
+    "omniscient",
+    "omnipotent",
+    "popular",
+    "omnipresent = সর্বব্যাপী।"
+   ],
+   [
+    "A speech made without preparation",
+    "extempore",
+    "maiden",
+    "memoir",
+    "monologue",
+    "extempore = বিনা প্রস্তুতির বক্তৃতা।"
+   ],
+   [
+    "One who does not believe in God",
+    "atheist",
+    "theist",
+    "agnostic",
+    "pagan",
+    "atheist = নাস্তিক।"
+   ],
+   [
+    "Government by the people",
+    "democracy",
+    "autocracy",
+    "monarchy",
+    "oligarchy",
+    "democracy = গণতন্ত্র।"
+   ],
+   [
+    "A life history written by oneself",
+    "autobiography",
+    "biography",
+    "memoirs of another",
+    "diary",
+    "autobiography = আত্মজীবনী।"
+   ],
+   [
+    "One who eats both plants and animals",
+    "omnivorous",
+    "herbivorous",
+    "carnivorous",
+    "insectivorous",
+    "omnivorous = সর্বভুক।"
+   ],
+   [
+    "That which cannot be read",
+    "illegible",
+    "eligible",
+    "illiterate",
+    "invisible",
+    "illegible = পড়া যায় না এমন।"
+   ],
+   [
+    "A person who can use both hands equally well",
+    "ambidextrous",
+    "left-handed",
+    "versatile",
+    "dexterous",
+    "ambidextrous = সব্যসাচী।"
+   ],
+   [
+    "The study of birds",
+    "ornithology",
+    "entomology",
+    "zoology",
+    "ecology",
+    "ornithology = পক্ষীবিদ্যা।"
+   ],
+   [
+    "The study of insects",
+    "entomology",
+    "ornithology",
+    "etymology",
+    "botany",
+    "entomology = পতঙ্গবিদ্যা।"
+   ],
+   [
+    "Fear of water",
+    "hydrophobia",
+    "claustrophobia",
+    "acrophobia",
+    "xenophobia",
+    "hydrophobia = জলাতঙ্ক।"
+   ],
+   [
+    "One who loves books",
+    "bibliophile",
+    "philatelist",
+    "numismatist",
+    "librarian",
+    "bibliophile = গ্রন্থপ্রেমী।"
+   ],
+   [
+    "One who collects stamps",
+    "philatelist",
+    "numismatist",
+    "bibliophile",
+    "curator",
+    "philatelist = ডাকটিকিট সংগ্রাহক।"
+   ],
+   [
+    "A place where birds are kept",
+    "aviary",
+    "apiary",
+    "aquarium",
+    "nursery",
+    "aviary = পক্ষীশালা।"
+   ],
+   [
+    "A place where bees are kept",
+    "apiary",
+    "aviary",
+    "hive park",
+    "sty",
+    "apiary = মৌমাছি পালনের জায়গা।"
+   ],
+   [
+    "The killing of a king",
+    "regicide",
+    "homicide",
+    "genocide",
+    "patricide",
+    "regicide = রাজহত্যা।"
+   ],
+   [
+    "That which is certain to happen",
+    "inevitable",
+    "invisible",
+    "incredible",
+    "impossible",
+    "inevitable = অনিবার্য।"
+   ],
+   [
+    "One who is unable to pay debts",
+    "insolvent",
+    "solvent",
+    "miser",
+    "debtor",
+    "insolvent = দেউলিয়া।"
+   ],
+   [
+    "An office for which no salary is paid",
+    "honorary",
+    "voluntary job",
+    "sinecure",
+    "temporary",
+    "honorary = অবৈতনিক।"
+   ]
+  ]
+ },
+ {
+  "slug": "english-voice",
+  "name": "Voice change",
+  "note": "<li>Passive = be verb + past participle</li><li>Present continuous → is/am/are <b>being</b> + V3</li><li>Modal → modal + <b>be</b> + V3</li><li>আদেশ → Let + object + be + V3</li>",
+  "qs": [
+   [
+    "Passive of: He writes a letter.",
+    "A letter is written by him.",
+    "A letter was written by him.",
+    "A letter is being written by him.",
+    "A letter has been written by him.",
+    "Simple present → is + V3।"
+   ],
+   [
+    "Passive of: She sang a song.",
+    "A song was sung by her.",
+    "A song is sung by her.",
+    "A song has been sung by her.",
+    "A song was being sung by her.",
+    "Simple past → was + V3।"
+   ],
+   [
+    "Passive of: They are playing football.",
+    "Football is being played by them.",
+    "Football is played by them.",
+    "Football was being played by them.",
+    "Football has been played by them.",
+    "Present continuous → is being + V3।"
+   ],
+   [
+    "Passive of: I have finished the work.",
+    "The work has been finished by me.",
+    "The work was finished by me.",
+    "The work had been finished by me.",
+    "The work is finished by me.",
+    "Present perfect → has been + V3।"
+   ],
+   [
+    "Passive of: He will help me.",
+    "I will be helped by him.",
+    "I shall have been helped by him.",
+    "I am helped by him.",
+    "I would be helped by him.",
+    "Future → will be + V3।"
+   ],
+   [
+    "Passive of: Open the door.",
+    "Let the door be opened.",
+    "Let the door is opened.",
+    "The door is opened.",
+    "The door should open.",
+    "আদেশ: Let + obj + be + V3।"
+   ],
+   [
+    "Passive of: You must do your duty.",
+    "Your duty must be done.",
+    "Your duty must done.",
+    "Your duty is must be done.",
+    "Your duty must have done.",
+    "Modal + be + V3।"
+   ],
+   [
+    "Passive of: Who broke the glass?",
+    "By whom was the glass broken?",
+    "By who the glass was broken?",
+    "Who was broken the glass?",
+    "By whom is the glass broken?",
+    "Who → By whom + was।"
+   ],
+   [
+    "Passive of: The police caught the thief.",
+    "The thief was caught by the police.",
+    "The thief is caught by the police.",
+    "The thief has caught by the police.",
+    "The thief was catching by the police.",
+    "Simple past → was caught।"
+   ],
+   [
+    "Passive of: She was writing a novel.",
+    "A novel was being written by her.",
+    "A novel was written by her.",
+    "A novel is being written by her.",
+    "A novel had been written by her.",
+    "Past continuous → was being + V3।"
+   ],
+   [
+    "Passive of: I know him.",
+    "He is known to me.",
+    "He is known by me.",
+    "He was known to me.",
+    "He knows to me.",
+    "know-এর পরে to।"
+   ],
+   [
+    "Passive of: His behaviour surprised me.",
+    "I was surprised at his behaviour.",
+    "I was surprised by to his behaviour.",
+    "I am surprised with his behaviour.",
+    "I surprised at his behaviour.",
+    "surprised at।"
+   ],
+   [
+    "Active of: The match was won by India.",
+    "India won the match.",
+    "India wins the match.",
+    "India has won the match.",
+    "India was winning the match.",
+    "was won → won।"
+   ],
+   [
+    "Active of: Rice is eaten by us.",
+    "We eat rice.",
+    "We ate rice.",
+    "We are eating rice.",
+    "We have eaten rice.",
+    "is eaten → eat।"
+   ],
+   [
+    "Passive of: He had sold the house.",
+    "The house had been sold by him.",
+    "The house has been sold by him.",
+    "The house was sold by him.",
+    "The house had sold by him.",
+    "Past perfect → had been + V3।"
+   ],
+   [
+    "Passive of: The teacher is teaching us.",
+    "We are being taught by the teacher.",
+    "We are taught by the teacher.",
+    "We were being taught by the teacher.",
+    "We have been taught by the teacher.",
+    "is teaching → are being taught।"
+   ]
+  ]
+ }
+]

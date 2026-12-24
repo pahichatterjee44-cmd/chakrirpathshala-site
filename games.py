@@ -105,6 +105,11 @@ GAMES = [
  ("history-timeline", "⏳", "ইতিহাসের সময়রেখা", "৪টে ঘটনা আগে-পরে সাজান — পলাশি থেকে স্বাধীনতা, সাল মনে রাখার সেরা খেলা।"),
  ("world-quiz", "🌍", "বিশ্বের রাজধানী ও মুদ্রা", "দেশ দেখে রাজধানী বা মুদ্রা বাছুন — প্রতিবেশী দেশ থেকে ইউরোপ-আমেরিকা।"),
 ]
+GAMES += [
+ ("math-sprint", "⚡", "অঙ্কের ঝড় — ৬০ সেকেন্ড", "যোগ, বিয়োগ, গুণ, ভাগ, শতকরা — এক মিনিটে কটা পারেন? পরীক্ষার হিসাবের গতি বাড়ান।"),
+ ("gk-run", "🏃", "জিকে দৌড় — ৩টে জীবন", "একটার পর একটা প্রশ্ন, তিনবার ভুল হলেই শেষ। নিজের সেরা স্কোর ভাঙুন।"),
+ ("match", "🧩", "মিলিয়ে দাও", "জাতীয় উদ্যান, নৃত্য, বই, ভিটামিন — জোড়া মিলিয়ে মনে রাখুন।"),
+]
 
 GAME_CSS = """<style>
 .gwrap{max-width:980px;margin:0 auto}
@@ -122,6 +127,7 @@ GAME_CSS = """<style>
 .gmap path.ok{fill:#22c55e}.gmap path.bad{fill:#ff4d6d}.gmap path.hint{fill:#ffb020}.gmap path.sel{fill:#60a5fa}
 .gopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .gopts button{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px;font:inherit;cursor:pointer;text-align:left}
+.gopts button.sel{background:#dbeafe;border-color:#3b82f6}
 .gopts button.ok{background:#dcfce7;border-color:#22c55e}.gopts button.bad{background:#ffe4e6;border-color:#ff4d6d}
 .gnext{display:inline-block;margin-top:12px}.gnext[hidden]{display:none}
 .tl{display:flex;flex-direction:column;gap:8px}
@@ -219,6 +225,67 @@ NX.onclick=next;S.textContent='সঠিক ০ / ০';next();
 </script>""" % json.dumps(WORLD, ensure_ascii=False)
 
 
+PAIRS = [
+ ("জাতীয় উদ্যান → রাজ্য", [("কাজিরাঙা", "অসম"), ("জিম করবেট", "উত্তরাখণ্ড"), ("গির", "গুজরাট"), ("পেরিয়ার", "কেরল"), ("কানহা", "মধ্যপ্রদেশ"), ("রণথম্ভোর", "রাজস্থান"), ("বান্দিপুর", "কর্ণাটক"), ("সিমলিপাল", "ওড়িশা")]),
+ ("নৃত্য → রাজ্য", [("ভরতনাট্যম", "তামিলনাড়ু"), ("কথাকলি", "কেরল"), ("কুচিপুড়ি", "অন্ধ্রপ্রদেশ"), ("ওডিসি", "ওড়িশা"), ("সত্রিয়া", "অসম"), ("গরবা", "গুজরাট"), ("ভাংড়া", "পাঞ্জাব"), ("লাবণী", "মহারাষ্ট্র")]),
+ ("বই → লেখক", [("গীতাঞ্জলি", "রবীন্দ্রনাথ ঠাকুর"), ("আনন্দমঠ", "বঙ্কিমচন্দ্র"), ("পথের পাঁচালী", "বিভূতিভূষণ"), ("অগ্নিবীণা", "নজরুল ইসলাম"), ("মেঘনাদবধ কাব্য", "মধুসূদন দত্ত"), ("নীল দর্পণ", "দীনবন্ধু মিত্র"), ("গণদেবতা", "তারাশঙ্কর"), ("ডিসকভারি অফ ইন্ডিয়া", "জওহরলাল নেহরু")]),
+ ("ভিটামিন → অভাবের রোগ", [("ভিটামিন A", "রাতকানা"), ("ভিটামিন B1", "বেরিবেরি"), ("ভিটামিন B3", "পেলেগ্রা"), ("ভিটামিন C", "স্কার্ভি"), ("ভিটামিন D", "রিকেট"), ("ভিটামিন K", "রক্ত জমাট না বাঁধা"), ("আয়োডিন", "গলগণ্ড"), ("লোহা", "রক্তাল্পতা")]),
+ ("যন্ত্র → কী মাপে", [("ব্যারোমিটার", "বায়ুর চাপ"), ("হাইগ্রোমিটার", "আর্দ্রতা"), ("সিসমোগ্রাফ", "ভূমিকম্প"), ("অ্যানিমোমিটার", "বায়ুর বেগ"), ("ল্যাক্টোমিটার", "দুধের বিশুদ্ধতা"), ("অ্যামিটার", "তড়িৎ প্রবাহ"), ("ওডোমিটার", "গাড়ির অতিক্রান্ত দূরত্ব"), ("স্ফিগমোম্যানোমিটার", "রক্তচাপ")]),
+]
+
+COMMON_JS = """function bn(n){return String(n).replace(/[0-9]/g,function(d){return '০১২৩৪৫৬৭৮৯'[d]})}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=ri(0,i);var t=a[i];a[i]=a[j];a[j]=t}return a}
+function best(k,v){try{var b=+localStorage.getItem(k)||0;if(v>b){localStorage.setItem(k,v);b=v}return b}catch(e){return v||0}}
+var Q=document.getElementById('gq'),S=document.getElementById('gs'),OP=document.getElementById('gopts'),NX=document.getElementById('gnext');
+function opt(t,fn){var b=document.createElement('button');b.textContent=t;b.onclick=function(){fn(b)};OP.appendChild(b);return b}"""
+
+def sprint_js():
+    return "<script>(function(){" + COMMON_JS + """
+var score=0,left=60,timer=null,on=false;
+function make(){var k=ri(0,4),a,b,q,v;
+ if(k===0){a=ri(17,99);b=ri(17,99);q=a+' + '+b;v=a+b}
+ else if(k===1){a=ri(50,200);b=ri(11,49);q=a+' − '+b;v=a-b}
+ else if(k===2){a=ri(6,25);b=ri(3,12);q=a+' × '+b;v=a*b}
+ else if(k===3){b=ri(3,15);v=ri(4,25);q=(b*v)+' ÷ '+b}
+ else{var p=[10,20,25,50,75][ri(0,4)];b=ri(2,30)*20;q=b+'-এর '+p+'%';v=b*p/100}
+ return [bn(q),v]}
+function next(){if(!on)return;var m=make();Q.innerHTML='<b style="font-size:1.8rem">'+m[0]+' = ?</b>';OP.innerHTML='';var o=[m[1]];while(o.length<4){var x=m[1]+[-10,-2,-1,1,2,10][ri(0,5)];if(x>=0&&o.indexOf(x)<0)o.push(x)}
+ shuffle(o).forEach(function(x){opt(bn(x),function(){if(!on)return;if(x===m[1])score++;else left=Math.max(0,left-3);show();next()})})}
+function show(){S.textContent='সময় '+bn(left)+' সে · স্কোর '+bn(score)+' · সেরা '+bn(best('cp-sprint',0))}
+function start(){score=0;left=60;on=true;NX.hidden=true;show();next();timer=setInterval(function(){left--;if(left<=0){left=0;clearInterval(timer);on=false;OP.innerHTML='';var b=best('cp-sprint',score);Q.innerHTML='⏱ সময় শেষ! সঠিক <b>'+bn(score)+'</b>টা · সেরা '+bn(b);NX.textContent='আবার খেলুন';NX.hidden=false}show()},1000)}
+NX.onclick=start;Q.innerHTML='৬০ সেকেন্ড। ভুল হলে ৩ সেকেন্ড কাটবে।';NX.textContent='▶ শুরু';NX.hidden=false;show();
+})();</script>"""
+
+def gkrun_js():
+    bank = []
+    qd = os.path.join(HERE, "content", "quizbank")
+    for f in sorted(os.listdir(qd)):
+        if f.endswith(".json"):
+            bank += [[q["q"], q["o"], q["a"], q["e"]] for q in json.load(open(os.path.join(qd, f), encoding="utf-8"))["qs"]]
+    return "<script>(function(){" + COMMON_JS + """
+var B=%s,order=[],i=0,score=0,life=3,lock=false;
+function show(){S.textContent='জীবন '+'❤️'.repeat(life)+' · স্কোর '+bn(score)+' · সেরা '+bn(best('cp-gkrun',score))}
+function next(){if(i>=order.length){order=shuffle(B.slice());i=0}var q=order[i++];lock=false;NX.hidden=true;OP.innerHTML='';Q.textContent=q[0];
+ q[1].forEach(function(t,k){opt(t,function(b){if(lock)return;lock=true;if(k===q[2]){score++;b.classList.add('ok')}else{life--;b.classList.add('bad');OP.children[q[2]].classList.add('ok')}
+  var d=document.createElement('div');d.style.marginTop='8px';d.style.fontSize='.95rem';d.textContent=q[3];Q.appendChild(d);show();NX.textContent=life?'পরের প্রশ্ন →':'আবার খেলুন';NX.hidden=false})})}
+NX.onclick=function(){if(!life){life=3;score=0;order=[];show()}next()};order=shuffle(B.slice());show();next();
+})();</script>""" % json.dumps(bank, ensure_ascii=False).replace("</", "<\\/")
+
+def match_js():
+    return "<script>(function(){" + COMMON_JS + """
+var P=%s,cat=0,sel=null,done=0,miss=0,set=[];
+var bar=document.querySelector('.gbar');
+P.forEach(function(c,i){var b=document.createElement('button');b.textContent=c[0];if(!i)b.className='on';b.onclick=function(){[].forEach.call(bar.children,function(x){x.classList.remove('on')});b.classList.add('on');cat=i;next()};bar.appendChild(b)});
+function stat(){S.textContent='মিলেছে '+bn(done)+' / '+bn(set.length)+' · ভুল '+bn(miss)}
+function next(){sel=null;done=0;miss=0;NX.hidden=true;OP.innerHTML='';set=shuffle(P[cat][1].slice()).slice(0,5);Q.innerHTML='বাঁ দিকের একটায় টিপুন, তারপর ডান দিকের জোড়ায়।';
+ var R=shuffle(set.map(function(p){return p[1]}));
+ set.forEach(function(p,i){var a=opt(p[0],function(b){if(b.disabled)return;if(sel)sel.classList.remove('sel');sel=b;b.classList.add('sel')});a.dataset.v=p[1];
+  opt(R[i],function(b){if(!sel||b.disabled)return;if(sel.dataset.v===b.textContent){sel.classList.remove('sel');sel.classList.add('ok');b.classList.add('ok');sel.disabled=b.disabled=true;sel=null;done++;if(done===set.length){Q.innerHTML=miss?'✅ সব মিলেছে!':'🏆 একবারও ভুল না করে সব মিলিয়েছেন!';NX.hidden=false}}else{miss++;b.classList.add('bad');setTimeout(function(){b.classList.remove('bad')},600)}stat()})});
+ stat()}
+NX.onclick=next;next();
+})();</script>""" % json.dumps(PAIRS, ensure_ascii=False)
+
 def pages(head, header, FOOT, breadcrumb, tg_band, BASE):
     out = {}
     cards = "".join(f'<a class="ncard rv d{i%3+1}" href="/games/{s}/"><span class="ntag">ফ্রি গেম</span><h3>{ic} {t}</h3><p>{d}</p><span class="nmeta">খেলুন →</span></a>' for i, (s, ic, t, d) in enumerate(GAMES))
@@ -287,4 +354,16 @@ def pages(head, header, FOOT, breadcrumb, tg_band, BASE):
 <div class="gq" id="gq" aria-live="polite"></div><div class="gstat"><span id="gs"></span></div>
 <div class="gopts" id="gopts"></div><div style="text-align:center"><button class="btn pri gnext" id="gnext" hidden>পরের প্রশ্ন →</button></div>""",
         world_js())
+    for slug, ic, name, d, body, js, guide in [
+        ("math-sprint", "⚡", "অঙ্কের ঝড়", "৬০ সেকেন্ডে যত পারেন হিসাব করুন।", "", sprint_js(),
+         "<h2>হিসাবের গতি কেন দরকার</h2><p>Clerkship, রেল বা SSC-র অঙ্কে পদ্ধতি জানা থাকলেও সময় যায় গুণ-ভাগে। রোজ তিনবার খেলুন আর সেরা স্কোর বাড়ান।</p><p><a href='/practice/simplification/'>সরলীকরণ টেস্ট</a> · <a href='/practice/percentage/'>শতকরা টেস্ট</a></p>"),
+        ("gk-run", "🏃", "জিকে দৌড়", "তিনটে জীবন — কত দূর যেতে পারেন?", "", gkrun_js(),
+         "<h2>কীভাবে খেলবেন</h2><p>প্রশ্নগুলো ইতিহাস, ভূগোল, সংবিধান, বিজ্ঞান, পশ্চিমবঙ্গ, কম্পিউটার ও খেলা থেকে। উত্তর দিলেই এক লাইনের ব্যাখ্যা দেখা যায়।</p><p><a href='/practice/'>অধ্যায়ভিত্তিক টেস্ট</a> · <a href='/quiz/'>বিষয় ধরে কুইজ</a></p>"),
+        ("match", "🧩", "মিলিয়ে দাও", "পাঁচটা জোড়া মেলান।", '<div class="gbar"></div>', match_js(),
+         "<h2>জোড়া মিলিয়ে মনে রাখা</h2><p>উদ্যান-রাজ্য, নৃত্য-রাজ্য, বই-লেখক, ভিটামিন-রোগ, যন্ত্র-কাজ — পরীক্ষায় এগুলো জোড়া হিসেবেই আসে।</p><p><a href='/practice/gk-general-science/'>বিজ্ঞান টেস্ট</a> · <a href='/map/'>ম্যাপে পড়া</a></p>")]:
+        GUIDE[slug] = guide + "<h2>পরীক্ষার প্রস্তুতিতে কীভাবে কাজে লাগাবেন</h2><p>পড়ার ফাঁকে পাঁচ মিনিট খেলুন। যে প্রশ্ন বা হিসাবে আটকাবেন, সেটা খাতায় লিখে রাখুন এবং সেই অধ্যায়ের টেস্ট দিন। খেলা পুরো পড়ার বদলি নয়, তবে ঝালিয়ে নেওয়ার সহজ উপায়। কোনো অ্যাপ নামাতে বা অ্যাকাউন্ট খুলতে হয় না, আর সেরা স্কোর আপনার নিজের ফোনেই থাকে।</p><p><a href='/mock/'>পুরো পেপারের ফ্রি মক টেস্ট</a> · <a href='/games/'>আরও গেম</a></p>"
+        out[f"games/{slug}/index.html"] = game_page(slug, f"{name} — ফ্রি অনলাইন গেম (বাংলায়) | চাকরির পাঠশালা",
+            f"{name}: {d} WBPSC, WBP, রেল ও SSC-র চাকরির পরীক্ষার প্রস্তুতি খেলতে খেলতে — মোবাইল বা কম্পিউটারে, লগইন ছাড়া, পুরো ফ্রি।", f"{ic} {name}", d,
+            body + """<div class="gq" id="gq" aria-live="polite"></div><div class="gstat"><span id="gs"></span></div>
+<div class="gopts" id="gopts" %s></div><div style="text-align:center"><button class="btn pri gnext" id="gnext" hidden>আবার →</button></div>""" % ('style="grid-template-columns:1fr 1fr"' if slug == "match" else ""), js)
     return out

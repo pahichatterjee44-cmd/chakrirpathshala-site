@@ -247,7 +247,7 @@ def motiv_line():
     return MOTIV[d.toordinal() % len(MOTIV)]
 
 def header(active):
-    items = [("/", "হোম"), ("/mock/", "🎯 মক টেস্ট"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/quiz/", "কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/map/", "🗺️ ম্যাপ"), ("/games/", "🎮 গেম"), ("/typing/", "⌨️ টাইপিং"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
+    items = [("/", "হোম"), ("/mock/", "🎯 মক টেস্ট"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/practice/", "অধ্যায় টেস্ট"), ("/quiz/", "কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/map/", "🗺️ ম্যাপ"), ("/games/", "🎮 গেম"), ("/typing/", "⌨️ টাইপিং"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
     a = "".join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in items)
     return f"""<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="চাকরির পাঠশালা — হোম"><span class="mark">📚</span>চাকরির পাঠশালা</a>
@@ -350,7 +350,7 @@ def tg_band(shop=True):
 <div class="tgicon" aria-hidden="true">✈️</div></div></div></section>"""
 
 # সামনের বড় পরীক্ষা (শেষ দিন, লেখা, লিংক) — শেষ দিন পেরোলে হোম থেকে নিজে সরে যায়। শুধু যাচাই করা তারিখ।
-UPCOMING = [("2026-12-27", "WBPSC Clerkship Part-I: ২৬ ও ২৭ ডিসেম্বর", "সেশনের সময়, সিলেবাস, শেষ ১৫ দিনের রুটিন আর ৫টা ফ্রি মক এক পাতায়", "/pyq/wbpsc-clerkship/")]
+UPCOMING = [("2026-12-27", "⚡ Clerkship শেষ মুহূর্তের রিভিশন — এক পাতায়", "অঙ্কের সূত্র, ইংরেজির নিয়ম, জিকে ওয়ান-লাইনার, ৯০ মিনিটের কৌশল আর ফ্রি টেস্ট", "/clerkship-last-minute/"), ("2026-12-27", "WBPSC Clerkship Part-I: ২৬ ও ২৭ ডিসেম্বর", "সেশনের সময়, সিলেবাস, শেষ ১৫ দিনের রুটিন আর ৫টা ফ্রি মক এক পাতায়", "/pyq/wbpsc-clerkship/")]
 def exam_banner():
     return "".join(f'<a class="brbanner rv" href="{u}" style="margin-bottom:14px"><span class="fire">🗓️</span><div><b>{t}</b><span>{d} →</span></div></a>' for end, t, d, u in UPCOMING if TODAY <= end)
 
@@ -402,7 +402,8 @@ def page_home(notes=()):
 <a class="ncard rv d2" href="/current-affairs/monthly/"><span class="ntag">মাসিক · এক্সক্লুসিভ</span><h3>📅 মাসের কারেন্ট অ্যাফেয়ার্স</h3><p>পুরো মাসের সেরা খবর এক পাতায়, পরীক্ষার আগে রিভিশনের জন্য।</p><span class="nmeta">দেখুন →</span></a>
 <a class="ncard rv" href="/gk/"><span class="ntag">ছবি দিয়ে জিকে</span><h3>🧠 অধ্যায় ধরে জিকে</h3><p>ইতিহাস, ভূগোল, পরিবেশ — ছবি আর ফ্লোচার্টে বোঝানো, সঙ্গে সম্ভাব্য প্রশ্ন।</p><span class="nmeta">পড়ুন →</span></a>
 <a class="ncard rv d1" href="/pyq/"><span class="ntag">পরীক্ষা বিশ্লেষণ</span><h3>📊 কোন পরীক্ষায় কোথা থেকে কত নম্বর</h3><p>WBP, WBPSC, রেল, SSC আর কম-জানা পরীক্ষার নম্বরের ভাগ ছবিতে।</p><span class="nmeta">দেখুন →</span></a>
-<a class="ncard rv d2" href="/games/"><span class="ntag">ফ্রি গেম</span><h3>🎮 ম্যাপ ও ইতিহাসের গেম</h3><p>ম্যাপে রাজ্য খুঁজুন, সীমান্ত চিনুন, ইতিহাসের সাল সাজান।</p><span class="nmeta">খেলুন →</span></a>
+<a class="ncard rv d1" href="/practice/"><span class="ntag">নতুন · ফ্রি</span><h3>📝 অধ্যায়ভিত্তিক টেস্ট</h3><p>অঙ্ক, রিজনিং, ইংরেজি, জিকে — অধ্যায় ধরে ১৩০০+ প্রশ্ন, প্রতিটার ব্যাখ্যা।</p><span class="nmeta">টেস্ট দিন →</span></a>
+<a class="ncard rv d2" href="/games/"><span class="ntag">ফ্রি গেম</span><h3>🎮 ছয়টা জিকে গেম</h3><p>অঙ্কের ঝড়, জিকে দৌড়, মিলিয়ে দাও, ম্যাপ, সময়রেখা ও রাজধানী।</p><span class="nmeta">খেলুন →</span></a>
 <a class="ncard rv" href="/typing/"><span class="ntag">নতুন · রোজ</span><h3>⌨️ ইংরেজি টাইপিং প্র্যাকটিস</h3><p>রোজ নতুন প্যারাগ্রাফ, টাইমার আর স্পিডের হিসাব — Clerkship-এর ২০ WPM-এর জন্য।</p><span class="nmeta">শুরু করুন →</span></a>
 </div></div></section>
 
@@ -862,7 +863,10 @@ def main():
     write("notes/index.html", page_notes_index(notes))
     for n in notes: write(f"notes/{n['slug']}/index.html", page_note(n, notes))
     write("feed.xml", rss(notes))
-    import games, pyq, extra, pyq_analysis, mocktest, mapstudy, typingtest
+    import games, pyq, extra, pyq_analysis, mocktest, mapstudy, typingtest, practice, lastmin
+    pr_pages = practice.pages(head, header, FOOT, breadcrumb, tg_band, BASE)
+    lm_pages = lastmin.pages(head, header, FOOT, breadcrumb, tg_band, quiz_html)
+    for p, html in list(pr_pages.items()) + list(lm_pages.items()): write(p, html)
     for p, html in typingtest.pages(head, header, FOOT, breadcrumb, tg_band).items(): write(p, html)
     map_pages = mapstudy.pages(head, header, FOOT, breadcrumb, tg_band, bn, quiz_html, BASE, map_cta)
     for p, html in map_pages.items(): write(p, html)
@@ -899,6 +903,7 @@ def main():
     urls += [("/" + p[:-len("index.html")], "0.9", "weekly", "") for p in an_pages]
     urls += [("/" + p[:-len("index.html")], "0.8", "weekly", "") for p in list(games.pages(head, header, FOOT, breadcrumb, tg_band, BASE)) + list(pyq.pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY)) + list(extra_pages) if p.count("/") > 1 and p.endswith("index.html") and p not in ("games/index.html", "pyq/index.html", "gk/index.html", "quiz/index.html", "current-affairs/monthly/index.html")]
     urls += [("/" + p[:-len("index.html")], "0.9" if p.count("/") < 3 else "0.7", "weekly", "") for p, html in mock_pages.items() if 'content="noindex' not in html]
+    urls += [("/" + p[:-len("index.html")], "0.9" if p.count("/") < 3 else "0.7", "weekly", "") for p in list(pr_pages) + list(lm_pages)]
     LM = {f"/pyq/{e['slug']}/": e["checked"] for e in pyq.EXAMS if e.get("checked")}
     LM.update({u: "2026-12-10" for u, *_ in urls if u.startswith("/map/")})  # ম্যাপের পাতা বদলালে এই তারিখ বদলাও
     urls = [(u, p, c, lm or LM.get(u, "")) for u, p, c, lm in urls]

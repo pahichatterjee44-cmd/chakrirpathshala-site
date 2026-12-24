@@ -1,0 +1,354 @@
+[
+ {
+  "slug": "percentage",
+  "sec": "অঙ্ক",
+  "name": "শতকরা",
+  "sets": [
+   "percentage-1",
+   "percentage-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "profit-loss",
+  "sec": "অঙ্ক",
+  "name": "লাভ-ক্ষতি",
+  "sets": [
+   "profit-loss-1",
+   "profit-loss-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "discount",
+  "sec": "অঙ্ক",
+  "name": "ছাড়",
+  "sets": [
+   "discount-1",
+   "discount-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "simple-interest",
+  "sec": "অঙ্ক",
+  "name": "সরল সুদ",
+  "sets": [
+   "simple-interest-1",
+   "simple-interest-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "compound-interest",
+  "sec": "অঙ্ক",
+  "name": "চক্রবৃদ্ধি সুদ",
+  "sets": [
+   "compound-interest-1",
+   "compound-interest-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "ratio",
+  "sec": "অঙ্ক",
+  "name": "অনুপাত",
+  "sets": [
+   "ratio-1",
+   "ratio-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "average",
+  "sec": "অঙ্ক",
+  "name": "গড়",
+  "sets": [
+   "average-1",
+   "average-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "time-work",
+  "sec": "অঙ্ক",
+  "name": "কাজ ও সময়",
+  "sets": [
+   "time-work-1",
+   "time-work-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "speed-distance",
+  "sec": "অঙ্ক",
+  "name": "গতি ও দূরত্ব",
+  "sets": [
+   "speed-distance-1",
+   "speed-distance-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "train",
+  "sec": "অঙ্ক",
+  "name": "ট্রেনের অঙ্ক",
+  "sets": [
+   "train-1",
+   "train-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "boat-stream",
+  "sec": "অঙ্ক",
+  "name": "নৌকা ও স্রোত",
+  "sets": [
+   "boat-stream-1",
+   "boat-stream-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "pipes-cisterns",
+  "sec": "অঙ্ক",
+  "name": "নল ও চৌবাচ্চা",
+  "sets": [
+   "pipes-cisterns-1",
+   "pipes-cisterns-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "lcm-hcf",
+  "sec": "অঙ্ক",
+  "name": "ল.সা.গু ও গ.সা.গু",
+  "sets": [
+   "lcm-hcf-1",
+   "lcm-hcf-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "number-system",
+  "sec": "অঙ্ক",
+  "name": "সংখ্যা পদ্ধতি",
+  "sets": [
+   "number-system-1",
+   "number-system-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "mensuration",
+  "sec": "অঙ্ক",
+  "name": "পরিমিতি",
+  "sets": [
+   "mensuration-1",
+   "mensuration-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "age",
+  "sec": "অঙ্ক",
+  "name": "বয়সের অঙ্ক",
+  "sets": [
+   "age-1",
+   "age-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "simplification",
+  "sec": "অঙ্ক",
+  "name": "সরলীকরণ",
+  "sets": [
+   "simplification-1",
+   "simplification-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "number-series",
+  "sec": "রিজনিং",
+  "name": "সংখ্যার ধারা",
+  "sets": [
+   "number-series-1",
+   "number-series-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "coding-decoding",
+  "sec": "রিজনিং",
+  "name": "সাংকেতিক ভাষা",
+  "sets": [
+   "coding-decoding-1",
+   "coding-decoding-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "direction",
+  "sec": "রিজনিং",
+  "name": "দিক নির্ণয়",
+  "sets": [
+   "direction-1",
+   "direction-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "ranking",
+  "sec": "রিজনিং",
+  "name": "সারিতে স্থান",
+  "sets": [
+   "ranking-1",
+   "ranking-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "calendar",
+  "sec": "রিজনিং",
+  "name": "দিনপঞ্জি",
+  "sets": [
+   "calendar-1",
+   "calendar-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "clock",
+  "sec": "রিজনিং",
+  "name": "ঘড়ি",
+  "sets": [
+   "clock-1",
+   "clock-2"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "gk-ancient-india",
+  "sec": "সাধারণ জ্ঞান",
+  "name": "প্রাচীন ভারতের ইতিহাস",
+  "sets": [
+   "gk-ancient-india"
+  ],
+  "n": 35
+ },
+ {
+  "slug": "gk-computer-basics",
+  "sec": "সাধারণ জ্ঞান",
+  "name": "কম্পিউটার ও বিবিধ",
+  "sets": [
+   "gk-computer-basics"
+  ],
+  "n": 35
+ },
+ {
+  "slug": "gk-general-science",
+  "sec": "সাধারণ জ্ঞান",
+  "name": "সাধারণ বিজ্ঞান",
+  "sets": [
+   "gk-general-science"
+  ],
+  "n": 35
+ },
+ {
+  "slug": "gk-india-geography",
+  "sec": "সাধারণ জ্ঞান",
+  "name": "ভারতের ভূগোল",
+  "sets": [
+   "gk-india-geography"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "gk-medieval-modern-india",
+  "sec": "সাধারণ জ্ঞান",
+  "name": "মধ্যযুগ ও আধুনিক ভারতের ইতিহাস",
+  "sets": [
+   "gk-medieval-modern-india"
+  ],
+  "n": 35
+ },
+ {
+  "slug": "gk-polity",
+  "sec": "সাধারণ জ্ঞান",
+  "name": "সংবিধান ও রাজনীতি",
+  "sets": [
+   "gk-polity"
+  ],
+  "n": 40
+ },
+ {
+  "slug": "gk-sports-books-awards",
+  "sec": "সাধারণ জ্ঞান",
+  "name": "খেলা, বই ও পুরস্কার",
+  "sets": [
+   "gk-sports-books-awards"
+  ],
+  "n": 30
+ },
+ {
+  "slug": "gk-west-bengal-gk",
+  "sec": "সাধারণ জ্ঞান",
+  "name": "পশ্চিমবঙ্গের জিকে",
+  "sets": [
+   "gk-west-bengal-gk"
+  ],
+  "n": 35
+ },
+ {
+  "slug": "english-preposition",
+  "sec": "ইংরেজি",
+  "name": "Preposition",
+  "sets": [
+   "english-preposition"
+  ],
+  "n": 20,
+  "note": "<li>good / bad <b>at</b> কোনো কাজে</li><li>afraid / proud / fond <b>of</b></li><li>die <b>of</b> রোগে, die <b>from</b> কারণে</li><li>নির্দিষ্ট সময়ে <b>at</b>, দিনে <b>on</b>, মাস-সালে <b>in</b></li>"
+ },
+ {
+  "slug": "english-synonym",
+  "sec": "ইংরেজি",
+  "name": "Synonym",
+  "sets": [
+   "english-synonym"
+  ],
+  "n": 20,
+  "note": "<li>শব্দটি বাক্যে বসিয়ে দেখুন</li><li>বিপরীত অর্থের অপশন ফাঁদ হিসেবে থাকে</li><li>রোজ ১০টা শব্দ খাতায় লিখে আবার পড়ুন</li>"
+ },
+ {
+  "slug": "english-antonym",
+  "sec": "ইংরেজি",
+  "name": "Antonym",
+  "sets": [
+   "english-antonym"
+  ],
+  "n": 20,
+  "note": "<li>আগে শব্দটির অর্থ ভাবুন, তারপর উল্টোটা</li><li>অপশনে সমার্থক শব্দ ফাঁদ হিসেবে থাকে</li><li>un-, in-, dis- দিয়ে অনেক বিপরীত শব্দ হয়</li>"
+ },
+ {
+  "slug": "english-one-word",
+  "sec": "ইংরেজি",
+  "name": "One-word substitution",
+  "sets": [
+   "english-one-word"
+  ],
+  "n": 20,
+  "note": "<li>-cide = হত্যা, -logy = বিদ্যা, -cracy = শাসন</li><li>omni- = সব, bi- = দুই, auto- = নিজে</li><li>-phobia = ভয়, -phile = প্রেমী</li>"
+ },
+ {
+  "slug": "english-voice",
+  "sec": "ইংরেজি",
+  "name": "Voice change",
+  "sets": [
+   "english-voice"
+  ],
+  "n": 16,
+  "note": "<li>Passive = be verb + past participle</li><li>Present continuous → is/am/are <b>being</b> + V3</li><li>Modal → modal + <b>be</b> + V3</li><li>আদেশ → Let + object + be + V3</li>"
+ }
+]
