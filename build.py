@@ -403,6 +403,8 @@ def page_home(notes=()):
 <a class="ncard rv" href="/gk/"><span class="ntag">ছবি দিয়ে জিকে</span><h3>🧠 অধ্যায় ধরে জিকে</h3><p>ইতিহাস, ভূগোল, পরিবেশ — ছবি আর ফ্লোচার্টে বোঝানো, সঙ্গে সম্ভাব্য প্রশ্ন।</p><span class="nmeta">পড়ুন →</span></a>
 <a class="ncard rv d1" href="/pyq/"><span class="ntag">পরীক্ষা বিশ্লেষণ</span><h3>📊 কোন পরীক্ষায় কোথা থেকে কত নম্বর</h3><p>WBP, WBPSC, রেল, SSC আর কম-জানা পরীক্ষার নম্বরের ভাগ ছবিতে।</p><span class="nmeta">দেখুন →</span></a>
 <a class="ncard rv d1" href="/daily/"><span class="ntag">রোজ নতুন</span><h3>📅 আজকের ১০ প্রশ্ন</h3><p>পাঁচ মিনিটের কুইজ, টানা দিনের হিসেব আর নিজের ভুল খাতা।</p><span class="nmeta">খেলুন →</span></a>
+<a class="ncard rv d3" href="/ssc-gd/"><span class="ntag">নতুন</span><h3>🛡️ SSC GD ২০২৭</h3><p>পরীক্ষার ছক আর দুটো ফ্রি মডেল টেস্ট।</p><span class="nmeta">দেখুন →</span></a>
+<a class="ncard rv d1" href="/rrb-group-d/"><span class="ntag">৩৫,৬০০ পদ অনুমোদিত</span><h3>🚂 রেল গ্রুপ ডি</h3><p>প্রস্তুতির ছক আর দুটো ফ্রি মডেল টেস্ট।</p><span class="nmeta">দেখুন →</span></a>
 <a class="ncard rv d2" href="/rrb-ntpc-ug/"><span class="ntag">পরীক্ষা ২ জানুয়ারি থেকে</span><h3>🚆 RRB NTPC UG</h3><p>পড়ার ছক আর দুটো ফ্রি মডেল টেস্ট।</p><span class="nmeta">দেখুন →</span></a>
 <a class="ncard rv d2" href="/chart/"><span class="ntag">নতুন · ফ্রি</span><h3>📋 তালিকা ও ফ্ল্যাশকার্ড</h3><p>রাজধানী, দিবস, SI একক, বই-লেখক, বর্গ-ঘন — সঙ্গে ফ্রি PDF।</p><span class="nmeta">পড়ুন →</span></a>
 <a class="ncard rv d1" href="/practice/"><span class="ntag">নতুন · ফ্রি</span><h3>📝 অধ্যায়ভিত্তিক টেস্ট</h3><p>অঙ্ক, রিজনিং, ইংরেজি, জিকে — অধ্যায় ধরে ১৯০০+ প্রশ্ন, প্রতিটার ব্যাখ্যা।</p><span class="nmeta">টেস্ট দিন →</span></a>
@@ -919,7 +921,7 @@ def main():
     write("sitemap.xml", sm)
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write("site.webmanifest", json.dumps({"name": "চাকরির পাঠশালা", "short_name": "পাঠশালা", "start_url": "/", "display": "standalone",
-        "background_color": "#fff8ef", "theme_color": "#0b1533", "icons": [{"src": "/assets/logo-512.png", "sizes": "512x512", "type": "image/png"}]}, ensure_ascii=False))
+        "background_color": "#fff8ef", "theme_color": "#0b1533", "icons": [{"src": "/assets/logo-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}]}, ensure_ascii=False))
     write("_headers", "/assets/*\n  Cache-Control: public, max-age=604800\n/*\n  X-Content-Type-Options: nosniff\n  Referrer-Policy: strict-origin-when-cross-origin\n  X-Frame-Options: SAMEORIGIN\n")
     print("built", DIST, "base", BASE)
 

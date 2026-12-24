@@ -105,3 +105,5 @@
 ## রোজ ফেরার ফিচার ও NTPC
 
 `retain.py`: /daily/, /mistakes/, /rrb-ntpc-ug/ (+ টেস্ট)। JS: src/assets/daily.js (বদলালে ?v= বাড়াও)। NTPC-র বিষয়ভিত্তিক প্রশ্ন: content/ntpc.json।
+
+SSC GD ও গ্রুপ ডি পাতা retain.py-তে; বিজ্ঞপ্তি বেরোলে তারিখ/ছক আপডেট করতে হবে। src/sw.js-এর CORE-এ থাকা ?v= বদলালে sw.js-ও বদলাও।
