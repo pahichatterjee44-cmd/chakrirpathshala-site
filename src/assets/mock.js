@@ -119,6 +119,11 @@
     var used = T.dur * 60 - Math.max(0, left);
     var score = 0, max = flat.length * T.pos; secs.forEach(function (x) { x.sc = x.r * T.pos - x.w * T.neg; score += x.sc; });
     score = Math.round(score * 100) / 100;
+    // ভুল প্রশ্ন "ভুল খাতা"-য় (এই ফোনেই থাকে)
+    var book = ls('cpmistakes') || {};
+    flat.forEach(function (f, i) { if (A[i] >= 0 && A[i] !== f.q.a) book[f.q.q] = { q: f.q.q, o: f.q.o, a: f.q.a, ex: f.q.ex || '', box: 0, due: Date.now() }; });
+    var keys = Object.keys(book); if (keys.length > 300) keys.slice(0, keys.length - 300).forEach(function (k) { delete book[k]; });
+    ls('cpmistakes', book);
     var res = { score: score, max: max, secs: secs, ans: A, st: S, used: used, at: Date.now() };
     ls('cpres:' + TID, res); try { localStorage.removeItem('cpprog:' + TID); } catch (e) {}
     var hist = ls('cphist') || {}; hist[TID] = { score: score, max: max, at: res.at }; ls('cphist', hist);

@@ -187,7 +187,7 @@ def pages(head0, header, FOOT, breadcrumb, BASE="https://chakrirpathshala.in"):
 <h1 style="font-size:clamp(20px,3vw,28px);margin:0 0 14px">{t['title']} — {'ফ্রি অনলাইন টেস্ট' if free else 'অনলাইন টেস্ট'}</h1>
 <div id="mockapp" data-src="{src}" data-enc="{0 if free else 1}" data-pack="{s}" data-salt="{d['salt']}" data-buy="{d['buy']}" data-id="{s}-{n}" data-next="{nxt}" data-list="/mock/{s}/"><noscript>মক টেস্ট দিতে JavaScript চালু রাখুন।</noscript></div>
 </div></section>{below}
-<script src="/assets/mock.js?v=1" defer></script>
+<script src="/assets/mock.js?v=2" defer></script>
 """ + FOOT
             if not tc:
                 assert ROBOTS_ON in page

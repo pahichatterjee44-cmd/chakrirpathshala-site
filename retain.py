@@ -1,0 +1,87 @@
+# বারবার ফেরার জিনিস: আজকের ১০, ভুল খাতা, RRB NTPC UG পাতা ও মডেল টেস্ট (২৪ ডিসে ২০২৬)
+import json, os, random, glob
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BN = "০১২৩৪৫৬৭৮৯"
+def bn(x): return "".join(BN[int(c)] if c.isdigit() else c for c in str(x))
+
+CSS = """<style>.dq-bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}.dq-bar>*{background:#fff;color:#14203c;border:1px solid #e3e6f0;border-radius:30px;padding:6px 14px;font-size:14px}
+.dq-card{background:#fff;color:#14203c;border:1px solid #e3e6f0;border-radius:18px;padding:18px;max-width:640px}.dq-n{font-size:13px;color:#4338ca;font-weight:700}.dq-q{font-size:19px;font-weight:600;margin:8px 0 14px}
+.dq-o{display:block;width:100%;text-align:left;background:#f5f6fb;color:#14203c;border:2px solid transparent;border-radius:12px;padding:12px 14px;margin:0 0 9px;font:inherit;cursor:pointer}.dq-o.ok{border-color:#16a34a;background:#e9f9ee}.dq-o.no{border-color:#dc2626;background:#fdecec}
+.dq-ex{background:#fff7e8;border-radius:12px;padding:10px 14px;margin:6px 0 12px}.dq-end{text-align:center}.dq-score{font-size:46px;font-weight:700;color:#4338ca}.dq-m{font-size:20px;letter-spacing:2px}
+.dq-sub{background:#fff;color:#14203c;border-radius:18px;border:1px solid #e3e6f0;padding:14px 18px;margin-top:14px;max-width:640px}.dq-sub>div{display:flex;align-items:center;gap:10px;margin:8px 0}.dq-sub span{width:150px;font-size:14px}.dq-sub i{flex:1;height:9px;background:#eceef6;border-radius:9px;overflow:hidden}.dq-sub i b{display:block;height:100%;background:#ff7a18}.dq-sub em{font-style:normal;font-size:13px;width:44px;text-align:right}</style>"""
+
+def pool():
+    meta = json.load(open(os.path.join(HERE, "content", "practice", "index.json"), encoding="utf-8"))
+    out = {}
+    for m in meta:
+        for s in m["sets"]:
+            qs = json.load(open(os.path.join(HERE, "mockdata", "practice", s + ".json"), encoding="utf-8"))["sec"][0]["qs"]
+            out.setdefault(m["sec"], []).extend({"q": q["q"], "o": q["o"], "a": q["a"], "ex": q.get("ex", "")} for q in qs)
+    return out
+
+def ntpc_sets():
+    P = pool(); R = random.Random(20270102)
+    own = []
+    for q, a, b, c, d, ex in json.load(open(os.path.join(HERE, "content", "ntpc.json"), encoding="utf-8")):
+        o = [a, b, c, d]; R.shuffle(o); own.append({"q": q, "o": o, "a": o.index(a), "ex": ex})
+    R.shuffle(own)
+    ga, mt, rs = P["সাধারণ জ্ঞান"][:], P["অঙ্ক"][:], P["রিজনিং"][:]
+    for x in (ga, mt, rs): R.shuffle(x)
+    out = {}
+    for n in (1, 2):
+        part = own[(n - 1) * 15: n * 15]
+        g = part + ga[(n - 1) * 25: n * 25]; R.shuffle(g)
+        sec = [{"n": "General Awareness", "qs": g}, {"n": "Mathematics", "qs": mt[(n - 1) * 30: n * 30]}, {"n": "Reasoning", "qs": rs[(n - 1) * 30: n * 30]}]
+        assert [len(s["qs"]) for s in sec] == [40, 30, 30]
+        out[f"data/ntpc-{n}.json"] = {"title": f"RRB NTPC UG মডেল টেস্ট {bn(n)}", "exam": "RRB NTPC UG · CBT-1", "dur": 90, "pos": 1, "neg": 0.33, "sec": sec}
+    return out
+
+def data_files():
+    d = ntpc_sets(); d["data/qpool.json"] = pool(); return d
+
+def pages(head, header, FOOT, breadcrumb, tg_band, BASE):
+    out = {}
+    def page(path, title, desc, h1, lead, body, crumb, active="/daily/", css=CSS):
+        h = head(title, desc, path, [breadcrumb([("হোম", "/"), (crumb, path)])])
+        out[path.strip("/") + "/index.html"] = h.replace("</head>", css + "</head>") + header(active) + f"""
+<section class="phero"><div class="wrap"><div class="crumb"><a href="/">হোম</a> › {crumb}</div><h1>{h1}</h1><p>{lead}</p></div></section>
+<section><div class="wrap">{body}</div></section>""" + tg_band() + FOOT
+    JS = '<script src="/assets/daily.js?v=1" defer></script>'
+    page("/daily/", "আজকের ১০ প্রশ্ন — রোজের ফ্রি কুইজ বাংলায় | চাকরির পাঠশালা",
+         "রোজ নতুন দশটা প্রশ্ন: অঙ্ক, রিজনিং, ইংরেজি আর জিকে। সঙ্গে সঙ্গে ব্যাখ্যা, টানা দিনের হিসেব আর ভুল খাতা। লগইন লাগে না, পুরোটাই ফ্রি।",
+         "📅 আজকের ১০", "পাঁচ মিনিটের অভ্যাস। রোজ রাত বারোটার পরে নতুন সেট।",
+         f"""<div id="dailyapp" data-mode="daily"><p>কুইজ চালাতে জাভাস্ক্রিপ্ট চালু রাখুন।</p></div>{JS}
+<article class="prose" style="margin-top:22px"><h2>কীভাবে কাজে লাগাবেন</h2><p>প্রশ্ন দেখে আগে নিজে উত্তর ঠিক করুন, তারপর টিপুন। ভুল হলে ব্যাখ্যাটা পড়ুন। ওই প্রশ্ন <a href="/mistakes/">ভুল খাতায়</a> জমা হয় আর পরে আবার সামনে আসে। একদিন বাদ পড়ে গেলেও সপ্তাহে একবার আপনার টানা দিনের হিসেব ভাঙবে না।</p>
+<p>আপনার স্কোর শুধু এই ফোনেই থাকে; আমরা কোথাও পাঠাই না। ব্রাউজারের ডেটা মুছলে হিসেবও মুছে যাবে।</p></article>""", "আজকের ১০")
+    page("/mistakes/", "ভুল খাতা — যেটা ভুল হল সেটা আবার ঝালান | চাকরির পাঠশালা",
+         "কুইজ আর মক টেস্টে যে প্রশ্নগুলো ভুল হয়েছে, সেগুলো কয়েক দিন পরে পরে আবার ফিরে আসে। তিনবার ঠিক হলে খাতা থেকে উঠে যায়। ফ্রি, লগইন ছাড়া।",
+         "📕 আমার ভুল খাতা", "নতুন প্রশ্ন পড়ার চেয়ে নিজের ভুল শোধরানোয় নম্বর তাড়াতাড়ি বাড়ে।",
+         f"""<div id="dailyapp" data-mode="book"></div>{JS}
+<article class="prose" style="margin-top:22px"><h2>খাতাটা কীভাবে চলে</h2><p>ভুল হওয়া প্রশ্ন পরের দিন ফেরে। ঠিক হলে তিন দিন পরে, আবার ঠিক হলে সাত দিন পরে। তিনবার ঠিক করতে পারলে ধরে নেওয়া হয় মনে থেকে গেছে। খাতা এই ফোনের ব্রাউজারেই থাকে।</p><p>মক টেস্ট বা অধ্যায় টেস্ট জমা দিলে যে প্রশ্নগুলোর ভুল উত্তর দিয়েছিলেন সেগুলোও এখানে আসে। উত্তর না দিয়ে ছেড়ে দেওয়া প্রশ্ন খাতায় ওঠে না।</p></article>""", "ভুল খাতা")
+    mcss = '<link rel="stylesheet" href="/assets/mock.css?v=1">'
+    plan = [("২৪–২৫ ডিসেম্বর", "শতকরা, লাভ-ক্ষতি, অনুপাত", "percentage"), ("২৬–২৭ ডিসেম্বর", "সময়-কাজ, সময়-দূরত্ব, সুদ", "time-work"),
+            ("২৮ ডিসেম্বর", "সিরিজ, কোডিং, চিহ্ন বদল", "symbol-operation"), ("২৯ ডিসেম্বর", "সংবিধান ও সংশোধনী", "gk-polity"),
+            ("৩০ ডিসেম্বর", "প্রাচীন ও আধুনিক ইতিহাস", "gk-ancient-india"), ("৩১ ডিসেম্বর", "ভূগোল ও বিজ্ঞান", "gk-general-science"), ("১ জানুয়ারি", "নতুন কিছু নয়: ভুল খাতা আর একটা মডেল টেস্ট", "")]
+    rows = "".join(f'<tr><td><b>{d}</b></td><td>{f"<a href=/practice/{s}/>{t}</a>" if s else t}</td></tr>' for d, t, s in plan)
+    links = '<div class="btns"><a class="btn pri" href="/rrb-ntpc-ug/test-1/">▶ মডেল টেস্ট ১</a><a class="btn pri" href="/rrb-ntpc-ug/test-2/">▶ মডেল টেস্ট ২</a><a class="btn" href="/daily/">📅 আজকের ১০</a></div>'
+    body = f"""<article class="prose">{links}
+<h2>পরীক্ষার দিন</h2><p>CBT-1 হওয়ার কথা <b>২, ৪, ৫, ৬, ৭, ৮, ৯ ও ১১ জানুয়ারি ২০২৭</b>। পরীক্ষার শহর জানা যায় প্রায় ১০ দিন আগে, অ্যাডমিট কার্ড প্রায় ৪ দিন আগে। তারিখ রেলের ৮ ডিসেম্বরের নোটিস থেকে (<a href="https://testbook.com/news/rrb-ntpc-ug-2026-27-exam-date-out/" rel="nofollow noopener" target="_blank">খবরের সূত্র</a>)। নিজের দিনটা <a href="https://www.rrbcdg.gov.in/" rel="nofollow noopener" target="_blank">RRB-র সাইটে</a> মিলিয়ে নিন।</p>
+<h2>প্রশ্নপত্রের গড়ন</h2><table><tr><th>বিভাগ</th><th>প্রশ্ন</th></tr><tr><td>সাধারণ সচেতনতা</td><td>৪০</td></tr><tr><td>গণিত</td><td>৩০</td></tr><tr><td>রিজনিং</td><td>৩০</td></tr></table><p>মোট ১০০ নম্বর, ৯০ মিনিট। ভুল উত্তরে ⅓ নম্বর কাটা যায়।</p>
+<h2>২০২৫-এর পরীক্ষায় কী এসেছিল</h2><p>নিচেরগুলো পরীক্ষার্থীরা হল থেকে বেরিয়ে যা মনে করতে পেরেছিলেন (<a href="https://www.adda247.com/exams/railway/rrb-ntpc-exam-analysis-2025" rel="nofollow noopener" target="_blank">Adda247-এর শিফট বিশ্লেষণ</a>)। রেল এই তালিকা দেয়নি, আর এতে স্নাতক ও ১২ ক্লাস স্তর আলাদা করা নেই।</p>
+<ul><li><b>জিকে:</b> কয়েকটা শিফটে কারেন্ট অ্যাফেয়ার্স একাই ১২–১৩টা। সংবিধানের ধারা (৩৭, ৯৭) আর সংশোধনী (৬৫, ৬৯), লোক আদালত, মাস্কি শিলালিপি, সঙ্গম সাহিত্য, বলভী, ২০১১ জনগণনার লিঙ্গানুপাত, ADB, NITI আয়োগ।</li>
+<li><b>গণিত:</b> শতকরা ও লাভ-ক্ষতি-ছাড় বেশি; সুদ, সময়-কাজ, পরিমিতি, কিছু জ্যামিতি ও ত্রিকোণমিতি।</li>
+<li><b>রিজনিং:</b> অক্ষরের ধারা, বসার বিন্যাস, চিহ্ন বদল, পরপর সাজানো, কোডিং।</li></ul>
+<h2>শেষ ক'দিনের ছক</h2><table><tr><th>দিন</th><th>কী পড়বেন</th></tr>{rows}</table>
+<p>আপনার পরীক্ষা পরে হলে বাকি দিনগুলোয় দুর্বল অধ্যায় আর গত ছ'মাসের <a href="/current-affairs/">কারেন্ট অ্যাফেয়ার্স</a> দেখুন।</p>
+<h2>মডেল টেস্ট নিয়ে খোলাখুলি</h2><p>টেস্ট দুটো আসল প্রশ্নপত্র নয়। গড়ন পরীক্ষার মতো, আর জিকে-র একটা অংশ উপরের বিষয়গুলো ধরে তৈরি। এতে কারেন্ট অ্যাফেয়ার্স ধরা নেই, ওটা আলাদা পড়তে হবে। কোনো ভুল চোখে পড়লে WhatsApp-এ 6295603204 নম্বরে জানান।</p>{links}</article>"""
+    page("/rrb-ntpc-ug/", "RRB NTPC UG ২০২৭: পরীক্ষার তারিখ, ছক ও ফ্রি টেস্ট | চাকরির পাঠশালা",
+         "RRB NTPC UG CBT-1 ২–১১ জানুয়ারি ২০২৭। ১০০ প্রশ্নের গড়ন, ২০২৫-এর পরীক্ষার্থীদের মনে থাকা বিষয়, শেষ ক'দিনের পড়ার ছক আর দুটো ফ্রি মডেল টেস্ট।",
+         "RRB NTPC UG: শেষ ক'দিন", "১২ ক্লাস স্তরের CBT-1 শুরু ২ জানুয়ারি। নতুন বই ধরার সময় নয়, ঝালানোর সময়।", body, "RRB NTPC UG", "/pyq/", "")
+    for n in (1, 2):
+        page(f"/rrb-ntpc-ug/test-{n}/", f"RRB NTPC UG ফ্রি মডেল টেস্ট {bn(n)} — ১০০ প্রশ্ন বাংলায়",
+             f"RRB NTPC UG CBT-1-এর গড়নে ফ্রি মডেল টেস্ট {bn(n)}: ১০০ প্রশ্ন, ৯০ মিনিট, ভুলে নম্বর কাটা, জমা দিলেই বিভাগ ধরে ফল আর প্রতিটা প্রশ্নের ব্যাখ্যা।",
+             f"RRB NTPC UG মডেল টেস্ট {bn(n)}", "১০০ প্রশ্ন, ৯০ মিনিট। এক বসায় শেষ করুন।",
+             f'<div id="mockapp" data-src="/data/ntpc-{n}.json" data-id="ntpc-ug-{n}" data-list="/rrb-ntpc-ug/"></div><script src="/assets/mock.js?v=2" defer></script><p style="margin-top:18px"><a href="/rrb-ntpc-ug/">← পরীক্ষার তারিখ ও পড়ার ছক</a></p><article class="prose"><h2>টেস্টের আগে</h2><p>ফোন সাইলেন্ট করে, খাতা-কলম নিয়ে বসুন। প্রথমে যেগুলো নিশ্চিত জানেন সেগুলো করুন; যে অঙ্কে আটকাবেন সেটা চিহ্ন দিয়ে পরে ফিরুন। আন্দাজে সব ভরবেন না, কারণ ভুলে নম্বর কাটে। এটা অনুশীলনের মডেল প্রশ্ন, আসল প্রশ্নপত্র নয়। জমা দেওয়ার পর ভুল প্রশ্নগুলো ভুল খাতায় উঠে যায়।</p></article>',
+             f"মডেল টেস্ট {bn(n)}", "/mock/", mcss)
+    return out

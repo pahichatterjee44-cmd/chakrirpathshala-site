@@ -59,5 +59,5 @@ def pages(head0, header, FOOT, breadcrumb, tg_band, BASE):
 <h2>প্রস্তুতি নেবেন কীভাবে</h2><ul>{plan}</ul>
 <h2>এই সেটের নমুনা প্রশ্ন</h2>{samp}
 <h2>সঙ্গে পড়ুন</h2><p>{olinks} · <a href="/practice/">অধ্যায়ভিত্তিক ফ্রি টেস্ট</a> · <a href="/current-affairs/">কারেন্ট অ্যাফেয়ার্স</a> · <a href="/notes/">ফ্রি নোট</a></p></article></div></section>
-<script src="/assets/mock.js?v=1" defer></script>""" + FOOT
+<script src="/assets/mock.js?v=2" defer></script>""" + FOOT
     return out

@@ -101,3 +101,7 @@
 ## তালিকা ও দ্বিতীয় দফার টেস্ট
 
 `charts.py` (/chart/, ডেটা content/charts/lists.json, PDF: tools/make_charts_pdf.py)। প্রশ্ন বানাতে: `tools/make_practice.py` তারপর `tools/make_practice2.py`। তথ্য যোগ করলে যাচাই করে যোগ করুন।
+
+## রোজ ফেরার ফিচার ও NTPC
+
+`retain.py`: /daily/, /mistakes/, /rrb-ntpc-ug/ (+ টেস্ট)। JS: src/assets/daily.js (বদলালে ?v= বাড়াও)। NTPC-র বিষয়ভিত্তিক প্রশ্ন: content/ntpc.json।

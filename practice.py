@@ -85,5 +85,5 @@ def pages(head0, header, FOOT, breadcrumb, tg_band, BASE):
 <h2>নমুনা প্রশ্ন ও সমাধান</h2>{samp}{other}
 <h2>আরও {sec} টেস্ট</h2><p>{sibs or '<a href="/practice/">সব অধ্যায়</a>'}</p>
 <p><a href="/mock/">পুরো পেপারের ফ্রি মক টেস্ট</a> · <a href="/clerkship-last-minute/">Clerkship শেষ মুহূর্তের রিভিশন</a> · <a href="/store/">নোট ও PDF সেট</a></p></article></div></section>
-<script src="/assets/mock.js?v=1" defer></script>""" + FOOT
+<script src="/assets/mock.js?v=2" defer></script>""" + FOOT
     return out
