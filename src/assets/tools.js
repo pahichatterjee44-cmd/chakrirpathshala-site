@@ -233,5 +233,36 @@
     root.innerHTML = h;
   };
 
+  /* ---------- দিন গোনা (পরীক্ষার ক্যালেন্ডার) ---------- */
+  apps.cal = function () {
+    var t = new Date(); t = new Date(t.getFullYear(), t.getMonth(), t.getDate());
+    qa('.tcd').forEach(function (x) {
+      var d = pd(x.dataset.d), e = pd(x.dataset.e) || d, h, c = 'na';
+      if (!d) h = '<b>?</b><span>তারিখ নেই</span>';
+      else if (t > e) { h = '<b>✓</b><span>হয়ে গেছে</span>'; c = 'dn'; }
+      else if (t >= d) { h = '<b>আজ</b><span>পরীক্ষা চলছে</span>'; c = 'on'; }
+      else { var n = Math.round((d - t) / 864e5); h = '<b>' + bn(n) + '</b><span>দিন বাকি</span>'; c = n <= 14 ? 'on' : 'up'; }
+      x.innerHTML = h; x.className = 'tcd ' + c;
+    });
+  };
+
+  /* ---------- লেখার অনুশীলন (Clerkship পার্ট ২) ---------- */
+  apps.write = function () {
+    var W = T.write, G = { A: 'গ্রুপ A · ইংরেজি', B: 'গ্রুপ B · বাংলা' }, cur = 'A';
+    function draw() {
+      root.innerHTML = '<div class="tchk">' + Object.keys(G).map(function (g) { return '<label class="' + (g === cur ? 'tsel' : '') + '"><input type="radio" name="g" value="' + g + '"' + (g === cur ? ' checked' : '') + '> ' + G[g] + '</label>'; }).join('') + '</div>' +
+        W.map(function (x, i) { if (x.g !== cur) return ''; var v = ls('cpw:' + i) || '';
+          return '<div class="tw" data-i="' + i + '"><span class="ntag">' + esc(x.k) + '</span><p class="twq">' + x.q + '</p><textarea rows="7" placeholder="এখানে লিখুন…">' + esc(v) + '</textarea><div class="twm"><span class="twc"></span><span class="twt"></span></div><button class="btn dark tws">নমুনা উত্তর দেখুন</button><div class="twa" hidden>' + x.a + '</div></div>'; }).join('');
+      qa('input[name=g]').forEach(function (r) { r.onchange = function () { cur = r.value; draw(); }; });
+      qa('.tw').forEach(function (b) {
+        var ta = q('textarea', b), i = b.dataset.i, t0 = 0, iv;
+        function cnt() { var n = (ta.value.trim().match(/\S+/g) || []).length; q('.twc', b).textContent = 'শব্দ: ' + bn(n); } cnt();
+        ta.oninput = function () { cnt(); ls('cpw:' + i, ta.value); if (!t0) { t0 = Date.now(); iv = setInterval(function () { if (!document.body.contains(b)) return clearInterval(iv); var s = Math.floor((Date.now() - t0) / 1000); q('.twt', b).textContent = '⏱ ' + bn(Math.floor(s / 60)) + ':' + bn(('0' + s % 60).slice(-2)) + (s > 600 ? ' · দশ মিনিট পেরিয়েছে' : ''); }, 1000); } };
+        q('.tws', b).onclick = function () { var a = q('.twa', b); a.hidden = !a.hidden; this.textContent = a.hidden ? 'নমুনা উত্তর দেখুন' : 'নমুনা উত্তর ঢাকুন'; clearInterval(iv); };
+      });
+    }
+    draw();
+  };
+
   var f = apps[root.getAttribute('data-tool')]; if (f) f();
 })();
