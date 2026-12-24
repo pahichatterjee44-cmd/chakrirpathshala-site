@@ -93,3 +93,7 @@
 - `/practice/` — `practice.py`। প্রশ্ন বানায় `python3 tools/make_practice.py` (অঙ্ক/রিজনিং হিসাব করে, জিকে `content/quizbank` থেকে, ইংরেজি `content/practice/english.json`)। কুইজ ব্যাংকে প্রশ্ন যোগ হলে স্ক্রিপ্টটা আবার চালালে জিকে টেস্টও বাড়ে।
 - নতুন গেম: `/games/math-sprint/`, `/games/gk-run/`, `/games/match/` (`games.py`)।
 - `/clerkship-last-minute/` — `lastmin.py`। ২৭ ডিসেম্বরের পর হোম ব্যানার নিজে সরে যায়।
+
+## পরীক্ষা ধরে ফ্রি মক (freemock.py)
+
+`/wbssc-clerk-free-mock-test/`, `/wb-police-warder-free-mock-test/` — ডেটা `tools/make_examsets.py` (অধ্যায় টেস্টের প্রশ্ন থেকে)। প্যাটার্ন যাচাই না হলে নতুন পরীক্ষা যোগ করবেন না।

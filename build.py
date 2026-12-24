@@ -863,10 +863,11 @@ def main():
     write("notes/index.html", page_notes_index(notes))
     for n in notes: write(f"notes/{n['slug']}/index.html", page_note(n, notes))
     write("feed.xml", rss(notes))
-    import games, pyq, extra, pyq_analysis, mocktest, mapstudy, typingtest, practice, lastmin
+    import games, pyq, extra, pyq_analysis, mocktest, mapstudy, typingtest, practice, lastmin, freemock
     pr_pages = practice.pages(head, header, FOOT, breadcrumb, tg_band, BASE)
     lm_pages = lastmin.pages(head, header, FOOT, breadcrumb, tg_band, quiz_html)
-    for p, html in list(pr_pages.items()) + list(lm_pages.items()): write(p, html)
+    fm_pages = freemock.pages(head, header, FOOT, breadcrumb, tg_band, BASE)
+    for p, html in list(pr_pages.items()) + list(lm_pages.items()) + list(fm_pages.items()): write(p, html)
     for p, html in typingtest.pages(head, header, FOOT, breadcrumb, tg_band).items(): write(p, html)
     map_pages = mapstudy.pages(head, header, FOOT, breadcrumb, tg_band, bn, quiz_html, BASE, map_cta)
     for p, html in map_pages.items(): write(p, html)
@@ -903,7 +904,7 @@ def main():
     urls += [("/" + p[:-len("index.html")], "0.9", "weekly", "") for p in an_pages]
     urls += [("/" + p[:-len("index.html")], "0.8", "weekly", "") for p in list(games.pages(head, header, FOOT, breadcrumb, tg_band, BASE)) + list(pyq.pages(head, header, FOOT, breadcrumb, tg_band, bn, link, PBY, BASE, TODAY)) + list(extra_pages) if p.count("/") > 1 and p.endswith("index.html") and p not in ("games/index.html", "pyq/index.html", "gk/index.html", "quiz/index.html", "current-affairs/monthly/index.html")]
     urls += [("/" + p[:-len("index.html")], "0.9" if p.count("/") < 3 else "0.7", "weekly", "") for p, html in mock_pages.items() if 'content="noindex' not in html]
-    urls += [("/" + p[:-len("index.html")], "0.9" if p.count("/") < 3 else "0.7", "weekly", "") for p in list(pr_pages) + list(lm_pages)]
+    urls += [("/" + p[:-len("index.html")], "0.9" if p.count("/") < 3 else "0.7", "weekly", "") for p in list(pr_pages) + list(lm_pages) + list(fm_pages)]
     LM = {f"/pyq/{e['slug']}/": e["checked"] for e in pyq.EXAMS if e.get("checked")}
     LM.update({u: "2026-12-10" for u, *_ in urls if u.startswith("/map/")})  # ম্যাপের পাতা বদলালে এই তারিখ বদলাও
     urls = [(u, p, c, lm or LM.get(u, "")) for u, p, c, lm in urls]
