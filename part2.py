@@ -4,6 +4,10 @@
 import json
 CHECKED = "২৪ ডিসেম্বর ২০২৬"
 L = lambda u, t: f'<a href="{u}" rel="nofollow noopener" target="_blank">{t}</a>'
+DAYS = {"WBPSC Clerkship পার্ট ১": "2026-12-26,2026-12-27", "RRB NTPC UG (CEN 07/2026) CBT-1": "2027-01-02,2027-01-04,2027-01-05,2027-01-06,2027-01-07,2027-01-08,2027-01-09,2027-01-11"}
+FAQ = [("আজ কি কোনো সরকারি চাকরির পরীক্ষা আছে?", "এই পাতার উপরের ঘরে আজ আর কালকের পরীক্ষা দেখানো হয়, আমাদের তালিকায় থাকা পরীক্ষাগুলোর মধ্যে। তালিকায় আছে WBPSC, WB Police, রেল (RRB) ও SSC-র বড় পরীক্ষা; ব্যাঙ্ক বা অন্য রাজ্যের পরীক্ষা নেই।"),
+ ("সামনে কোন কোন চাকরির পরীক্ষা আছে?", "WBPSC Clerkship পার্ট ১ হবে ২৬ ও ২৭ ডিসেম্বর ২০২৬। RRB NTPC UG-র CBT-1 হবে ২, ৪, ৫, ৬, ৭, ৮, ৯ ও ১১ জানুয়ারি ২০২৭। SSC GD ২০২৭-এর পরীক্ষা SSC-র ক্যালেন্ডারে জানুয়ারি–মার্চ ২০২৭-এ ধরা আছে, তবে বিজ্ঞপ্তি এখনও বেরোয়নি।"),
+ ("রেল গ্রুপ ডি-র পরীক্ষা কবে?", "নতুন নিয়োগের পরীক্ষার তারিখ ঘোষণা হয়নি। ১৮ ডিসেম্বর ২০২৬-এ ৩৫,৬০০ পদ অনুমোদিত হয়েছে, বিস্তারিত বিজ্ঞপ্তি বাকি।")]
 CAL = [
  ("WBPSC Clerkship পার্ট ১", "2026-12-26", "2026-12-27", "২৬ ও ২৭ ডিসেম্বর ২০২৬", "তিন দফায় পরীক্ষা। অ্যাডমিট কার্ড ১৪ ডিসেম্বর থেকে। পার্ট ২-এর তারিখ এখনও ঘোষণা হয়নি।",
   L("https://www.careerindia.com/news/wbpsc-clerkship-admit-card-2026-released-download-hall-ticket-pdf-070165.html", "CareerIndia"), '<a href="/clerkship-last-minute/">শেষ মুহূর্তের প্যাক</a> · <a href="/tools/marks-calculator/">নম্বর ক্যালকুলেটর</a>'),
@@ -65,16 +69,16 @@ W = [
 
 def pages(head, header, FOOT, breadcrumb, tg_band, BASE):
     out = {}
-    css = '<link rel="stylesheet" href="/assets/tools.css?v=2">'
-    def js(d): return f'<script>window.TOOLS={json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script><script src="/assets/tools.js?v=2" defer></script>'
-    rows = "".join(f'<div class="tcal"><div class="tcd" data-d="{d or ""}" data-e="{e or ""}"></div><div><h3>{n}</h3><p class="tcw"><b>{when}</b></p><p>{note}</p><p class="tsrc">{("সূত্র: " + src + " · ") if src else ""}{links}</p></div></div>' for n, d, e, when, note, src, links in CAL)
-    h = head("পরীক্ষার ক্যালেন্ডার ২০২৬–২৭: Clerkship, রেল, SSC, WBP — কবে কী | চাকরির পাঠশালা",
+    css = '<link rel="stylesheet" href="/assets/tools.css?v=3">'
+    def js(d): return f'<script>window.TOOLS={json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script><script src="/assets/tools.js?v=3" defer></script>'
+    rows = "".join(f'<div class="tcal"><div class="tcd" data-d="{d or ""}" data-e="{e or ""}" data-n="{n}" data-days="{DAYS.get(n, "")}"></div><div><h3>{n}</h3><p class="tcw"><b>{when}</b></p><p>{note}</p><p class="tsrc">{("সূত্র: " + src + " · ") if src else ""}{links}</p></div></div>' for n, d, e, when, note, src, links in CAL)
+    h = head("আজ ও সামনে কোন চাকরির পরীক্ষা? পরীক্ষার ক্যালেন্ডার ২০২৬–২৭ | চাকরির পাঠশালা",
              "WBPSC Clerkship, RRB NTPC, রেল গ্রুপ ডি, SSC GD, WB Police, WBCS: কোন পরীক্ষার তারিখ ঘোষণা হয়েছে, কোনটার হয়নি, আর ক'দিন বাকি। সূত্র সহ, বাংলায়।",
-             "/exam-calendar/", [breadcrumb([("হোম", "/"), ("পরীক্ষার ক্যালেন্ডার", "/exam-calendar/")])])
+             "/exam-calendar/", [breadcrumb([("হোম", "/"), ("পরীক্ষার ক্যালেন্ডার", "/exam-calendar/")]), {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}])
     out["exam-calendar/index.html"] = h.replace("</head>", css + "</head>") + header("/jobs/") + f"""
 <section class="phero"><div class="wrap"><div class="crumb"><a href="/">হোম</a> › পরীক্ষার ক্যালেন্ডার</div><h1>📆 পরীক্ষার ক্যালেন্ডার</h1><p>কোন পরীক্ষা কবে, কোনটার তারিখ এখনও আসেনি। যেটা জানি না, সেটা জানি না বলেই লেখা।</p></div></section>
-<section><div class="wrap"><div data-tool="cal">{rows}</div>{js({})}
-<article class="prose" style="margin-top:26px"><h2>এই তালিকা কীভাবে পড়বেন</h2><p>যে পরীক্ষার দিন ঘোষণা হয়ে গেছে, তার পাশে ক'দিন বাকি তা দেখানো হয়। "সম্ভাব্য" লেখা মানে বোর্ড বা কমিশন একটা সময় বলেছে কিন্তু দিন ধরে সূচি দেয়নি। "ঘোষণা হয়নি" মানে আমরা কোনো নির্ভরযোগ্য সূত্রে তারিখ পাইনি; সমাজমাধ্যমে ঘোরা আন্দাজ এখানে তোলা হয় না।</p>
+<section><div class="wrap"><div data-tool="cal"><div class="tres ok" id="tday">আজ ও কালকের পরীক্ষা দেখতে জাভাস্ক্রিপ্ট চালু রাখুন।</div>{rows}</div>{js({})}
+<article class="prose" style="margin-top:26px">{"".join(f"<h2>{q}</h2><p>{x}</p>" for q, x in FAQ)}<h2>এই তালিকা কীভাবে পড়বেন</h2><p>যে পরীক্ষার দিন ঘোষণা হয়ে গেছে, তার পাশে ক'দিন বাকি তা দেখানো হয়। "সম্ভাব্য" লেখা মানে বোর্ড বা কমিশন একটা সময় বলেছে কিন্তু দিন ধরে সূচি দেয়নি। "ঘোষণা হয়নি" মানে আমরা কোনো নির্ভরযোগ্য সূত্রে তারিখ পাইনি; সমাজমাধ্যমে ঘোরা আন্দাজ এখানে তোলা হয় না।</p>
 <h2>তারিখ কোথা থেকে</h2><p>প্রতিটা সারির নিচে খবরের সূত্র দেওয়া আছে। এগুলো পরীক্ষার খবরের সাইট; কমিশন বা বোর্ডের মূল নোটিস আমরা নিজে খুলে দেখিনি। তাই যাত্রা বা ছুটির ব্যবস্থা করার আগে নিজের অ্যাডমিট কার্ড আর সরকারি সাইট (psc.wb.gov.in, prb.wb.gov.in, নিজের RRB-র সাইট, ssc.gov.in) মিলিয়ে নিন। তারিখ বদলালে বা ভুল চোখে পড়লে <a href="/corrections/">আমাদের জানান</a>। শেষ যাচাই: {CHECKED}।</p>
 <h2>তারিখ জানা থাকলে কী করবেন</h2><p>হাতে ক'দিন আছে তা ধরে <a href="/tools/study-planner/">পড়ার ছক</a> বানিয়ে নিন। ফর্ম ভরার আগে <a href="/tools/age-calculator/">বয়সের শর্ত</a> দেখে নিন। নতুন বিজ্ঞপ্তির খবর আসে <a href="/jobs/">চাকরির খবরে</a>।</p></article></div></section>""" + tg_band() + FOOT
     data = [{"g": g, "k": k, "q": q, "a": a} for g, k, q, a in W]

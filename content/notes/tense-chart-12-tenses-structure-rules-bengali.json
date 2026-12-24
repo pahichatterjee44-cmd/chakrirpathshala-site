@@ -1,0 +1,138 @@
+{
+ "slug": "tense-chart-12-tenses-structure-rules-bengali",
+ "date": "2026-12-24",
+ "order": 5,
+ "cat": "clerk",
+ "exam": "WBPSC Clerkship · ইংরেজি",
+ "product_id": 2438538,
+ "title": "Tense চার্ট — ১২টা Tense-এর গঠন, চেনার উপায় ও উদাহরণ, বাংলায় বোঝানো",
+ "seo_title": "Tense চার্ট বাংলায়: ১২ Tense-এর structure, চেনার উপায় ও উদাহরণ",
+ "desc": "১২টা Tense-এর গঠন (structure), বাংলা ক্রিয়া দেখে চেনার উপায়, উদাহরণ, since-for আর পরীক্ষায় আসা নিয়ম। Clerkship ও রেলের জন্য ৮টা MCQ।",
+ "intro": "<b>Tense তিনটি: Present, Past, Future; প্রতিটির চারটি রূপ: Indefinite, Continuous, Perfect, Perfect Continuous। মোট ১২।</b> নিচের চার্টে প্রতিটার গঠন, বাংলা বাক্যের শেষ দেখে চেনার উপায় আর একটা করে উদাহরণ। Clerkship-এর ইংরেজি ৩০ নম্বরে error spotting আর fill in the blanks-এর বড় অংশ Tense থেকে।",
+ "sections": [
+  {
+   "h": "Present Tense",
+   "html": "<table><tr><th>রূপ</th><th>গঠন</th><th>বাংলায় চেনা</th><th>উদাহরণ</th></tr><tr><td>Indefinite</td><td>Subject + V1 (he/she/it হলে s/es)</td><td>করি, করে, করেন</td><td>He writes a letter.</td></tr><tr><td>Continuous</td><td>am/is/are + V-ing</td><td>করছি, করছে</td><td>He is writing a letter.</td></tr><tr><td>Perfect</td><td>have/has + V3</td><td>করেছি, করেছে</td><td>He has written a letter.</td></tr><tr><td>Perfect Continuous</td><td>have/has been + V-ing + since/for</td><td>(সময় ধরে) করছি</td><td>He has been writing for two hours.</td></tr></table>"
+  },
+  {
+   "h": "Past Tense",
+   "html": "<table><tr><th>রূপ</th><th>গঠন</th><th>বাংলায় চেনা</th><th>উদাহরণ</th></tr><tr><td>Indefinite</td><td>Subject + V2</td><td>করলাম, করেছিল, করত</td><td>He wrote a letter.</td></tr><tr><td>Continuous</td><td>was/were + V-ing</td><td>করছিলাম, করছিল</td><td>He was writing a letter.</td></tr><tr><td>Perfect</td><td>had + V3</td><td>দুটো অতীত কাজের আগেরটা</td><td>The train had left before we reached.</td></tr><tr><td>Perfect Continuous</td><td>had been + V-ing + since/for</td><td>(সময় ধরে) করছিল</td><td>He had been writing for two hours.</td></tr></table>"
+  },
+  {
+   "h": "Future Tense",
+   "html": "<table><tr><th>রূপ</th><th>গঠন</th><th>বাংলায় চেনা</th><th>উদাহরণ</th></tr><tr><td>Indefinite</td><td>shall/will + V1</td><td>করব, করবে</td><td>He will write a letter.</td></tr><tr><td>Continuous</td><td>shall/will be + V-ing</td><td>করতে থাকব</td><td>He will be writing a letter.</td></tr><tr><td>Perfect</td><td>shall/will have + V3</td><td>করে থাকব</td><td>He will have written the letter by noon.</td></tr><tr><td>Perfect Continuous</td><td>shall/will have been + V-ing</td><td>(সময় ধরে) করতে থাকব</td><td>By June he will have been working here for ten years.</td></tr></table>"
+  },
+  {
+   "h": "পরীক্ষায় যে নিয়মগুলো আসে",
+   "html": "<ul><li><b>since</b> বসে নির্দিষ্ট সময়বিন্দুর আগে (since Monday, since 2020); <b>for</b> বসে সময়ের দৈর্ঘ্যের আগে (for two hours, for five years)।</li><li><b>yesterday, ago, last week, in 2015</b> থাকলে Past Indefinite। এদের সঙ্গে Present Perfect বসে না: <i>I have seen him yesterday</i> ভুল, ঠিক হল <i>I saw him yesterday</i>।</li><li><b>just, already, yet, ever, never, recently</b> থাকলে সাধারণত Present Perfect।</li><li>চিরন্তন সত্য, অভ্যাস, সময়সূচি: Present Indefinite (<i>The sun rises in the east.</i>)।</li><li>অতীতের দুটো কাজের মধ্যে যেটা আগে ঘটেছে সেটা Past Perfect, পরেরটা Past Indefinite।</li><li><b>It is time / It is high time</b>-এর পরে Subject + V2 (<i>It is time we left.</i>)।</li><li>শর্তবাচক বাক্য: <i>If + present, will + V1</i>; <i>If + past, would + V1</i>; <i>If + had + V3, would have + V3</i>।</li><li>know, believe, love, own, belong-এর মতো ক্রিয়া সাধারণত Continuous-এ বসে না।</li></ul>"
+  },
+  {
+   "h": "মনে রাখার কৌশল",
+   "html": "<div class=\"fbox\"><p>সাহায্যকারী ক্রিয়া দেখেই রূপ চেনা যায়: <b>be + ing = Continuous</b>, <b>have + V3 = Perfect</b>, <b>have been + ing = Perfect Continuous</b>। কাল ঠিক করে প্রথম সাহায্যকারী ক্রিয়াটা: is/has = Present, was/had = Past, will = Future।</p></div><p>আরও পড়ুন: <a href=\"/notes/subject-verb-agreement-rules-bengali/\">Subject-Verb Agreement</a> · <a href=\"/notes/appropriate-preposition-rules-bengali/\">Appropriate Preposition</a> · অনুশীলন: <a href=\"/practice/english-tense/\">Tense-এর অধ্যায় টেস্ট</a></p>"
+  }
+ ],
+ "faq": [
+  {
+   "q": "Tense কয় প্রকার ও কী কী?",
+   "a": "প্রধান তিন প্রকার: Present, Past ও Future। প্রতিটির চারটি রূপ (Indefinite, Continuous, Perfect, Perfect Continuous), তাই মোট ১২টি।"
+  },
+  {
+   "q": "since আর for-এর মধ্যে তফাত কী?",
+   "a": "since বসে নির্দিষ্ট সময়বিন্দুর আগে (since Monday, since 2020), for বসে সময়ের দৈর্ঘ্যের আগে (for two hours, for five years)।"
+  },
+  {
+   "q": "Present Perfect আর Past Indefinite কখন বসে?",
+   "a": "কাজ শেষ হয়েছে কিন্তু সময় বলা নেই বা ফল এখনও আছে, এমন হলে Present Perfect (I have finished the work)। yesterday, ago, last year-এর মতো অতীতের নির্দিষ্ট সময় থাকলে Past Indefinite (I finished it yesterday)।"
+  }
+ ],
+ "quiz": [
+  {
+   "q": "He ___ here since 2019.",
+   "o": [
+    "lives",
+    "is living",
+    "has been living",
+    "lived"
+   ],
+   "a": 2,
+   "e": "since + সময়বিন্দু, কাজ এখনও চলছে: Present Perfect Continuous।"
+  },
+  {
+   "q": "I ___ him yesterday.",
+   "o": [
+    "have seen",
+    "saw",
+    "had seen",
+    "see"
+   ],
+   "a": 1,
+   "e": "yesterday থাকলে Past Indefinite।"
+  },
+  {
+   "q": "The patient ___ before the doctor came.",
+   "o": [
+    "died",
+    "has died",
+    "had died",
+    "was dying"
+   ],
+   "a": 2,
+   "e": "দুটো অতীত কাজের আগেরটা Past Perfect।"
+  },
+  {
+   "q": "The earth ___ round the sun.",
+   "o": [
+    "moves",
+    "moved",
+    "is moving",
+    "has moved"
+   ],
+   "a": 0,
+   "e": "চিরন্তন সত্য: Present Indefinite।"
+  },
+  {
+   "q": "It is high time we ___ the work.",
+   "o": [
+    "start",
+    "started",
+    "have started",
+    "will start"
+   ],
+   "a": 1,
+   "e": "It is high time-এর পরে V2।"
+  },
+  {
+   "q": "If it rains, we ___ at home.",
+   "o": [
+    "stayed",
+    "would stay",
+    "will stay",
+    "had stayed"
+   ],
+   "a": 2,
+   "e": "If + present, will + V1।"
+  },
+  {
+   "q": "She ___ for two hours when I reached.",
+   "o": [
+    "has been reading",
+    "had been reading",
+    "is reading",
+    "reads"
+   ],
+   "a": 1,
+   "e": "অতীতের একটা মুহূর্ত পর্যন্ত চলা কাজ: Past Perfect Continuous।"
+  },
+  {
+   "q": "By next March, I ___ my course.",
+   "o": [
+    "will complete",
+    "will have completed",
+    "have completed",
+    "completed"
+   ],
+   "a": 1,
+   "e": "ভবিষ্যতের নির্দিষ্ট সময়ের মধ্যে শেষ: Future Perfect।"
+  }
+ ]
+}

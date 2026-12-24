@@ -244,6 +244,9 @@
       else { var n = Math.round((d - t) / 864e5); h = '<b>' + bn(n) + '</b><span>দিন বাকি</span>'; c = n <= 14 ? 'on' : 'up'; }
       x.innerHTML = h; x.className = 'tcd ' + c;
     });
+    var tm = addD(t, 1), on = { 0: [], 1: [] };
+    qa('.tcd').forEach(function (x) { var ds = (x.dataset.days || '').split(','); if (ds.indexOf(iso(t)) >= 0) on[0].push(x.dataset.n); if (ds.indexOf(iso(tm)) >= 0) on[1].push(x.dataset.n); });
+    var box = q('#tday'); if (box) box.innerHTML = '<b>আজ (' + fd(t) + '):</b> ' + (on[0].length ? esc(on[0].join(', ')) : 'আমাদের তালিকার কোনো পরীক্ষা নেই') + '<br><b>কাল (' + fd(tm) + '):</b> ' + (on[1].length ? esc(on[1].join(', ')) : 'আমাদের তালিকার কোনো পরীক্ষা নেই') + '<small>তালিকায় শুধু WBPSC, WB Police, রেল ও SSC-র বড় পরীক্ষা ধরা আছে।</small>';
   };
 
   /* ---------- লেখার অনুশীলন (Clerkship পার্ট ২) ---------- */
