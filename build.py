@@ -406,6 +406,7 @@ def page_home(notes=()):
 <a class="ncard rv d3" href="/ssc-gd/"><span class="ntag">নতুন</span><h3>🛡️ SSC GD ২০২৭</h3><p>পরীক্ষার ছক আর দুটো ফ্রি মডেল টেস্ট।</p><span class="nmeta">দেখুন →</span></a>
 <a class="ncard rv d1" href="/rrb-group-d/"><span class="ntag">৩৫,৬০০ পদ অনুমোদিত</span><h3>🚂 রেল গ্রুপ ডি</h3><p>প্রস্তুতির ছক আর দুটো ফ্রি মডেল টেস্ট।</p><span class="nmeta">দেখুন →</span></a>
 <a class="ncard rv d2" href="/rrb-ntpc-ug/"><span class="ntag">পরীক্ষা ২ জানুয়ারি থেকে</span><h3>🚆 RRB NTPC UG</h3><p>পড়ার ছক আর দুটো ফ্রি মডেল টেস্ট।</p><span class="nmeta">দেখুন →</span></a>
+<a class="ncard rv d1" href="/pyq-free/"><span class="ntag">নতুন · ফ্রি</span><h3>📥 আগের বছরের প্রশ্ন PDF</h3><p>অঙ্ক ও রিজনিং সমাধান সহ, জিকে বিশ্লেষণ ছবি আর চার্টে।</p><span class="nmeta">নামান →</span></a>
 <a class="ncard rv d2" href="/chart/"><span class="ntag">নতুন · ফ্রি</span><h3>📋 তালিকা ও ফ্ল্যাশকার্ড</h3><p>রাজধানী, দিবস, SI একক, বই-লেখক, বর্গ-ঘন — সঙ্গে ফ্রি PDF।</p><span class="nmeta">পড়ুন →</span></a>
 <a class="ncard rv d1" href="/practice/"><span class="ntag">নতুন · ফ্রি</span><h3>📝 অধ্যায়ভিত্তিক টেস্ট</h3><p>অঙ্ক, রিজনিং, ইংরেজি, জিকে — অধ্যায় ধরে ১৯০০+ প্রশ্ন, প্রতিটার ব্যাখ্যা।</p><span class="nmeta">টেস্ট দিন →</span></a>
 <a class="ncard rv d2" href="/games/"><span class="ntag">ফ্রি গেম</span><h3>🎮 ছয়টা জিকে গেম</h3><p>অঙ্কের ঝড়, জিকে দৌড়, মিলিয়ে দাও, ম্যাপ, সময়রেখা ও রাজধানী।</p><span class="nmeta">খেলুন →</span></a>
