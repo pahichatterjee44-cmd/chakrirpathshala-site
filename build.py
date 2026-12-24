@@ -189,7 +189,7 @@ def head(title, desc, path, extra_ld=None, og_type="website"):
 <link rel="alternate" type="application/rss+xml" title="চাকরির পাঠশালা — ফ্রি পড়া" href="/feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/style.css?v=9">
+<link rel="stylesheet" href="/assets/style.css?v=10">
 {lds}
 <!-- Cloudflare Web Analytics (ভিজিটর গোনা — মুছবে না) --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{{"token": "f59d1d53ddcd4371986d5fc4716a10a1"}}'></script>
 </head>
@@ -247,7 +247,7 @@ def motiv_line():
     return MOTIV[d.toordinal() % len(MOTIV)]
 
 def header(active):
-    items = [("/", "হোম"), ("/daily/", "📅 আজকের ১০"), ("/mock/", "🎯 মক টেস্ট"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/practice/", "অধ্যায় টেস্ট"), ("/quiz/", "কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/map/", "🗺️ ম্যাপ"), ("/games/", "🎮 গেম"), ("/typing/", "⌨️ টাইপিং"), ("/tools/", "🧰 টুল"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
+    items = [("/", "হোম"), ("/search/", "🔍 খুঁজুন"), ("/daily/", "📅 আজকের ১০"), ("/mock/", "🎯 মক টেস্ট"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/practice/", "অধ্যায় টেস্ট"), ("/quiz/", "কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/map/", "🗺️ ম্যাপ"), ("/games/", "🎮 গেম"), ("/typing/", "⌨️ টাইপিং"), ("/tools/", "🧰 টুল"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
     a = "".join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in items)
     return f"""<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="চাকরির পাঠশালা — হোম"><span class="mark">📚</span>চাকরির পাঠশালা</a>
@@ -394,6 +394,7 @@ def page_home(notes=()):
 <div class="marq" aria-hidden="true"><div class="track">{marq}</div></div>
 {today_strip(notes)}
 
+<section class="hsearch"><div class="wrap"><form class="sform" action="/search/" method="get" role="search"><input type="search" name="q" placeholder="🔍 কী পড়তে চান? যেমন: জাতীয় উদ্যান, সমাস, সুদ" aria-label="সাইটে খুঁজুন"><button class="btn pri" type="submit">খুঁজুন</button></form></div></section>
 <section class="band2"><div class="wrap">
 <div class="sec-head rv"><span class="kicker">সব ফ্রি · রোজ নতুন</span><h2>আজ কী পড়বেন, কী খেলবেন</h2><p>রোজের খবর, কুইজ, ছবি দিয়ে জিকে, পরীক্ষার বিশ্লেষণ আর ম্যাপ গেম — কোনো লগইন ছাড়াই।</p></div>
 <div class="ngrid">
@@ -872,7 +873,7 @@ def main():
     write("notes/index.html", page_notes_index(notes))
     for n in notes: write(f"notes/{n['slug']}/index.html", page_note(n, notes))
     write("feed.xml", rss(notes))
-    import games, pyq, extra, pyq_analysis, mocktest, mapstudy, typingtest, practice, lastmin, freemock, charts, retain, toolkit, part2
+    import games, pyq, extra, pyq_analysis, mocktest, mapstudy, typingtest, practice, lastmin, freemock, charts, retain, toolkit, part2, searchidx
     pr_pages = practice.pages(head, header, FOOT, breadcrumb, tg_band, BASE)
     lm_pages = lastmin.pages(head, header, FOOT, breadcrumb, tg_band, quiz_html)
     fm_pages = freemock.pages(head, header, FOOT, breadcrumb, tg_band, BASE)
@@ -925,6 +926,8 @@ def main():
     sm = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(
         f"  <url><loc>{BASE}{u}</loc>{f'<lastmod>{lm}</lastmod>' if lm else ''}<changefreq>{c}</changefreq><priority>{p}</priority></url>\n" for u, p, c, lm in urls) + "</urlset>\n"
     write("sitemap.xml", sm)
+    write("search/index.html", searchidx.page(head, header, FOOT, breadcrumb, tg_band, 1))
+    write("data/search.json", json.dumps(searchidx.build(DIST, [u for u, *_ in urls]), ensure_ascii=False, separators=(",", ":")))
     write("robots.txt", f"User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n")
     write("site.webmanifest", json.dumps({"name": "চাকরির পাঠশালা", "short_name": "পাঠশালা", "start_url": "/", "display": "standalone",
         "background_color": "#fff8ef", "theme_color": "#0b1533", "icons": [{"src": "/assets/logo-512.png", "sizes": "512x512", "type": "image/png"}, {"src": "/assets/icon-192.png", "sizes": "192x192", "type": "image/png"}]}, ensure_ascii=False))
