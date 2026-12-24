@@ -1,0 +1,42 @@
+.tform{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;max-width:760px}
+.tform label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:15px;flex:1;min-width:140px}
+.tform input,.tform select{font:inherit;font-weight:500;padding:12px;border:1.5px solid #cfd6e6;border-radius:12px;background:#fff;width:100%;min-height:48px}
+.tform input:focus,.tform select:focus{outline:3px solid rgba(255,122,41,.35);border-color:#ff7a29}
+.trow{display:flex;gap:12px;flex-wrap:wrap}
+.tchk{display:flex;gap:10px;flex-wrap:wrap}
+.tchk label{flex-direction:row;align-items:center;gap:8px;background:#f3f6fc;padding:10px 14px;border-radius:12px;min-width:0;flex:0 0 auto}
+.tchk input{width:20px;height:20px;min-height:0}
+.tres{margin-top:16px;padding:18px;border-radius:16px;line-height:1.8;max-width:760px;font-size:17px}
+.tres.ok{background:#e9fbf3;border:1.5px solid #7fd9b0}
+.tres.bad{background:#fff3ef;border:1.5px solid #ffb7a1}
+.tres small{display:block;margin-top:8px;color:#4a5673;font-size:14px;line-height:1.7}
+.ttab{width:100%;max-width:760px;border-collapse:collapse;background:#fff;border-radius:12px;overflow:hidden;margin:10px 0;font-size:16px}
+.ttab td,.ttab th{padding:10px 12px;border-bottom:1px solid #e6eaf3;text-align:left;vertical-align:top}
+.ttab td:last-child{text-align:right}.tplan td:last-child,.tplan th:last-child{text-align:left}
+.ttab .tt td{font-weight:800;background:#fff7e8}
+.tplan tr.now{background:#fff7e8}.tplan tr.dn td{opacity:.55;text-decoration:line-through}.tplan input{width:22px;height:22px}
+.tnote{color:#4a5673;font-size:15px;max-width:760px;line-height:1.8}
+.th2{font-size:20px;margin:24px 0 10px}
+.tq{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;max-width:760px;box-shadow:var(--shadow)}
+.tqh{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#4a5673;margin-bottom:10px}
+.tqq{font-size:19px;font-weight:600;line-height:1.7;margin-bottom:12px}
+.topt{display:block;width:100%;text-align:left;font:inherit;padding:13px 14px;margin:8px 0;border:1.5px solid #cfd6e6;border-radius:12px;background:#fff;cursor:pointer}
+.topt.on{background:#fff1e6;border-color:#ff7a29;font-weight:700}
+.tnav{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.tnav .btn{padding:11px 16px;font-size:15px}.tnav .btn[disabled]{opacity:.4}
+.trev{max-width:760px;background:#fff;border-left:5px solid #cfd6e6;border-radius:10px;padding:12px 14px;margin:10px 0;line-height:1.7}
+.trev.ok{border-color:#2fb37a}.trev.bad{border-color:#f0603a}.trev .tex{color:#4a5673;font-size:15px}
+.tomrh{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;position:sticky;top:64px;background:#fffbe9;padding:10px 12px;border-radius:12px;z-index:5;border:1px solid #f0dfa8}
+.tomr{columns:2;column-gap:18px;max-width:560px}
+@media(min-width:800px){.tomr{columns:4;max-width:none}}
+.tor{display:flex;align-items:center;gap:6px;break-inside:avoid;padding:4px 0}
+.tor i{width:30px;font-style:normal;font-weight:700;font-size:14px;text-align:right}
+.tor button{width:34px;height:34px;border-radius:50%;border:1.5px solid #6b7692;background:#fff;font:600 12px sans-serif;color:#6b7692;cursor:pointer;padding:0}
+.tor button.on{background:#0b1533;color:#fff;border-color:#0b1533}
+.tstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;max-width:760px}
+.tstat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;text-align:center;box-shadow:var(--shadow)}
+.tstat b{display:block;font-size:30px;color:#ff5a28}.tstat span{font-size:14px;color:#4a5673}
+.tbar{display:grid;grid-template-columns:1fr;gap:4px;max-width:760px;margin:10px 0}
+.tbar div{background:#e6eaf3;border-radius:8px;height:14px;overflow:hidden}.tbar i{display:block;height:100%;background:linear-gradient(90deg,#ff7a29,#2fb37a)}
+.tbar b{font-size:14px}
+.tsrc{font-size:14px;color:#4a5673}
+@media print{.hdr,.motiv,.ftr,.phero,.prose,.noprint,.tgband,.wafab,.totop,.offerbar,.tform,nav,footer{display:none!important}body{background:#fff}.tor button{width:22px;height:22px;font-size:9px}.tomr{columns:4;max-width:none}.tor{padding:2px 0}}

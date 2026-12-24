@@ -247,7 +247,7 @@ def motiv_line():
     return MOTIV[d.toordinal() % len(MOTIV)]
 
 def header(active):
-    items = [("/", "হোম"), ("/daily/", "📅 আজকের ১০"), ("/mock/", "🎯 মক টেস্ট"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/practice/", "অধ্যায় টেস্ট"), ("/quiz/", "কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/map/", "🗺️ ম্যাপ"), ("/games/", "🎮 গেম"), ("/typing/", "⌨️ টাইপিং"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
+    items = [("/", "হোম"), ("/daily/", "📅 আজকের ১০"), ("/mock/", "🎯 মক টেস্ট"), ("/current-affairs/", "কারেন্ট অ্যাফেয়ার্স"), ("/practice/", "অধ্যায় টেস্ট"), ("/quiz/", "কুইজ"), ("/gk/", "জিকে"), ("/pyq/", "পরীক্ষা বিশ্লেষণ"), ("/map/", "🗺️ ম্যাপ"), ("/games/", "🎮 গেম"), ("/typing/", "⌨️ টাইপিং"), ("/tools/", "🧰 টুল"), ("/jobs/", "চাকরির খবর"), ("/store/", "নোটের দোকান")]
     a = "".join(f'<a href="{h}"{" aria-current=page" if h == active else ""}>{t}</a>' for h, t in items)
     return f"""<header class="hdr"><div class="wrap">
 <a class="logo" href="/" aria-label="চাকরির পাঠশালা — হোম"><span class="mark">📚</span>চাকরির পাঠশালা</a>
@@ -263,7 +263,7 @@ FOOT = f"""</main>
 <div class="cols">
 <div><a class="logo" href="/"><span class="mark">📚</span>চাকরির পাঠশালা</a>
 <p>পশ্চিমবঙ্গ সরকার ও রেলের চাকরির পরীক্ষার জন্য সহজ বাংলায় নোট আর MCQ — কম দামে, ফ্রি স্যাম্পলসহ।</p></div>
-<div><h4>পাতা</h4><a href="/">হোম</a><a href="/store/">নোটের দোকান</a><a href="/notes/">ফ্রি পড়া ও MCQ</a><a href="/current-affairs/">কারেন্ট অ্যাফেয়ার্স</a><a href="/jobs/">চাকরির খবর</a><a href="/quiz/">আজকের কুইজ</a><a href="/gk/">ছবি দিয়ে জিকে</a><a href="/pyq/">পরীক্ষা বিশ্লেষণ</a><a href="/games/">ফ্রি গেম</a><a href="/typing/">টাইপিং প্র্যাকটিস</a><a href="/map/">ম্যাপ স্টাডি</a><a href="/current-affairs/monthly/">মাসিক কারেন্ট অ্যাফেয়ার্স</a><a href="/free/">ফ্রি PDF</a><a href="/about/">আমাদের কথা</a></div>
+<div><h4>পাতা</h4><a href="/">হোম</a><a href="/store/">নোটের দোকান</a><a href="/notes/">ফ্রি পড়া ও MCQ</a><a href="/current-affairs/">কারেন্ট অ্যাফেয়ার্স</a><a href="/jobs/">চাকরির খবর</a><a href="/quiz/">আজকের কুইজ</a><a href="/gk/">ছবি দিয়ে জিকে</a><a href="/pyq/">পরীক্ষা বিশ্লেষণ</a><a href="/games/">ফ্রি গেম</a><a href="/typing/">টাইপিং প্র্যাকটিস</a><a href="/tools/">ফ্রি টুল ও ক্যালকুলেটর</a><a href="/map/">ম্যাপ স্টাডি</a><a href="/current-affairs/monthly/">মাসিক কারেন্ট অ্যাফেয়ার্স</a><a href="/free/">ফ্রি PDF</a><a href="/about/">আমাদের কথা</a></div>
 <div><h4>পরীক্ষা</h4><a href="/store/#brahma">🔥 ব্রহ্মাস্ত্র</a><a href="/store/#clerk">WBPSC Clerkship</a><a href="/store/#ido">WBPSC IDO</a><a href="/store/#rail">রেল গ্রুপ-D ও NTPC</a><a href="/store/#police">WBP / KP কনস্টেবল</a></div>
 <div><h4>আমাদের সঙ্গে থাকুন</h4><a href="{WA}" target="_blank" rel="noopener">WhatsApp-এ যোগাযোগ</a><a href="{TG}" target="_blank" rel="noopener">Telegram চ্যানেল</a><a href="{YT}" target="_blank" rel="noopener">YouTube</a><a href="{BLOG}" target="_blank" rel="noopener">ব্লগ</a><a href="{STORE}" target="_blank" rel="noopener">Topmate দোকান</a></div>
 </div>
@@ -406,6 +406,7 @@ def page_home(notes=()):
 <a class="ncard rv d3" href="/ssc-gd/"><span class="ntag">নতুন</span><h3>🛡️ SSC GD ২০২৭</h3><p>পরীক্ষার ছক আর দুটো ফ্রি মডেল টেস্ট।</p><span class="nmeta">দেখুন →</span></a>
 <a class="ncard rv d1" href="/rrb-group-d/"><span class="ntag">৩৫,৬০০ পদ অনুমোদিত</span><h3>🚂 রেল গ্রুপ ডি</h3><p>প্রস্তুতির ছক আর দুটো ফ্রি মডেল টেস্ট।</p><span class="nmeta">দেখুন →</span></a>
 <a class="ncard rv d2" href="/rrb-ntpc-ug/"><span class="ntag">পরীক্ষা ২ জানুয়ারি থেকে</span><h3>🚆 RRB NTPC UG</h3><p>পড়ার ছক আর দুটো ফ্রি মডেল টেস্ট।</p><span class="nmeta">দেখুন →</span></a>
+<a class="ncard rv d3" href="/tools/"><span class="ntag">নতুন · ফ্রি</span><h3>🧰 ক্যালকুলেটর ও টুল</h3><p>বয়স, নম্বর আর বেতনের হিসাব, নিজের টেস্ট, OMR শিট, পড়ার ছক।</p><span class="nmeta">খুলুন →</span></a>
 <a class="ncard rv d1" href="/pyq-free/"><span class="ntag">নতুন · ফ্রি</span><h3>📥 আগের বছরের প্রশ্ন PDF</h3><p>অঙ্ক ও রিজনিং সমাধান সহ, জিকে বিশ্লেষণ ছবি আর চার্টে।</p><span class="nmeta">নামান →</span></a>
 <a class="ncard rv d2" href="/chart/"><span class="ntag">নতুন · ফ্রি</span><h3>📋 তালিকা ও ফ্ল্যাশকার্ড</h3><p>রাজধানী, দিবস, SI একক, বই-লেখক, বর্গ-ঘন — সঙ্গে ফ্রি PDF।</p><span class="nmeta">পড়ুন →</span></a>
 <a class="ncard rv d1" href="/practice/"><span class="ntag">নতুন · ফ্রি</span><h3>📝 অধ্যায়ভিত্তিক টেস্ট</h3><p>অঙ্ক, রিজনিং, ইংরেজি, জিকে — অধ্যায় ধরে ১৯০০+ প্রশ্ন, প্রতিটার ব্যাখ্যা।</p><span class="nmeta">টেস্ট দিন →</span></a>
@@ -869,12 +870,13 @@ def main():
     write("notes/index.html", page_notes_index(notes))
     for n in notes: write(f"notes/{n['slug']}/index.html", page_note(n, notes))
     write("feed.xml", rss(notes))
-    import games, pyq, extra, pyq_analysis, mocktest, mapstudy, typingtest, practice, lastmin, freemock, charts, retain
+    import games, pyq, extra, pyq_analysis, mocktest, mapstudy, typingtest, practice, lastmin, freemock, charts, retain, toolkit
     pr_pages = practice.pages(head, header, FOOT, breadcrumb, tg_band, BASE)
     lm_pages = lastmin.pages(head, header, FOOT, breadcrumb, tg_band, quiz_html)
     fm_pages = freemock.pages(head, header, FOOT, breadcrumb, tg_band, BASE)
     fm_pages.update(charts.pages(head, header, FOOT, breadcrumb, tg_band, BASE))
     fm_pages.update(retain.pages(head, header, FOOT, breadcrumb, tg_band, BASE))
+    fm_pages.update(toolkit.pages(head, header, FOOT, breadcrumb, tg_band, BASE))
     for p, d in retain.data_files().items(): write(p, json.dumps(d, ensure_ascii=False, separators=(",", ":")))
     for p, html in list(pr_pages.items()) + list(lm_pages.items()) + list(fm_pages.items()): write(p, html)
     for p, html in typingtest.pages(head, header, FOOT, breadcrumb, tg_band).items(): write(p, html)
