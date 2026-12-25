@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "dist")
 
 # Products that are already visible on Topmate get their own link; the rest open the store.
-HIDDEN = {2474397, 2474411, 2453659, 2453665, 2450243}  # এখনো Topmate-এ Hidden — এগুলোর বোতাম দোকানের মূল পাতায় যায় (০৯.১২.২০২৬: ব্রহ্মাস্ত্র সিরিজ দোকানে দেখা যাচ্ছে, তাই তালিকা থেকে সরানো)
+HIDDEN = {2481878, 2481886, 2474397, 2474411, 2453659, 2453665, 2450243}  # এখনো Topmate-এ Hidden — এগুলোর বোতাম দোকানের মূল পাতায় যায় (০৯.১২.২০২৬: ব্রহ্মাস্ত্র সিরিজ দোকানে দেখা যাচ্ছে, তাই তালিকা থেকে সরানো)
 
 def link(pid):
     return STORE if pid in HIDDEN else f"{STORE}/{pid}"
@@ -111,6 +111,8 @@ PRODUCTS = [
          pts=["১৯ পাতার বাংলা নোট, ১১টা অধ্যায়", "৭৯টি MCQ, উত্তর ও ব্যাখ্যাসহ", "জেলা ধরে এক নজরে + ২০২৫-এর নতুন GI"], price=29, badge="নতুন"),
     dict(id=2451105, free=None, cat="rail", exam="রেল Group D · ALP · Technician · RPF · বিজ্ঞান", title="🔥 বিজ্ঞান নিউমেরিক্যাল ১০০০ — ওয়ান-স্টপ PDF বই", img="/assets/books/sci1000.webp",
          pts=["১৫৮টি আসল PYQ + ৮৪২টি PYQ-ধাঁচ ও সম্ভাব্য প্রশ্ন", "প্রতিটা অঙ্কের ধাপে ধাপে বাংলা সমাধান", "১৫ অধ্যায়ের সূত্র, PYQ বিশ্লেষণ, ১১৪ পাতা"], price=99, badge="নতুন"),
+    dict(id=2481878, free=2481886, cat="rail", exam="RRB NTPC · সংবিধান ও রাজব্যবস্থা", title="ভারতের সংবিধান — আসল প্রশ্ন (PYQ) ২০২০–২০২৬: ৭৪টি",
+         pts=["পরীক্ষার তারিখ ও শিফটসহ ৭৪টি আসল প্রশ্ন", "সব উত্তর ও ব্যাখ্যা · ১৪ পাতা", "বারবার আসা বিষয় ও ২০টি রিভিশন তথ্য"], price=49, badge="নতুন"),
     dict(id=2444711, free=2444714, cat="rail", exam="রেল Group D · NTPC · WBP/KP · বিজ্ঞান", title="ধাতু, আকরিক ও সংকর ধাতু (Metals, Ores & Alloys)",
          pts=["২২ পাতার বাংলা নোট, ১০টা অধ্যায়", "৭৬টি MCQ, উত্তর ও ব্যাখ্যাসহ", "আকরিকের সারণি, থার্মিট, ২০টা সংকর ধাতু"], price=29, badge="নতুন"),
     dict(id=2443694, free=2443703, cat="clerk", exam="WBPSC Clerkship · ইংরেজি", title="সঠিক প্রিপোজিশন (Appropriate Preposition) ও Error Spotting",
