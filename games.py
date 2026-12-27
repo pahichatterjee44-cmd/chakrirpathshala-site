@@ -302,6 +302,7 @@ def pages(head, header, FOOT, breadcrumb, tg_band, BASE):
 <p>গেমের পর বিষয় ধরে অনুশীলন করুন: <a href="/quiz/">বিষয় ধরে কুইজ</a> · <a href="/quiz/mock/">১৫ মিনিটের মক টেস্ট</a> · <a href="/gk/">ছবি দিয়ে জিকে অধ্যায়</a> · <a href="/pyq/">কোন পরীক্ষায় কোন বিষয়ে কত নম্বর</a></p></article></div></section>
 {tg_band()}""" + FOOT
 
+    ALL_GAMES = [("india-map", "ভারতের ম্যাপ গেম"), ("history-timeline", "ইতিহাসের সাল সাজানো"), ("world-quiz", "বিশ্বের রাজধানী ও মুদ্রা"), ("math-sprint", "অঙ্কের ঝড়"), ("gk-run", "জিকে দৌড়"), ("match", "মিলিয়ে দাও")]
     GUIDE = {
         "india-map": """<h2>পরীক্ষায় ম্যাপ থেকে কী ধরনের প্রশ্ন আসে</h2>
 <p>WBP কনস্টেবল, রেল গ্রুপ-D, SSC GD আর WBPSC-র জিকে অংশে ভারতের ভূগোল থেকে নিয়মিত প্রশ্ন আসে। বেশি আসে: কোন রাজ্যের রাজধানী কী, কোন রাজ্যগুলো বাংলাদেশ বা নেপালের সঙ্গে সীমান্ত ভাগ করে, আর কর্কটক্রান্তি রেখা কোন কোন রাজ্যের ওপর দিয়ে গেছে। ম্যাপে নিজে খুঁজে বের করলে এগুলো মুখস্থের চেয়ে অনেক বেশি দিন মনে থাকে।</p>
@@ -323,7 +324,7 @@ def pages(head, header, FOOT, breadcrumb, tg_band, BASE):
 <section class="phero"><div class="blob b2"></div><div class="wrap" style="position:relative">
 <div class="crumb"><a href="/">হোম</a> › <a href="/games/">ফ্রি গেম</a> › {h1}</div><h1>{h1}</h1><p>{lead}</p></div></section>
 <section style="padding-top:10px"><div class="wrap gwrap">{body}</div></section>
-<section style="padding-top:0"><div class="wrap"><article class="prose rv">{GUIDE.get(slug, "")}</article></div></section>
+<section style="padding-top:0"><div class="wrap"><article class="prose rv">{GUIDE.get(slug, "")}<h2>আরও ফ্রি গেম</h2><p>{" · ".join(f'<a href="/games/{s2}/">{n2}</a>' for s2, n2 in ALL_GAMES if s2 != slug)}</p></article></div></section>
 {tg_band()}{js}""" + FOOT
 
     out["games/india-map/index.html"] = game_page("india-map",

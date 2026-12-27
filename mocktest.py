@@ -138,8 +138,14 @@ def pages(head0, header, FOOT, breadcrumb, BASE="https://chakrirpathshala.in"):
 <h3>ফ্রি টেস্ট দিতে কি টাকা বা লগইন লাগে?</h3><p>না। প্রথম {bn(d['free'])}টা টেস্ট লগইন ছাড়াই ফ্রি; জমা দিলেই নম্বর ও প্রতিটা প্রশ্নের ব্যাখ্যা দেখা যায়। বাকিগুলো {bn(d['price'])} টাকার প্যাকে।</p>
 <h3>মোবাইলে দেওয়া যাবে?</h3><p>হ্যাঁ, মোবাইল বা কম্পিউটারের ব্রাউজারেই — কোনো অ্যাপ নামাতে হয় না।</p>
 <h2>সঙ্গে পড়ুন</h2><p>{pack_links(s, P)}</p></article></div></section>""" if trows else ""
-        h = head(d["seo_title"], desc, f"/mock/{s}/",
-                 [breadcrumb([("হোম", "/"), ("মক টেস্ট", "/mock/"), (d["name"], f"/mock/{s}/")])])
+        _ld = [breadcrumb([("হোম", "/"), ("মক টেস্ট", "/mock/"), (d["name"], f"/mock/{s}/")])]
+        if trows:  # দৃশ্যমান "সাধারণ প্রশ্ন"-এর হুবহু একই লেখা FAQPage schema-য় (লুকানো কিছু নয়)
+            _qa = [(f"{d['exam']} মক টেস্টে কটা প্রশ্ন, কত সময়?", f"প্রতিটা ফুল মকে {bn(d['q'])}টা প্রশ্ন, সময় {bn(d['dur'])} মিনিট। {d['marking']}"),
+                   ("ফ্রি টেস্ট দিতে কি টাকা বা লগইন লাগে?", f"না। প্রথম {bn(d['free'])}টা টেস্ট লগইন ছাড়াই ফ্রি; জমা দিলেই নম্বর ও প্রতিটা প্রশ্নের ব্যাখ্যা দেখা যায়। বাকিগুলো {bn(d['price'])} টাকার প্যাকে।"),
+                   ("মোবাইলে দেওয়া যাবে?", "হ্যাঁ, মোবাইল বা কম্পিউটারের ব্রাউজারেই — কোনো অ্যাপ নামাতে হয় না।")]
+            _ld.append({"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+                {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in _qa]})
+        h = head(d["seo_title"], desc, f"/mock/{s}/", _ld)
         syl = "".join(f"<tr><td>{a}</td><td>{bn(b)}</td></tr>" for a, b in d["pattern"])
         out[f"mock/{s}/index.html"] = h + header("/mock/") + f"""
 <section class="phero"><div class="wrap"><div class="crumb"><a href="/">হোম</a> › <a href="/mock/">মক টেস্ট</a> › {d['name']}</div>

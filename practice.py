@@ -64,7 +64,11 @@ def pages(head0, header, FOOT, breadcrumb, tg_band, BASE):
     for m in M:
         slug, name, sec = m["slug"], m["name"], m["sec"]
         tips = m.get("note") or "".join(f"<li>{x}</li>" for x in TIPS.get(slug, GKTIP))
-        sibs = " · ".join(f'<a href="/practice/{x["slug"]}/">{x["name"]}</a>' for x in M if x["sec"] == sec and x["slug"] != slug)
+        def _sib(x):
+            a = f'<a href="/practice/{x["slug"]}/">{x["name"]}</a>'
+            if len(x["sets"]) > 1: a += f' (<a href="/practice/{x["slug"]}/2/">সেট ২</a>)'
+            return a
+        sibs = " · ".join(_sib(x) for x in M if x["sec"] == sec and x["slug"] != slug)
         for i, sid in enumerate(m["sets"]):
             d = json.load(open(os.path.join(HERE, "mockdata", "practice", sid + ".json"), encoding="utf-8"))
             qs = d["sec"][0]["qs"]
@@ -84,6 +88,8 @@ def pages(head0, header, FOOT, breadcrumb, tg_band, BASE):
 <section><div class="wrap"><article class="prose"><h2>{name}: {"মনে রাখার সূত্র ও কৌশল"}</h2><ul>{tips}</ul>
 <h2>নমুনা প্রশ্ন ও সমাধান</h2>{samp}{other}
 <h2>আরও {sec} টেস্ট</h2><p>{sibs or '<a href="/practice/">সব অধ্যায়</a>'}</p>
-<p><a href="/mock/">পুরো পেপারের ফ্রি মক টেস্ট</a> · <a href="/clerkship-last-minute/">Clerkship শেষ মুহূর্তের রিভিশন</a> · <a href="/store/">নোট ও PDF সেট</a></p></article></div></section>
+<p><a href="/mock/">পুরো পেপারের ফ্রি মক টেস্ট</a> · <a href="/clerkship-last-minute/">Clerkship শেষ মুহূর্তের রিভিশন</a> · <a href="/store/">নোট ও PDF সেট</a></p>
+<h2>পরীক্ষা ধরে ফ্রি মডেল টেস্ট</h2><p>অধ্যায় ঝালানো হলে পুরো পরীক্ষার গড়নে বসুন: <a href="/wbssc-clerk-free-mock-test/">WBSSC ক্লার্ক মক ১</a> · <a href="/wbssc-clerk-free-mock-test/2/">মক ২</a> · <a href="/wb-police-warder-free-mock-test/">WB পুলিশ ওয়ার্ডার মক ১</a> · <a href="/wb-police-warder-free-mock-test/2/">মক ২</a> · SSC GD (<a href="/ssc-gd/test-1/">১</a>, <a href="/ssc-gd/test-2/">২</a>) · রেল গ্রুপ ডি (<a href="/rrb-group-d/test-1/">১</a>, <a href="/rrb-group-d/test-2/">২</a>) · RRB NTPC UG (<a href="/rrb-ntpc-ug/test-1/">১</a>, <a href="/rrb-ntpc-ug/test-2/">২</a>)।</p>
+<p>ভুল হওয়া প্রশ্ন আবার দেখতে <a href="/mistakes/">ভুল খাতা</a>; আগের বছরের প্রশ্নের ধাঁচ দেখতে <a href="/pyq/wbp-constable/">WBP কনস্টেবল</a>, <a href="/pyq/wb-excise-constable/">আবগারি কনস্টেবল</a> ও <a href="/pyq/wbpsc-clerkship/">Clerkship</a> বিশ্লেষণ।</p></article></div></section>
 <script src="/assets/mock.js?v=2" defer></script>""" + FOOT
     return out
