@@ -13,7 +13,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DIST = os.path.join(HERE, "dist")
 
 # Products that are already visible on Topmate get their own link; the rest open the store.
-HIDDEN = {2492327, 2492335}  # ২৯.১২.২০২৬: NTPC (UG) ইতিহাস PYQ — Topmate-এ মালিকানার টিকের অপেক্ষায় Hidden
+HIDDEN = {2492327, 2492335, 2499600, 2499604}  # ২৯.১২.২০২৬: NTPC (UG) ইতিহাস PYQ; ১.১.২০২৭: NTPC (UG) ভূগোল PYQ — Topmate-এ মালিকানার টিকের অপেক্ষায় Hidden
 
 def link(pid):
     return STORE if pid in HIDDEN else f"{STORE}/{pid}"
@@ -111,6 +111,8 @@ PRODUCTS = [
          pts=["১৯ পাতার বাংলা নোট, ১১টা অধ্যায়", "৭৯টি MCQ, উত্তর ও ব্যাখ্যাসহ", "জেলা ধরে এক নজরে + ২০২৫-এর নতুন GI"], price=29, badge="নতুন"),
     dict(id=2451105, free=None, cat="rail", exam="রেল Group D · ALP · Technician · RPF · বিজ্ঞান", title="🔥 বিজ্ঞান নিউমেরিক্যাল ১০০০ — ওয়ান-স্টপ PDF বই", img="/assets/books/sci1000.webp",
          pts=["১৫৮টি আসল PYQ + ৮৪২টি PYQ-ধাঁচ ও সম্ভাব্য প্রশ্ন", "প্রতিটা অঙ্কের ধাপে ধাপে বাংলা সমাধান", "১৫ অধ্যায়ের সূত্র, PYQ বিশ্লেষণ, ১১৪ পাতা"], price=99, badge="নতুন"),
+    dict(id=2499600, free=2499604, cat="rail", exam="RRB NTPC (UG) · ভূগোল", title="ভূগোল — আসল প্রশ্ন (PYQ), জুন ২০২৬-এর ২৩ শিফট: ১১০টি",
+         pts=["তারিখ, শিফট ও প্রশ্ন নম্বরসহ ১১০টি আসল প্রশ্ন", "৭টি উপ-বিষয়ে সাজানো · সব উত্তর ও ব্যাখ্যা · ১৯ পাতা", "কোন উপ-বিষয় বেশি আসে ও ২০টি রিভিশন তথ্য"], price=49, badge="নতুন"),
     dict(id=2492327, free=2492335, cat="rail", exam="RRB NTPC (UG) · ইতিহাস", title="ইতিহাস — আসল প্রশ্ন (PYQ), জুন ২০২৬-এর ২৩ শিফট: ১৩১টি",
          pts=["তারিখ, শিফট ও প্রশ্ন নম্বরসহ ১৩১টি আসল প্রশ্ন", "সব উত্তর ও ব্যাখ্যা · ২০ পাতা", "কোন অংশ বারবার আসে ও ২০টি রিভিশন তথ্য"], price=49, badge="নতুন"),
     dict(id=2481878, free=2481886, cat="rail", exam="RRB NTPC · সংবিধান ও রাজব্যবস্থা", title="ভারতের সংবিধান — আসল প্রশ্ন (PYQ) ২০২০–২০২৬: ৭৪টি",
