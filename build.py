@@ -15,6 +15,11 @@ DIST = os.path.join(HERE, "dist")
 # Products that are already visible on Topmate get their own link; the rest open the store.
 HIDDEN = {2492327, 2492335, 2499600, 2499604}  # ২৯.১২.২০২৬: NTPC (UG) ইতিহাস PYQ; ১.১.২০২৭: NTPC (UG) ভূগোল PYQ — Topmate-এ মালিকানার টিকের অপেক্ষায় Hidden
 
+DIRECT = {2448846: "/assets/brahma/ChakrirPathshala_Brahmastra_Polity_Free_Sample.pdf"}
+
+def FATTR(p):
+    return "download" if p["id"] in DIRECT else 'target="_blank" rel="noopener"'
+
 def link(pid):
     return STORE if pid in HIDDEN else f"{STORE}/{pid}"
 
@@ -286,7 +291,7 @@ def card(p, i=0):
     cls = {"brahma": "t-ido", "clerk": "t-clerk", "ido": "t-ido", "rail": "t-rail", "police": "t-police", "other": "t-other"}[p["cat"]]
     badge = f'<span class="badge">{p["badge"]}</span>' if p.get("badge") else ""
     pts = "".join(f"<li>{x}</li>" for x in p["pts"])
-    free = f'<a class="free" href="{link(p["free"])}" target="_blank" rel="noopener">ফ্রি স্যাম্পল</a>' if p["free"] else ""
+    free = f'<a class="free" href="{DIRECT.get(p["id"]) or link(p["free"])}" {FATTR(p)}>ফ্রি স্যাম্পল</a>' if p["free"] else ""
     d = f" d{i%3+1}" if i else ""
     src = p.get("img") or f'/assets/pics/{pic_for(p["exam"] + " " + p["title"] + " " + " ".join(p["pts"]), "store")}_s.webp'
     im = f'<img class="pimg" src="{src}" alt="{p["title"]}" loading="lazy" width="640" height="360">'
@@ -498,7 +503,7 @@ def page_free():
 <span class="badge" style="color:#0b7d70">ফ্রি</span>{im}
 <div class="top"><div class="exam">{p['exam']}</div><h3>{p['title']} — স্যাম্পল</h3></div>
 <div class="body"><ul><li>প্রতিটা অংশ থেকে বাছাই করা পাতা</li><li>কয়েকটা MCQ, উত্তরসহ</li><li>বিনা খরচে — ₹০</li></ul>
-<div class="foot"><div class="amt">₹০</div><div class="acts"><a class="free" href="{link(p['free'])}" target="_blank" rel="noopener">ফ্রি নামান</a><a class="buy" href="{link(p['id'])}" target="_blank" rel="noopener">পুরো সেট ₹{bn(p['price'])}</a></div></div></div></article>"""
+<div class="foot"><div class="amt">₹০</div><div class="acts"><a class="free" href="{DIRECT.get(p['id']) or link(p['free'])}" {FATTR(p)}>ফ্রি নামান</a><a class="buy" href="{link(p['id'])}" target="_blank" rel="noopener">পুরো সেট ₹{bn(p['price'])}</a></div></div></div></article>"""
     return h + header("/free/") + f"""
 <section class="phero"><div class="blob b2"></div><div class="wrap" style="position:relative">
 <div class="crumb"><a href="/">হোম</a> › ফ্রি PDF</div>
