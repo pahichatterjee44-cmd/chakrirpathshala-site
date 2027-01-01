@@ -14,7 +14,7 @@
 5. **RRB Group D ২০২৫–২৬ প্রশ্নপত্র বিশ্লেষণ (বিজ্ঞান সাব-টপিক ধরে)** — README-র PYQ পালায় পরের পরীক্ষা · `content/pyq-analysis/rrb-group-d.json` · ২০২৫-এর ডিসেম্বর আর ২০২৬-এর আগস্টের শিফটের প্রশ্নপত্র অনলাইনে আছে (adda247-এর PDF), প্রশ্ন নিজের ভাষায় ছোট করে — হুবহু নয়। (রবিবারের কাজ।)
 6. **অনুপাত ও সমানুপাত — বয়সের অঙ্কসহ** — Clerkship, রেল · slug `ratio-proportion-age-problems` · cat `clerk` · অংশীদারি পাতার সঙ্গে পরস্পর লিংক।
 7. [হয়েছে 2026-12-10 → /map/india-rivers/-এ আছে; আলাদা লেখা লাগবে না] **ভারতের নদী ও তাদের উপনদী — উৎস ও কোন সাগরে পড়ে (এক ছবিতে)** — রেল, SSC GD, WBP · slug `india-rivers-tributaries-flowchart` · cat `gk` · subject `ভূগোল` · কুইজ ব্যাংকের ভূগোল সেটে এই প্রশ্ন সবচেয়ে বেশি; `/notes/india-latitude-longitude-tropic-of-cancer-ist/`-এ লিংক।
-8. **গড় (Average) — বয়স, রান, বেতনের গড়ের শর্টকাট** — Clerkship, রেল গ্রুপ-D · slug `average-formula-shortcut` · cat `clerk`।
+8. **গড় (Average) — বয়স, রান, বেতনের গড়ের শর্টকাট** — Clerkship, রেল গ্রুপ-D · slug `average-formula-shortcut` · cat `clerk`। [হয়েছে 2027-01-01 → /notes/average-formula-shortcut/]
 9. [হয়েছে 2026-12-10 → /notes/president-of-india-article-52-78-flowchart/] **ভারতের রাষ্ট্রপতি — নির্বাচন, ক্ষমতা, অনুচ্ছেদ ৫২–৭৮ (ফ্লোচার্ট)** — WBP, WBPSC · slug `president-of-india-article-52-78-flowchart` · cat `gk` · subject `সংবিধান` · মৌলিক অধিকারের পাতা আর `/quiz/polity/`-এ লিংক।
 10. **Synonyms/Antonyms — আগের Clerkship-এ আসা শব্দ (বাংলা মানেসহ)** — Clerkship ইংরেজি · slug `synonyms-antonyms-clerkship-list` · cat `clerk` · শুধু প্রশ্নপত্রে থাকা শব্দ নিজের বাক্যে।
 
