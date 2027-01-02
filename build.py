@@ -15,7 +15,7 @@ DIST = os.path.join(HERE, "dist")
 # Products that are already visible on Topmate get their own link; the rest open the store.
 HIDDEN = {2492327, 2492335, 2499600, 2499604}  # ২৯.১২.২০২৬: NTPC (UG) ইতিহাস PYQ; ১.১.২০২৭: NTPC (UG) ভূগোল PYQ — Topmate-এ মালিকানার টিকের অপেক্ষায় Hidden
 
-DIRECT = {2448846: "/assets/brahma/ChakrirPathshala_Brahmastra_Polity_Free_Sample.pdf"}
+DIRECT = {2448846: "/assets/brahma/ChakrirPathshala_Brahmastra_Polity_Free_Sample.pdf", 2448833: "/assets/brahma/ChakrirPathshala_Brahmastra_Geography_Free_Sample.pdf"}
 
 def FATTR(p):
     return "download" if p["id"] in DIRECT else 'target="_blank" rel="noopener"'
